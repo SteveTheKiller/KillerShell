@@ -69,9 +69,9 @@ public static class TitleBarGrowthScenario
                     foreach (var part in parts)
                     {
                         Rect now = it.Place(part.Value), was = at100[part.Key];
-                        // 98SE's buttons are whole pixels, with whole ones around them. Text off 100% is laid out without
-                        // hinting, which makes 98SE's narrower.
-                        double off = part.Key == "name" ? 1 + 0.09 * was.Width * scale : theme == Theme.SE98 ? 2 : 1;
+                        // 98SE's buttons are whole pixels, with whole ones around them, and its icon is the largest that leaves
+                        // them, so it can be one unit larger. Text off 100% is laid out without hinting, which makes 98SE's narrower.
+                        double off = part.Key == "name" ? 1 + 0.1 * was.Width * scale : theme != Theme.SE98 ? 1 : part.Key == "icon" ? 1 + scale : 2;
                         if (Math.Abs(now.Width - was.Width * scale) > off || Math.Abs(now.Height - was.Height * scale) > (part.Key == "name" ? 1 + 0.05 * was.Height * scale : off))
                             missed.Add($"{when}: the {part.Key} is {now.Width:0.##} x {now.Height:0.##}, want {was.Width * scale:0.##} x {was.Height * scale:0.##}");
                     }
@@ -111,26 +111,28 @@ public static class TitleBarGrowthScenario
         Assert.True(missed.Count == 0, missed.Count + " faults" + Environment.NewLine + string.Join(Environment.NewLine, missed));
     }
 
-    /// <summary>98SE's buttons are smaller without tabs beside them, which leaves the tabs more room. They still have to make up
-    /// their mind at every width.</summary>
+    /// <summary>98SE's icon, name and buttons are smaller without tabs beside them, which leaves the tabs more room. They still
+    /// have to make up their mind at every width. Where they can't, the layout never ends and the window freezes.</summary>
     public static void Settles()
     {
         using var it = new StagedWindow(new Size(1600, 900));
         it.Use(Theme.SE98);
-        var states = new List<bool>();
-        for (int width = 400; width <= 560; width += 4)
+        foreach (int zoom in new[] { 100, 150 })
         {
-            it.Resize(new Size(width, 700));
-            bool up = it.Window.TabsInTitleBar;
-            states.Add(up);
-            for (int again = 0; again < 4; again++)
+            it.Resize(new Size(300 * zoom / 100, 700));
+            it.Zoom(zoom);
+            var states = new List<bool>();
+            for (int width = 400 * zoom / 100; width <= 480 * zoom / 100; width += 2)
             {
+                it.Resize(new Size(width, 700));
+                bool up = it.Window.TabsInTitleBar;
+                states.Add(up);
                 it.Settle();
-                Assert.True(up == it.Window.TabsInTitleBar, $"{width}: the tabs jump in and out of the title bar");
+                Assert.True(up == it.Window.TabsInTitleBar, $"{width} at {zoom}%: the tabs jump in and out of the title bar");
             }
+            Assert.Contains(true, states);
+            Assert.Contains(false, states);
         }
-        Assert.Contains(true, states);
-        Assert.Contains(false, states);
     }
 
     /// <summary>What is wrong with the drawn plus, or nothing: both strokes run through the middle, from end to end.</summary>

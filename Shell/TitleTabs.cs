@@ -97,8 +97,9 @@ namespace KillerShell.Shell
             if (shown <= 0 || WindowState != WindowState.Maximized || TabsAtBottom || !PaneHost.IsVisible || PaneHost.ActualWidth <= 0) return strips;
 
             // In RootGrid's own space, which a right-to-left language mirrors along with everything in it.
-            double free = TitleMark.TranslatePoint(new Point(TitleMark.ActualWidth, 0), RootGrid).X + TitleTabsGap * _appScale;
-            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - (TitleTabsGap + ClassicButtonsGrowth()) * _appScale;
+            var (nameGrowth, buttonsGrowth) = ClassicGrowth();
+            double free = TitleMark.TranslatePoint(new Point(TitleMark.ActualWidth, 0), RootGrid).X + (TitleTabsGap + nameGrowth) * _appScale;
+            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - (TitleTabsGap + buttonsGrowth) * _appScale;
             double least = TabFloorWidth + TabChevronWidth + NewTabRoom;
             const double area = 10000;
             foreach (var pair in PaneHost.Tree.Arrange(new Rect(0, 0, area, area), _ => default, PaneTiles.Gap).Panes)
@@ -178,15 +179,18 @@ namespace KillerShell.Shell
             if (resized is not null) TabBarResized(resized);   // Tabs.cs, every pane at once
         }
 
-        /// <summary>How much wider the window's buttons get once 98SE's tabs are up between them. Counting it before they go up
-        /// keeps the tabs from going up, losing that room and coming down again without end.</summary>
-        private double ClassicButtonsGrowth()
+        /// <summary>How much wider the icon with the name and the window's buttons get once 98SE's tabs are up between them.
+        /// Counting it before they go up keeps the tabs from going up, losing that room and coming down again without end,
+        /// which would freeze the window.</summary>
+        private (double Name, double Buttons) ClassicGrowth()
         {
             if (!FlatChrome || TabsInTitleBar || TryFindResource("TabBandHeight") is not double band
-                || TitleBarParts.TryFindResource("CaptionButtonWidth") is not double now) return 0;
+                || TitleBarParts.TryFindResource("CaptionButtonWidth") is not double now || TitleBarParts.TryFindResource("TitleBarHeight") is not double low) return default;
             double pixels = _appScale * System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleY;
-            double wide = KillerFamily.Windowing.TitleTabs.ClassicButton(Math.Ceiling(ClassicCaption(band) * pixels - 0.01) / pixels, pixels).Width;
-            return CaptionPanel.Children.OfType<Button>().Count(button => button.IsVisible) * Math.Max(0, wide - now);
+            double bar = Math.Ceiling(ClassicCaption(band) * pixels - 0.01) / pixels;
+            double wide = KillerFamily.Windowing.TitleTabs.ClassicButton(bar, pixels).Width;
+            // The icon fills the bar, and the name grows a little less than the bar does.
+            return (TitleMark.ActualWidth * Math.Max(0, bar / low - 1), CaptionPanel.Children.OfType<Button>().Count(button => button.IsVisible) * Math.Max(0, wide - now));
         }
     }
 }
