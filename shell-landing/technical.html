@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* Apply saved theme + accent before first paint to avoid a reload flash, and paint the
 theme's background on the very first frame (the browser's default white shows otherwise). */
-(function(){var d=document.documentElement,t=null,c='red';try{t=localStorage.getItem('kshell-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';c=o||localStorage.getItem('kshell-br-accent')||c;d.setAttribute('data-bruised',c);if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshell-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}
+(function(){var d=document.documentElement,t=null,c='red';try{t=localStorage.getItem('kshell-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';c=o||localStorage.getItem('kshell-br-accent')||c;d.setAttribute('data-bruised',c);d.setAttribute('data-sepulchre',localStorage.getItem('kshell-se-accent')||'teal');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshell-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}
 var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',bruised:{red:'#4c2328',orange:'#642500',yellow:'#483a00',green:'#00462d',teal:'#004143',blue:'#003a5a',purple:'#452566',magenta:'#5e1844'}[c]};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -94,15 +94,15 @@ var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',bruised:{red:'#4c2328',orang
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
+<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
+<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 <button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
+<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
+<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
-<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
-<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
-<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
-<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>
@@ -433,7 +433,7 @@ killershell -v</code></pre>
 
 <div class="tech-sec" id="themes">
 <h2 data-i18n="t_themes_h">Themes &amp; languages</h2>
-<p data-i18n="t_themes_p">13 themes, 62 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised each have 8 accent colors. The other 6 have fixed palettes. Switch live without restarting.</p>
+<p data-i18n="t_themes_p">13 themes, 69 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre each have 8 accent colors. The other 5 have fixed palettes. Switch live without restarting.</p>
 <p data-i18n="t_themes_p3">The interface is translated into thirty languages and switches live from the globe menu. Arabic, Hebrew, Persian and Urdu turn it right to left. Any string a translation does not cover yet appears in English.</p>
 <p data-i18n="t_themes_p2">The whole app also scales. Rolling the wheel over the title-bar wordmark drives a layout transform on the content host, roughly 2% a notch between 70% and 250%, remembered between runs. Because it is a layout transform rather than a render transform, text reflows and re-rasterizes at the new size instead of being stretched as a bitmap, and the title bar and footer grow and shrink with it.</p><p data-i18n="appsize_keys_p">From the keyboard, <b>Ctrl+Shift+Plus</b> and <b>Ctrl+Shift+Minus</b> change the size 5% at a time, and <b>Ctrl+Shift+0</b> puts it back to 100%.</p>
 </div>

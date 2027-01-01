@@ -75,7 +75,7 @@ window.I18N["nl"] = {
  "f_private_t": "Privé van opzet",
  "f_private_d": "Je bestanden, instellingen en klembordgeschiedenis blijven op je pc. KillerShell gaat online om op updates te controleren en ze te downloaden, en voor de netwerkfuncties die je gebruikt.",
  "f_themes_t": "Thema's &amp; accenten",
- "f_themes_d": "13 thema's, 62 looks: Donker, Licht, Zwart, 98SE, Trashpolka, Belichting en Gekneusd hebben elk 8 accentkleuren. De andere 6hebben vaste paletten. Wissel direct, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.",
+ "f_themes_d": "13 thema's, 69 looks: Donker, Licht, Zwart, 98SE, Trashpolka, Belichting, Gekneusd en Graftombe hebben elk 8 accentkleuren. De andere 5 hebben vaste paletten. Wissel direct, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.",
  "f_lang_t": "Dertig talen",
  "f_lang_d": "De interface is vertaald in dertig talen (Engels, Spaans, Duits, Frans, Hongaars, Italiaans, Turks, Vietnamees, Pools, Tsjechisch, Japans, Chinees (traditioneel en vereenvoudigd), Bengaals, Russisch, Kazachs, Koreaans, Oekraïens, Noors (Bokmål), Zweeds, Braziliaans Portugees, Sloveens, Arabisch, Hebreeuws, Perzisch, Urdu, Hindi, Indonesisch, Nederlands en Thai), die je direct wisselt met de wereldbol op de pictogrambalk. Arabisch, Hebreeuws, Perzisch en Urdu zetten de hele interface van rechts naar links.",
  "hero_note": "Installeer het of gebruik het portable. Gratis, opensource, GPLv3.",

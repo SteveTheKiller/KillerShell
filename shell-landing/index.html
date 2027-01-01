@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* Apply saved theme + accent before first paint to avoid a reload flash, and paint the
 theme's background on the very first frame (the browser's default white shows otherwise). */
-(function(){var d=document.documentElement,t=null,c='red';try{t=localStorage.getItem('kshell-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';c=o||localStorage.getItem('kshell-br-accent')||c;d.setAttribute('data-bruised',c);if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshell-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}
+(function(){var d=document.documentElement,t=null,c='red';try{t=localStorage.getItem('kshell-theme');var o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';c=o||localStorage.getItem('kshell-br-accent')||c;d.setAttribute('data-bruised',c);d.setAttribute('data-sepulchre',localStorage.getItem('kshell-se-accent')||'teal');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshell-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}
 var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',bruised:{red:'#4c2328',orange:'#642500',yellow:'#483a00',green:'#00462d',teal:'#004143',blue:'#003a5a',purple:'#452566',magenta:'#5e1844'}[c]};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,15 +169,15 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
+<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
+<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 <button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
+<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
+<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
-<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
-<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
-<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
-<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>
@@ -332,7 +332,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">Run the .exe from anywhere and a <b>PORTABLE</b> link appears in the footer. Click it to install: for just your account, which needs no admin rights, or for every user on the PC, which asks for permission once and puts KillerShell in Program Files with a Start Menu and Add/Remove Programs entry for everybody. Requires .NET Framework 4.8 (x64). The app's other dependencies are packaged in one executable.</p></div>
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">Your files, settings and clipboard history stay on your PC. KillerShell goes online to check for and download updates, and for the network features you use.</p></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; accents</h3><p data-i18n="f_themes_d">13 themes, 62 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised each have 8 accent colors. The other 6 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; accents</h3><p data-i18n="f_themes_d">13 themes, 69 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre each have 8 accent colors. The other 5 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lang_t">Thirty languages</h3><p data-i18n="f_lang_d">The interface is localized in thirty languages (English, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Slovenian, Arabic, Hebrew, Persian, Urdu, Hindi, Indonesian, Dutch and Thai), switchable live from the globe on the rail. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.</p></div>
 </div>
 </div>
