@@ -387,6 +387,9 @@ namespace KillerShell.Shell
         private static readonly (Accent Accent, string Hex)[] TrashPolkaStripColors =
             [(Accent.Red, "#D7263D"), (Accent.Orange, "#EE7B22"), (Accent.Yellow, "#EED500"), (Accent.Green, "#7A9A3A"),
              (Accent.Teal, "#1E9A96"), (Accent.Blue, "#3A6FD0"), (Accent.Purple, "#8A4CC2"), (Accent.Magenta, "#E4588E")];
+        private static readonly (Accent Accent, string Hex)[] ExposureStripColors =
+            [(Accent.Red, "#E64843"), (Accent.Orange, "#F26727"), (Accent.Yellow, "#F2A218"), (Accent.Green, "#46B855"),
+             (Accent.Teal, "#39BDB8"), (Accent.Blue, "#50A2EB"), (Accent.Purple, "#B770E0"), (Accent.Magenta, "#EB50A2")];
 
         internal static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
@@ -394,6 +397,7 @@ namespace KillerShell.Shell
             Theme.Black => BlackStripColors,
             Theme.SE98 => SE98StripColors,
             Theme.TrashPolka => TrashPolkaStripColors,
+            Theme.Exposure => ExposureStripColors,
             _ => DarkStripColors,
         };
 

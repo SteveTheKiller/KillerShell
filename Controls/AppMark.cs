@@ -61,7 +61,8 @@ namespace KillerFamily.Controls
     {
         internal KillerWordmark(double baseline, double middle, KillerWordmarkPart[] parts, KillerWordmarkBorder whole, KillerWordmarkBorder icon, KillerWordmarkBorder words, KillerWordmarkPart[]? pale = null) =>
             (Baseline, Middle, Parts, Whole, Icon, Words, Pale) = (baseline, middle, parts, whole, icon, words, pale);
-        /// <summary>The words where the theme has the app's name in a light color: the stroke, "Killer" and the name. Null when there are none.</summary>
+        /// <summary>The words where the theme has the app's name in a light color, in place of the black ones: the name's edge in the stroke's
+        /// color, "Killer" and the name. They lie on the stroke in <see cref="Parts"/>. Null when there are none.</summary>
         internal KillerWordmarkPart[]? Pale { get; }
         internal double Baseline { get; }
         internal double Middle { get; }
@@ -387,7 +388,8 @@ namespace KillerShell.Controls
 new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
                 dc.DrawGeometry(Fade(border.StartY, border.EndY, border.First, border.Last), null, Shape(border.Path));
                 var name = _mark.GetValue(NameInkProperty) as SolidColorBrush;
-                foreach (var part in name is not null && art.Pale is { } pale ? art.Parts.Where(p => p.Icon).Concat(pale) : art.Parts)
+                // The light letters bring only an edge of their own, so the brush stroke behind them is everybody's.
+                foreach (var part in name is not null && art.Pale is { } pale ? art.Parts.Where(p => p.Icon || p.Ink != KillerWordmarkInk.Black).Concat(pale) : art.Parts)
                 {
                     if (_mark.Shows == AppMarkPart.Icon && !part.Icon || _mark.Shows == AppMarkPart.Words && part.Icon) continue;
                     Brush fill = part.Ink switch

@@ -13,7 +13,7 @@ namespace KillerShell.Desktop
 
         // ThemeManager keeps the accent it already has when a theme has none saved. That would leave the bar's
         // own accent on after it is cleared, so a theme with none saved answers with its first one.
-        private static readonly Dictionary<string, string> First = new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka }
+        private static readonly Dictionary<string, string> First = new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure }
             .ToDictionary(KeyOf, theme => ThemeManager.AccentChoiceFor(theme).ToString());
 
         /// <summary>Where a theme's accent is saved.</summary>
