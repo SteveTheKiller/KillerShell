@@ -41,10 +41,8 @@ namespace KillerShell.Services
         {
             // The bin may have no room for the old file, and Windows then offers to delete it for good. So the rename has to be
             // sure to work before that file goes, and stay so for as long as Windows asks.
-            Microsoft.Win32.SafeHandles.SafeFileHandle held;
-            try { held = FileOps.HoldForRename(path); }
-            catch (Exception ex) when (IsExpected(ex)) { return Failed(ex.Message); }
-            using var renameable = held;
+            using var renameable = Hold(path, out string refusal);
+            if (renameable == null) return Failed(refusal);
 
             var since = DateTime.UtcNow;
             FileOpResult result;
@@ -65,6 +63,14 @@ namespace KillerShell.Services
                 return lost == null ? Failed(ex.Message) : new Outcome(null, ex.Message + " " + lost, [recycled]);
             }
             return new Outcome(target, null, [recycled, FileChange.Moved(path, target, false)]);
+        }
+
+        /// <summary>The file held open so that its rename is sure to work, or null and Windows' reason.</summary>
+        private static Microsoft.Win32.SafeHandles.SafeFileHandle? Hold(string path, out string refusal)
+        {
+            refusal = "";
+            try { return FileOps.HoldForRename(path); }
+            catch (Exception ex) when (IsExpected(ex)) { refusal = ex.Message; return null; }
         }
 
         private static string? PutBack(FileChange recycled, IRecycleBin bin)
