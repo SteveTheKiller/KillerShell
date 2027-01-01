@@ -105,9 +105,11 @@
             <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid>
                 <Grid Margin="{DynamicResource DialogCaptionPadding16}">
-                    <!-- KillerScan-style wordmark: a blurred dark copy behind the crisp text,
+                    <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have:
+                         KillerScan-style wordmark: a blurred dark copy behind the crisp text,
                          faded by WordmarkShadowOpacity (off on 98SE). -->
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <icons:AppMark HorizontalAlignment="Left">
+                    <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -131,6 +133,7 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         </StackPanel>
+                    </icons:AppMark>
                     <!-- The family overlay and dialog close (Controls.xaml, OverlayCloseButton). -->
                     <Button Content="{DynamicResource AboutCloseGlyph}" Click="Cancel_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
                             Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"

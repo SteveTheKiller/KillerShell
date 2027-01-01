@@ -73,7 +73,11 @@
             <!-- Title bar: same wordmark-left / close-right shape as FolderPickerDialog. -->
             <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid Margin="{DynamicResource DialogCaptionPadding16}">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
+                    <icons:AppMark HorizontalAlignment="Left" IsHitTestVisible="False">
+                    <TextBlock Text="{DynamicResource Str_Evt_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+                    <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -99,6 +103,7 @@
                         <TextBlock Text="{DynamicResource Str_Evt_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
                                    Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="10,3,0,0"/>
                     </StackPanel>
+                    </icons:AppMark>
                     <!-- Previous/Next: steps through the grid's current sort/filter order without
                          closing and reopening the dialog. E76B/E76C is the same chevron
                          pair the rest of the app family uses for "points toward where you're

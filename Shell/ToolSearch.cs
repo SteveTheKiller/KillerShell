@@ -116,7 +116,8 @@ namespace KillerShell.Shell
             // The box takes the search button's place and leaves the wordmark alone in a narrow window.
             double buttonWidth = SearchPanelBtn.ActualWidth + SearchPanelBtn.Margin.Left + SearchPanelBtn.Margin.Right;
             double others = ((FrameworkElement)ToolSearchHost.Parent).ActualWidth - ToolSearchHost.ActualWidth - buttonWidth;
-            double logo = LogoBar.IsVisible ? LogoBar.ActualWidth : PlainTitle.ActualWidth;
+            // The name, and 56 for the icon and the gaps around both. The one piece has the icon in it already.
+            double logo = TitleMark.HasPiece ? TitleMark.ActualWidth - 32 : LogoBar.IsVisible ? LogoBar.ActualWidth : PlainTitle.ActualWidth;
             double room = ActualWidth / scale - others - logo - 56;
             // In a narrow administrator window the tag steps aside, so the Close button stays in view
             // and the list under the box stays inside the window.

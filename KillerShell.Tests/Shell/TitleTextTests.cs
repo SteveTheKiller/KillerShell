@@ -41,9 +41,10 @@ public static class TitleTextScenario
                 Assert.Same(app.FindResource("FilenameBrush"), text.Foreground);
                 Assert.Same(app.FindResource("FileNameTransform"), text.RenderTransform);
                 Assert.Equal(flat ? 11.0 : 18.0, text.FontSize);
-                // KillerPDF 1.9.7's block on its 29px bar: the logo drops 3px, and a 3px top margin
-                // with a 1px drop puts the text on "Killer".
-                Assert.Equal(flat ? 0.0 : 1.0, ((TranslateTransform)text.RenderTransform).Y);
+                // On the 29px bar, a 3px top margin and a 3px drop put the text on the line "Killer" stands on in
+                // the one piece of icon and name. Beside the name in letters it's 2 higher (PlainFileNameTransform).
+                Assert.Equal(flat ? 0.0 : 3.0, ((TranslateTransform)text.RenderTransform).Y);
+                Assert.Equal(flat ? 0.0 : 1.0, ((TranslateTransform)app.FindResource("PlainFileNameTransform")).Y);
                 if (!flat)
                 {
                     Assert.Equal(29.0, (double)app.FindResource("TitleBarHeight"));
@@ -51,7 +52,7 @@ public static class TitleTextScenario
                     Assert.Equal(3.0, ((TranslateTransform)app.FindResource("TitleLogoTransform")).Y);
                     Assert.Equal(new Thickness(0, -1, 4, 0), (Thickness)app.FindResource("PaneOuterMargin"));
                 }
-                Assert.Equal(new Thickness(16, flat ? 0 : 3, 12, 0), text.Margin);
+                Assert.Equal(new Thickness(flat ? 16 : 8, flat ? 0 : 3, 12, 0), text.Margin);
                 Assert.Equal(TextFormattingMode.Ideal, TextOptions.GetTextFormattingMode(text));
                 Assert.Equal(TextRenderingMode.ClearType, TextOptions.GetTextRenderingMode(text));
                 Assert.Equal(ClearTypeHint.Enabled, RenderOptions.GetClearTypeHint(text));

@@ -46,7 +46,7 @@ namespace KillerShell.Shell
         private void SpaceWhatsNewNotes()
         {
             bool flat = TryFindResource("UseDialogCaption") is bool f && f;
-            WhatsNewLogo.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
+            WhatsNewMark.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
             double top = 0;
             if (!flat)
             {

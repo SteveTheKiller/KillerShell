@@ -81,7 +81,7 @@ namespace KillerShell.Controls
             // The box leaves the window's name alone, and the list is as wide as the box.
             double button = FindButton.ActualWidth + FindButton.Margin.Left + FindButton.Margin.Right;
             double end = FindClose.TranslatePoint(new Point(), RootBorder).X - FindBox.Margin.Right;
-            double start = TitleParts.TranslatePoint(new Point(TitleParts.ActualWidth, 0), RootBorder).X + 12;
+            double start = TitleMark.TranslatePoint(new Point(TitleMark.ActualWidth, 0), RootBorder).X + 12;
             double width = Math.Max(FindNarrowest, Math.Min(FindWidth, Math.Floor(end - start)));
             FindCard.Width = width;
             FoundScroll.MaxHeight = Math.Max(80, RootBorder.ActualHeight - 80);

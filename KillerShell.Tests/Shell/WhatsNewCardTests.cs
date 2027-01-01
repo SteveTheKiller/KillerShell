@@ -124,7 +124,7 @@ public static class WhatsNewCardScenario
         // The card's icon and wordmark sit where the title bar's do, measured from each row's top-left.
         var titleIcon = (FrameworkElement)window.FindName("TitleIcon");
         var titleWord = (FrameworkElement)window.FindName("LogoBar");
-        var title = (FrameworkElement)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(titleIcon));
+        var title = (FrameworkElement)VisualTreeHelper.GetParent((DependencyObject)window.FindName("TitleMark"));
         var cardIcon = (FrameworkElement)window.FindName("WhatsNewIcon");
         var cardWord = (FrameworkElement)((Panel)logo).Children[2];
         Rect t = Bounds(title, window);

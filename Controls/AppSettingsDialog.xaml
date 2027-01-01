@@ -231,8 +231,12 @@
                 <Border x:Name="TitleBand" Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
-                        <!-- The wheel over it sizes the app, as over the main window's wordmark. -->
-                        <StackPanel x:Name="TitleParts" Background="Transparent" MouseWheel="TitleParts_MouseWheel" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+                        <!-- The icon and the name in one piece (AppMark.cs), with this window's name after it. The row in it is what
+                             98SE and a contrast theme have. The wheel over it sizes the app, as over the main window's wordmark. -->
+                        <icons:AppMark x:Name="TitleMark" HorizontalAlignment="Left" MouseWheel="TitleParts_MouseWheel">
+                        <TextBlock Text="{DynamicResource Str_Sys_Settings}" FontFamily="{DynamicResource BrandSansFont}" FontSize="18"
+                                   Foreground="{DynamicResource MutedTextBrush}"/>
+                        <StackPanel x:Name="TitleParts" icons:AppMark.Plain="True" Background="Transparent" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Top"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                Margin="{DynamicResource TitleIconMargin}"
@@ -257,6 +261,7 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"><Run Text="KillerShell"/><Run Text=" - "/><Run Text="{DynamicResource Str_Sys_Settings}"/></TextBlock>
                         </StackPanel>
+                        </icons:AppMark>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <!-- The search (AppSettingsDialog.Search.cs), as the main window's title bar has its tool search: the
                                      magnifier opens a box that takes its place, and what it finds is listed under the box. -->

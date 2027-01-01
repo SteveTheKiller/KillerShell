@@ -54,7 +54,11 @@
             <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid>
                 <Grid Margin="{DynamicResource DialogCaptionPadding16}">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
+                    <icons:AppMark HorizontalAlignment="Left" IsHitTestVisible="False">
+                    <TextBlock Text="{DynamicResource Str_Svc_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+                    <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -80,6 +84,7 @@
                         <TextBlock Text="{DynamicResource Str_Svc_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
                                    Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="10,3,0,0"/>
                     </StackPanel>
+                    </icons:AppMark>
                     <StackPanel x:Name="NavPanel" Orientation="Horizontal" VerticalAlignment="Center"
                                 HorizontalAlignment="Right" Margin="0,0,40,0">
                         <Button x:Name="PrevBtn" icons:SideArrow.Glyph="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="13"

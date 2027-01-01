@@ -385,6 +385,8 @@ namespace KillerShell.Shell
 
         private void Wordmark_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
+            // Without the one piece, the About card's mark holds the description as well, which is no link to the site.
+            if (sender is Controls.AppMark { HasPiece: false }) return;
             Process.Start(new ProcessStartInfo("https://killershell.net") { UseShellExecute = true });
             e.Handled = true;
         }

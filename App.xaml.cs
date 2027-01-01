@@ -221,6 +221,7 @@ namespace KillerShell
             // has, and maps the old saved "Cs" and "It" names itself.
             // The confirm dialog's title icon, the same multi-size .ico the main title bar uses.
             Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/Resources/ksh-icon.ico");
+            Controls.AppMark.Art = KillerFamily.Controls.WordmarkArt.Own;   // the icon and the name in one piece
             Services.LocaleManager.Initialize();
 
             // Uninstall flags (Add/Remove Programs runs /uninstall; package managers run

@@ -63,7 +63,9 @@
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                     <Grid Margin="{DynamicResource DialogCaptionPadding14}">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
+                        <icons:AppMark HorizontalAlignment="Left">
+                        <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -87,6 +89,7 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         </StackPanel>
+                        </icons:AppMark>
                         <Button Content="&#x2715;" Click="Cancel_Click" Style="{StaticResource DialogCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
                                 AutomationProperties.Name="{DynamicResource Str_Sys_Close}"/>

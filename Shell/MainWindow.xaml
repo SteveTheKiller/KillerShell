@@ -118,10 +118,25 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+            <!-- The icon and the name in one piece (Controls/AppMark.cs). The row in it is what 98SE and a contrast theme
+                 have, and its parts keep their own handlers for that. The piece takes the wheel and the drag as a whole. -->
+            <icons:AppMark x:Name="TitleMark" HorizontalAlignment="Left" Margin="{DynamicResource TitleLogoMargin}"
+                           shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                           MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
+            <icons:AppMark.Style>
+                <Style TargetType="icons:AppMark">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=TitleLogoPanel}" Value="Collapsed">
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="ToolTip" Value="{DynamicResource Str_TT_AppSize}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </icons:AppMark.Style>
             <!-- App icon + wordmark, exactly like KillerScan: icon in the corner, then the
                  typewriter wordmark with a blurred dark copy behind the crisp text
                  (faded by WordmarkEmbossOpacity; off on 98SE). -->
-            <StackPanel x:Name="TitleLogoPanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
+            <StackPanel x:Name="TitleLogoPanel" icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center"
                         RenderTransform="{DynamicResource TitleLogoTransform}">
                 <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -179,6 +194,7 @@
                      mean rolling the wheel next to the logo silently resized the app.
                      On the wordmark baseline in Killer Sans, like KillerPDF's titlebar filename. -->
             </StackPanel>
+            </icons:AppMark>
 
             <!-- CaptionButtonsMargin: 0 on every ordinary theme, so the buttons run flush to the
                  window edge exactly as they did. Win98 left a couple of pixels between the last
@@ -189,7 +205,8 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <!-- The caption rises with the wordmark: LogoBar sits 2px above KillerPDF's -5, and the
+                <!-- Beside the one piece, FileNameTransform alone puts the caption on the line "Killer" stands on.
+                     Beside the letters the caption rises with the wordmark: LogoBar sits 2px above KillerPDF's -5, and the
                      shared FileNameTransform puts the caption on "Killer" at KillerPDF's height, so the
                      caption takes the same 2px. 98SE collapses the wordmark and keeps its caption put. -->
                 <ContentControl x:Name="TitleContextHost" Grid.Column="1"
@@ -1551,8 +1568,22 @@
                         <StackPanel Margin="8,10,8,18">
                             <!-- Header: icon left, wordmark (links to the site) + tagline right.
                                  Width is pinned to the info panel below so the tagline wraps
-                                 instead of widening the card - the SHA-256 line stays the driver. -->
-                            <Grid Margin="0,4,0,14" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
+                                 instead of widening the card - the SHA-256 line stays the driver.
+                                 With the icon and the name in one piece (Controls/AppMark.cs) the tagline has its
+                                 own line under it, and the whole piece links to the site. -->
+                            <StackPanel Margin="0,4,0,14" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
+                            <icons:AppMark x:Name="AboutMark" Scale="1.6" HorizontalAlignment="Left" MouseLeftButtonUp="Wordmark_Click">
+                            <icons:AppMark.Style>
+                                <Style TargetType="icons:AppMark">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Visibility, ElementName=AboutPlainHead}" Value="Collapsed">
+                                            <Setter Property="Cursor" Value="Hand"/>
+                                            <Setter Property="ToolTip" Value="killershell.net"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </icons:AppMark.Style>
+                            <Grid x:Name="AboutPlainHead" icons:AppMark.Plain="True" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
@@ -1581,6 +1612,18 @@
                                     <TextBlock FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
                                 </StackPanel>
                             </Grid>
+                            </icons:AppMark>
+                            <TextBlock x:Name="AboutPieceText" Margin="0,8,0,0" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Visibility, ElementName=AboutPlainHead}" Value="Visible">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
+                            </StackPanel>
 
                             <!-- Info panel - matte, lifted above the grainy card. The shadow lives on
                                  its own border so the field text never renders through a bitmap effect
@@ -1736,8 +1779,9 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <StackPanel x:Name="WhatsNewLogo" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
-                                            RenderTransform="{DynamicResource TitleLogoTransform}" IsHitTestVisible="False">
+                                <icons:AppMark x:Name="WhatsNewMark" Grid.Column="0" HorizontalAlignment="Left" Margin="{DynamicResource TitleLogoMargin}" IsHitTestVisible="False">
+                                <StackPanel x:Name="WhatsNewLogo" icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center"
+                                            RenderTransform="{DynamicResource TitleLogoTransform}">
                                     <icons:AppIcon x:Name="WhatsNewIcon" VerticalAlignment="Center"
                                            Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                            Margin="{DynamicResource MainTitleIconMargin}"
@@ -1760,6 +1804,7 @@
                                         </TextBlock>
                                     </Grid>
                                 </StackPanel>
+                                </icons:AppMark>
                                 <StackPanel x:Name="WhatsNewActions" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                     <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0" Padding="8,0,0,0"
                                               Style="{StaticResource ThemeCheck}" FontSize="11"

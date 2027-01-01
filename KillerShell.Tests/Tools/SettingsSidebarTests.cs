@@ -287,7 +287,7 @@ public static class SettingsSidebarScenario
                     dialog.OpenFind();
                     dialog.FindInput.Text = "a";
                     look.Lay();
-                    Rect box = Place(dialog.FindBox), name = Place(dialog.TitleParts);
+                    Rect box = Place(dialog.FindBox), name = Place(dialog.TitleMark);
                     Assert.True(box.Left >= name.Right + 8 && box.Right <= Place(dialog.FindClose).Left - 6, $"{where}: the box is at {box}, the name ends at {name.Right:0}, the X starts at {close.Left:0}.");
                     Assert.True(box.Width is >= 150 and <= 280 && box.Top >= bar.Top && box.Bottom <= bar.Bottom, $"{where}: the box is at {box} in {bar}.");
                     // The list is as wide as the box it hangs from, and a name too long for it goes on in a second line.
