@@ -55,6 +55,12 @@ public sealed class TabGlideTests
             strip.UpdateLayout();
             Assert.IsType<TransformGroup>(tabs[1].RenderTransform);
 
+            // Changes before the next frame are one glide, and this is about a second one.
+            var frame = new System.Windows.Threading.DispatcherFrame();
+            void Drawn(object? sender, EventArgs e) { CompositionTarget.Rendering -= Drawn; frame.Continue = false; }
+            CompositionTarget.Rendering += Drawn;
+            System.Windows.Threading.Dispatcher.PushFrame(frame);
+
             // A glide that has finished takes its transform off again (Anim.EndSlide), the way a drag does too.
             tabs[1].RenderTransform = null;
             tabs[2].RenderTransform = null;
