@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.0] - Unreleased
 
-1.9.0 gives KillerShell a new look with new icons, adds folder sizes and the Exposure theme, and reworks the keyboard shortcuts.
+1.9.0 gives KillerShell a new look with new icons, adds folder sizes, the Exposure theme, Dutch and Thai, and reworks the keyboard shortcuts.
 
 ### Fixed
 - Renaming a file to a name that's taken asks whether to replace the other file.
