@@ -205,10 +205,10 @@ namespace KillerShell.Services
             if (process == null) { to.Dispose(); from.Dispose(); return null; }
 
             var helper = new HelperProcess(process, to, from);
+            // At normal priority. Below it, a helper gets no turn at all while other programs use every core.
             try
             {
                 if (Job != IntPtr.Zero) AssignProcessToJobObject(Job, process.Handle);
-                process.PriorityClass = ProcessPriorityClass.BelowNormal;
             }
             catch (Exception error) when (error is Win32Exception or InvalidOperationException) { }
             if (helper.Within(limit, () => helper._from.ReadByte() == 1)) return helper;

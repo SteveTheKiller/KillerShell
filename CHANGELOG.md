@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The language and theme menus scroll in a low window, so the last ones can be reached.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - A tab inside an archive has its files again after a restart.
+- Thumbnails and previews of videos, PDFs and Office files show while the PC is busy too. They could stay away until KillerShell was restarted.
 - Esc closes the Fonts card, and closes the cards over a terminal or a document too.
 - A maximized window shows the Restore button right away, and the button's hint says so.
 - The green and amber status marks follow Windows' contrast themes.
