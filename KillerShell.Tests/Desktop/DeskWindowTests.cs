@@ -189,11 +189,16 @@ public static class DeskWindowScenario
         DeskCommands.Rename(desk, [Pick("Blank.zip"), Pick("new.txt")]);
         Until(() => Desks.Spots.ContainsKey("Set (1).zip") && Desks.Spots.ContainsKey("Set (2).txt"), "both renamed");
         Assert.Equal(spot, Desks.Spots["Set (1).zip"]);
-        DeskCommands.Undo(desk);
+        // With the file list's keys.
+        Assert.True(DeskCommands.Run(desk, Key.Z, ModifierKeys.Control));
         Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back");
-        DeskCommands.Undo(desk, redo: true);
+        Assert.True(DeskCommands.Run(desk, Key.Y, ModifierKeys.Control));
         Until(() => Desks.Spots.ContainsKey("Set (1).zip") && Desks.Spots.ContainsKey("Set (2).txt"), "both renamed again");
         Assert.Equal(spot, Desks.Spots["Set (1).zip"]);
+        Assert.True(DeskCommands.Run(desk, Key.Z, ModifierKeys.Control));
+        Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back once more");
+        Assert.True(DeskCommands.Run(desk, Key.Z, ModifierKeys.Control | ModifierKeys.Shift));
+        Until(() => Desks.Spots.ContainsKey("Set (1).zip") && Desks.Spots.ContainsKey("Set (2).txt"), "both renamed by the other redo key");
         DeskCommands.Undo(desk);
         Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back again");
         DeskCommands.Undo(desk);

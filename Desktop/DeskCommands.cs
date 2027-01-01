@@ -45,6 +45,8 @@ namespace KillerShell.Desktop
                 case (Key.C, Ctrl): Copy(desk, icons, cut: false); break;
                 case (Key.X, Ctrl): Copy(desk, icons, cut: true); break;
                 case (Key.V, Ctrl): Paste(desk, null); break;
+                case (Key.Z, Ctrl): Undo(desk); break;
+                case (Key.Y, Ctrl) or (Key.Z, Ctrl | Shift): Undo(desk, redo: true); break;
                 case (Key.C, Ctrl | Shift): CopyPath(desk, icons); break;
                 case (Key.N, Ctrl | Shift): NewFolder(desk, null); break;
                 case (Key.O, Ctrl | Shift): OpenWith(desk, icons); break;
