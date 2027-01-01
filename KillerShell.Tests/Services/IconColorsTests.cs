@@ -60,8 +60,8 @@ public static class IconColorsScenario
                     }
                     else if (icon.EndsWith("_document_icon", StringComparison.Ordinal))
                     {
-                        Near(top, picture, 154, 90, name);
-                        Near(bottom, picture, 342, 442, name);
+                        Near(top, picture, 197, 73, name);
+                        Near(bottom, picture, 345, 431, name);
                     }
                 }
             Assert.NotNull(IconColors.Make("small/teal_bin_full_icon_16"));
@@ -87,8 +87,8 @@ public static class IconDrawingsScenario
     // Measured when the layers were made. The drawings are at most 256 colors each, which put them as far from what was drawn.
     private static readonly Dictionary<int, (double Most, double Share, double Average)> Allowed = new()
     {
-        [16] = (2, 0, .05), [20] = (2, 0, .05), [24] = (2, 0, .05), [30] = (17, .35, .60), [32] = (15, .28, .61),
-        [36] = (13, .21, .58), [40] = (16, .33, .58), [48] = (15, .26, .57), [512] = (29, .78, .73),
+        [16] = (2, 0, .05), [20] = (2, 0, .05), [24] = (2, 0, .05), [30] = (2, 0, .17), [32] = (2, 0, .15),
+        [36] = (2, 0, .16), [40] = (2, 0, .13), [48] = (2, 0, .12), [512] = (22, .15, .24),
     };
 
     public static void Run()

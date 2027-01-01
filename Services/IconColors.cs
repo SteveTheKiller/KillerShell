@@ -19,7 +19,7 @@ namespace KillerShell.Services
         // both. A loss of nothing is 160.
         private const int Nothing = 43, Range = 170, NoLoss = 160;
 
-        // What red does to the blood and yellow to a symbol, so both can be seen on it: one less the other, blue first.
+        // What red and pink do to the blood and yellow to a symbol, so both can be seen on it: one less the other, blue first.
         private static readonly double[] BloodOnRed = [8 - 28, 0 - 28, 92 - 215];
         private const double SymbolOnYellow = 20 - 223;
 
@@ -32,7 +32,7 @@ namespace KillerShell.Services
             if (color == null) return null;
             name = name.Substring(color.Length + 1);
             return PixelArt.Read("color/" + name) is { } layers && PixelArt.Read(folder + name) is { } black
-                ? Paint(black, layers, (Color)ColorConverter.ConvertFromString(top), (Color)ColorConverter.ConvertFromString(bottom), color == "Red", color == "Yellow")
+                ? Paint(black, layers, (Color)ColorConverter.ConvertFromString(top), (Color)ColorConverter.ConvertFromString(bottom), color is "Red" or "Magenta", color == "Yellow")
                 : null;
         }
 

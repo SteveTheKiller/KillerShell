@@ -19,7 +19,6 @@ rgb = lambda text: np.array([int(text[i:i + 2], 16) for i in (1, 3, 5)], float)
 COLORS = {name: (rgb(top), rgb(bottom)) for name, top, bottom in (
     ('red', '#F36661', '#CD403B'), ('orange', '#FEAC42', '#D8861C'), ('yellow', '#FFEF16', '#EAD900'), ('green', '#34BB62', '#0E953C'),
     ('teal', '#35CEBE', '#0FA898'), ('blue', '#5B96EF', '#3570C9'), ('purple', '#CF98F9', '#A972D3'), ('magenta', '#FF68DF', '#EF42B9'))}
-PLAIN = [name for name in COLORS if name not in ('red', 'yellow')]           # these two also change the blood or the symbol
 BLOOD, DARK_BLOOD, SYMBOL, DARK_SYMBOL = np.array([215., 28, 28]), np.array([92., 0, 8]), 223., 20.
 NOTHING, ALL, MIDDLE = 43, 213, 160                                          # how the parts and what was lost are written down
 LOW, HIGH = -NOTHING / 170, (255 - NOTHING) / 170
@@ -34,7 +33,7 @@ def paint(black, color, body, blood, symbol, lost, down, always):
     """The icon in a color, from the black one and its layers, as Services/IconColors.cs does it."""
     top, bottom = COLORS[color]
     made = solid(black) + np.where(at_an_end(black), lost[..., None], 0) + body[..., None] * (top * (1 - down) + bottom * down)
-    if color == 'red': made += blood[..., None] * (DARK_BLOOD - BLOOD)
+    if color in ('red', 'magenta'): made += blood[..., None] * (DARK_BLOOD - BLOOD)
     if color == 'yellow' or always: made += symbol[..., None] * (DARK_SYMBOL - SYMBOL)
     alpha = black[..., 3:]
     return np.concatenate([np.where(alpha > 0, made * 255 / np.maximum(alpha, 1), 0).clip(0, 255).round(), alpha], 2)
@@ -47,11 +46,12 @@ def off(made, wanted):
 
 
 def gradient(change, size):
-    """The rows where the color begins and ends, from how much of the two each row has."""
-    known = np.array([[COLORS[c][0][i], COLORS[c][1][i], *(1. if k == i else 0. for k in range(3))] for c in PLAIN for i in range(3)])
-    found = np.linalg.lstsq(known, np.stack([change[c][..., i].sum(1) for c in PLAIN for i in range(3)]), rcond=None)[0]
-    much = found[0] + found[1]; down = np.where(much > .6, found[1] / np.maximum(much, 1e-6), 0); inside = (much > .6) & (down > .06) & (down < .94)
-    slope, start = np.polyfit(np.arange(size)[inside], down[inside], 1, w=much[inside])
+    """The rows where the color begins and ends, from the pixels that are nothing but the color."""
+    way = np.concatenate([COLORS[c][1] - COLORS[c][0] for c in COLORS])
+    past = np.concatenate([change[c] - COLORS[c][0] for c in COLORS], 2)
+    down = past @ way / (way @ way); pure = (abs(past - down[..., None] * way).max(2) < 1.6) & (down > .02) & (down < .98)
+    rows = np.flatnonzero(pure.any(1)); much = pure.sum(1)[rows]
+    slope, start = np.polyfit(rows, [down[y][pure[y]].mean() for y in rows], 1, w=much)
     return np.round(np.clip(slope * np.arange(size) + start, 0, 1) * 255)[:, None, None] / 255
 
 
@@ -65,7 +65,7 @@ def layers(black, wanted, size, always):
     for c, (top, bottom) in COLORS.items():
         now = solid(wanted[c]); telling[c] = ((now > .6) & (now < alpha - .6) | (abs(change[c]) < .01)) * 1.
         part = parts[c] = np.zeros((size, size, 3, 4)); part[..., 0] = np.broadcast_to(top * (1 - down) + bottom * down, (size, size, 3)); part[..., 3] = end
-        if c == 'red': part[..., 1] = DARK_BLOOD - BLOOD
+        if c in ('red', 'magenta'): part[..., 1] = DARK_BLOOD - BLOOD
         if c == 'yellow' or always: part[..., 2] = DARK_SYMBOL - SYMBOL
         square += np.einsum('xyc,xyci,xycj->xyij', telling[c], part, part); right += np.einsum('xyc,xyci,xyc->xyi', telling[c], part, change[c])
     square[..., range(4), range(4)] += np.array([1e-2, 1e-2, 1e-2, 1e-3])

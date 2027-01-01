@@ -1,6 +1,6 @@
 # The color layers
 
-KillerShell shows its folder, bin and file icons in nine colors. The black ones are pictures, in the folder above and in `small`. The other eight colors have no pictures of their own. For each icon and size there is one picture here that says what a color does to the black one, and `Services/IconColors.cs` puts the color on when the icon is first shown. All of it takes 2.5 MB, where a copy in every color took 11 MB.
+KillerShell shows its folder, bin and file icons in nine colors. The black ones are pictures, in the folder above and in `small`. The other eight colors have no pictures of their own. For each icon and size there is one picture here that says what a color does to the black one, and `Services/IconColors.cs` puts the color on when the icon is first shown. All of it takes 0.8 MB, where a copy in every color takes 7 MB.
 
 Nothing here is edited by hand. `scripts/make-icon-colors.py` makes these pictures from the finished icons.
 
@@ -15,7 +15,7 @@ It is a PNG with 8 bits each of red, green, blue and alpha, one column wider tha
 | Channel | Says, for the pixel in the same place |
 | --- | --- |
 | Red | How much of it takes the color (the body) |
-| Green | How much of it is blood that turns dark on red |
+| Green | How much of it is blood that turns dark on red and pink (magenta) |
 | Blue | How much of it is a symbol that turns dark on yellow |
 | Alpha | How far the black picture's own colors ran past the end of their range, where they were cut off |
 
@@ -35,7 +35,7 @@ For each of a pixel's three colors, with the black picture's value counted as mu
 
 1. Where that value is 0, or as high as the pixel's alpha allows, add what was lost (alpha less 160).
 2. Add the body's part of the gradient's color in that row.
-3. On red, add the blood's part of the way from the blood (215, 28, 28) to the dark blood (92, 0, 8).
+3. On red and pink, add the blood's part of the way from the blood (215, 28, 28) to the dark blood (92, 0, 8).
 4. On yellow, or where the last column says always, add the symbol's part of the way from its light gray (223) to its dark one (20).
 5. Divide by the alpha again, and keep the result between 0 and 255. The alpha stays as it is in the black picture.
 
@@ -49,7 +49,7 @@ It needs the finished icon in black and in the eight colors, in all nine sizes, 
 
     python scripts/make-icon-colors.py <the icon set's folder> <icon>
 
-The colored pictures have to be the same drawing as the black one: the same outline, shadow and alpha, with the body in a gradient from the color's top to its bottom, dark blood on red only, and a dark symbol on yellow only, or on every color for an icon whose name starts with `bin_`. Anything else a color changes would be lost. The script prints how far the result is from the finished pictures, and `IconColorsTests` holds the app to it.
+The colored pictures have to be the same drawing as the black one: the same outline, shadow and alpha, with the body in a gradient from the color's top to its bottom, dark blood on red and pink only, and a dark symbol on yellow only, or on every color for an icon whose name starts with `bin_`. Anything else a color changes would be lost. The script prints how far the result is from the finished pictures, and `IconColorsTests` holds the app to it.
 
 ## How close it comes
 
@@ -57,8 +57,8 @@ Measured against the finished pictures of 52 icons in eight colors, in levels of
 
 | Size | On average | Pixels more than 4 off | Furthest |
 | --- | --- | --- | --- |
-| 16, 20 and 24 | 0.04 | none | 2 |
-| 30 to 48 | 0.57 | 0.3 of 100 | 17 |
-| 512 | 0.71 | 0.8 of 100 | 29 |
+| 16, 20 and 24 | 0.03 | none | 2 |
+| 30 to 48 | 0.13 | none | 2 |
+| 512 | 0.22 | 0.1 of 100 | 22 |
 
-The finished pictures hold at most 256 colors each, chosen for each one on its own. That alone puts the large ones 0.75 levels from the drawings they come from.
+The finished pictures hold at most 256 colors each, chosen for each one on its own.
