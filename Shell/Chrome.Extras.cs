@@ -76,6 +76,7 @@ namespace KillerShell.Shell
             if (ClassicMinimizeGlyph == null) return;
             bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
             bool restored = WindowState == WindowState.Maximized;
+            MaximizeBtn.SetResourceReference(ToolTipProperty, restored ? "Str_Menu_Restore" : "Str_Menu_Maximize");   // a screen reader says it too
             MinimizeGlyph.Visibility = MaximizeGlyph.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
             ClassicMinimizeGlyph.Visibility = classic ? Visibility.Visible : Visibility.Collapsed;
             ClassicMaximizeGlyph.Visibility = classic && !restored ? Visibility.Visible : Visibility.Collapsed;
