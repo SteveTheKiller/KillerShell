@@ -1274,16 +1274,11 @@
                 <!-- Details-view column headers. Collapsed in the other two views. The column
                      widths are duplicated in DetailsRowTemplate below and the right margin
                      hand-clears the scrollbar; keep the two in step if you change either. -->
-                <!-- Styled to match KillerScan's DataGrid column headers (MainWindow.xaml,
-                     DataGrid.ColumnHeaderStyle): TableHeaderBrush behind, MutedTextBrush type at
-                     11.5 semibold so the headings read as headings over 11px rows, and the accent
-                     stripe underneath as a 1px HeaderLineBrush bottom border rather than the
-                     pane's own gray. Square corners: the band sits under the
-                     location row, so a rounded top cuts two notches into a straight seam, and when
-                     the row is hidden the frame clips the band to its inner border corners. -->
+                <!-- The kit's table headings (HeadFace in CutFace.cs): each is a cut piece on the list's own
+                     paper, with nothing behind them and no line below. 98SE and a contrast theme have
+                     the strip with its line instead. Transparent, so the gaps take the right click. -->
                 <Border x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed"
-                        Background="{DynamicResource TableHeaderBrush}" BorderBrush="{DynamicResource HeaderLineBrush}"
-                        BorderThickness="0,0,0,1"
+                        Background="Transparent"
                         Focusable="True" KeyboardNavigation.IsTabStop="True"
                         AutomationProperties.Name="{DynamicResource Str_A11y_ColumnHeadings}"
                         AutomationProperties.HelpText="{DynamicResource Str_A11y_ColumnHeadingsHelp}"
@@ -1291,15 +1286,22 @@
                         PreviewKeyUp="DetailsHeader_PreviewKeyUp"
                         MouseRightButtonUp="DetailsHeader_MouseRightButtonUp">
                   <Grid>
-                  <!-- Its own grain, for the reason the location row above carries one: the
-                       pane's grain layer is painted first, so this band's opaque face covered it
-                       and the band came out as a flat strip between two textured surfaces. The
-                       inset that used to be the Border's Padding is the scroll viewer's Margin
-                       now, because a Border's Padding insets its WHOLE child, grain included, and
-                       would leave an untextured frame around the band. -->
-                  <Border IsHitTestVisible="False"
-                          Background="{DynamicResource GrainTileBrush}"
-                          Opacity="{DynamicResource GrainOpacity}"/>
+                  <Grid.RowDefinitions>
+                      <RowDefinition Height="*"/>
+                      <RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                  <!-- The list's paper, its theme's artwork and its grain. -->
+                  <Grid Grid.RowSpan="2" IsHitTestVisible="False" Visibility="{DynamicResource CutVisibility}">
+                      <Border Background="{DynamicResource ListPaneBrush}"/>
+                      <Border Background="{DynamicResource ListPaneBrush}" kc:ThemeMotif.Part="Window" kc:ThemeMotif.BaseBrush="ListPaneBrush"/>
+                      <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                  </Grid>
+                  <Border x:Name="DetailsHeaderBand" IsHitTestVisible="False" Visibility="{DynamicResource UncutVisibility}"
+                          Background="{DynamicResource TableHeaderBrush}">
+                      <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                  </Border>
+                  <Border x:Name="DetailsHeaderLine" Grid.Row="1" Height="1" IsHitTestVisible="False" Visibility="{DynamicResource UncutVisibility}"
+                          Background="{DynamicResource HeaderLineBrush}"/>
                   <!-- The header lives inside a scroll viewer with BOTH bars disabled, which is
                        not about scrolling at all - it is the only thing that stops this Grid's
                        width reaching the window.
@@ -1315,9 +1317,16 @@
                        the tab strip is wrapped the same way. -->
                   <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                                 VerticalScrollBarVisibility="Disabled"
-                                FocusVisualStyle="{x:Null}"
-                                Margin="{Binding ViewState.HeaderPad, RelativeSource={RelativeSource AncestorType=local:FilePane}}">
-                    <Grid>
+                                FocusVisualStyle="{x:Null}">
+                    <!-- Ends where the rows do, with the scroll bar and without it (RowStrip.KeepOver in FilePane.xaml.cs). -->
+                    <Grid x:Name="DetailsHeadings">
+                    <Grid kc:HeadFace.IsRow="True" Margin="{Binding ViewState.HeaderPad, RelativeSource={RelativeSource AncestorType=local:FilePane}}">
+                        <Grid.Resources>
+                            <!-- 2 px free on each side. Size's own is at its end 0, or its words would touch the edge. -->
+                            <Style x:Key="HeadPiece" TargetType="Button" BasedOn="{StaticResource ColHeaderBtn}">
+                                <Setter Property="kc:HeadFace.Room" Value="2,3,2,1"/>
+                            </Style>
+                        </Grid.Resources>
                         <Grid.ColumnDefinitions>
                             <!-- Tracks the row's icon column, or every row sits off its heading. -->
                             <ColumnDefinition Width="{Binding ViewState.RowIconColumn, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
@@ -1338,65 +1347,67 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <!-- The arrow is docked before the words get the rest, so words that don't fit end with three dots and it stays. -->
-                        <Button Grid.Column="1" Style="{StaticResource ColHeaderBtn}" Click="ColName_Click">
+                        <!-- The first piece begins where the rows do, over the icons too. -->
+                        <Button x:Name="ColNameHead" Grid.Column="1" Style="{StaticResource ColHeaderBtn}" Click="ColName_Click"
+                                kc:HeadFace.Room="{Binding ViewState.NameHeadRoom, RelativeSource={RelativeSource AncestorType=local:FilePane}}">
                             <DockPanel>
                                 <TextBlock x:Name="ColNameArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Name}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Name}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="2" Style="{StaticResource ColHeaderBtn}" Click="ColFolder_Click">
+                        <Button Grid.Column="2" Style="{StaticResource HeadPiece}" Click="ColFolder_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColFolderArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Folder}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Folder}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
                         <!-- The arrow stands first here, so the heading ends where the numbers do. -->
-                        <Button Grid.Column="3" Style="{StaticResource ColHeaderBtn}" HorizontalContentAlignment="Right" Padding="6,0,4,0" Click="ColSize_Click">
+                        <Button Grid.Column="3" Style="{StaticResource ColHeaderBtn}" kc:HeadFace.Room="2,3,0,1" HorizontalContentAlignment="Right" Padding="6,0,4,0" Click="ColSize_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColSizeArrow" DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Size}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Size}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="4" Style="{StaticResource ColHeaderBtn}" Click="ColModified_Click">
+                        <Button Grid.Column="4" Style="{StaticResource HeadPiece}" Click="ColModified_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColModArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="ColModifiedText" Text="{DynamicResource Str_Col_Modified}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColModifiedText" kc:HeadFace.Words="{DynamicResource Str_Col_Modified}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="5" Style="{StaticResource ColHeaderBtn}" Click="ColType_Click">
+                        <Button Grid.Column="5" Style="{StaticResource HeadPiece}" Click="ColType_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColTypeArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Type}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Type}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="6" Style="{StaticResource ColHeaderBtn}" Click="ColCreated_Click">
+                        <Button Grid.Column="6" Style="{StaticResource HeadPiece}" Click="ColCreated_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColCreatedArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Created}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Created}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="7" Style="{StaticResource ColHeaderBtn}" Click="ColDimensions_Click">
+                        <Button Grid.Column="7" Style="{StaticResource HeadPiece}" Click="ColDimensions_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColDimensionsArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Details_Dimensions}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Details_Dimensions}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="8" Style="{StaticResource ColHeaderBtn}" Click="ColDuration_Click">
+                        <Button Grid.Column="8" Style="{StaticResource HeadPiece}" Click="ColDuration_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColDurationArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Details_Duration}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Details_Duration}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="9" Style="{StaticResource ColHeaderBtn}" Click="ColArtist_Click">
+                        <Button Grid.Column="9" Style="{StaticResource HeadPiece}" Click="ColArtist_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColArtistArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Artist}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_Artist}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
-                        <Button Grid.Column="10" Style="{StaticResource ColHeaderBtn}" Click="ColDateTaken_Click">
+                        <Button Grid.Column="10" Style="{StaticResource HeadPiece}" Click="ColDateTaken_Click">
                             <DockPanel>
                                 <TextBlock x:Name="ColDateTakenArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_DateTaken}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock kc:HeadFace.Words="{DynamicResource Str_Col_DateTaken}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                             </DockPanel>
                         </Button>
 
@@ -1490,6 +1501,7 @@
                                 PreviewMouseMove="ColGrip_MouseMove"
                                 PreviewMouseLeftButtonUp="ColGrip_MouseUp"
                                 ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                    </Grid>
                     </Grid>
                   </ScrollViewer>
                   </Grid>
@@ -2476,12 +2488,17 @@
                              headers above. Column widths and the scrollbar-clearing right pad
                              are duplicated from DetailsHeader; change both together. -->
                         <DataTemplate x:Key="DetailsRowTemplate" DataType="{x:Type models:SearchResult}">
-                            <Border Cursor="Hand" Tag="{Binding FilePath}"
+                            <!-- The kit's strip (RowStrip in CutFace.cs), the way its file window has it: every second one is
+                                 tinted, and each group starts over. 98SE has no stripes here. -->
+                            <kc:RowStrip Cursor="Hand" Tag="{Binding FilePath}" kc:RowStripes.Counted="True"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
-                                <Border.Style>
-                                    <Style TargetType="Border">
+                                <kc:RowStrip.Style>
+                                    <Style TargetType="kc:RowStrip">
                                         <Setter Property="Background" Value="Transparent"/>
                                         <Style.Triggers>
+                                            <Trigger Property="kc:RowStripes.Odd" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource FileRowAltBrush}"/>
+                                            </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                                             </Trigger>
@@ -2490,7 +2507,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>
+                                </kc:RowStrip.Style>
                                 <!-- RowPad sits on the columns, so the row's fill has its whole width. -->
                                 <Grid>
                                 <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}"
@@ -2603,7 +2620,7 @@
                                     </TextBlock>
                                 </Grid>
                                 </Grid>
-                            </Border>
+                            </kc:RowStrip>
                         </DataTemplate>
 
                         <svc:GroupNameConverter x:Key="GroupName"/>

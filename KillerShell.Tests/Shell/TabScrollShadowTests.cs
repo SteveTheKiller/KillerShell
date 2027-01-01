@@ -21,7 +21,7 @@ public sealed class TabScrollShadowTests
         => RuntimeComponentProcess.Run(nameof(TabScrollShadowScenario));
 
     [Fact]
-    public Task PerformancePageKeepsItsBottomScrollShadow()
+    public Task PerformancePageFadesOutAtItsFoot()
         => RuntimeComponentProcess.Run(nameof(PerformanceScrollShadowScenario));
 
     [Fact]
@@ -139,6 +139,13 @@ internal static class PaneRender
         return null;
     }
 
+    /// <summary>How much of the content is gone right at the top or the foot of what scrolls, of 255.</summary>
+    internal static int Faded(ScrollViewer scroller, bool bottom)
+    {
+        var presenter = (UIElement)scroller.Template.FindName("PART_ScrollContentPresenter", scroller);
+        return presenter.OpacityMask is LinearGradientBrush mask ? 255 - mask.GradientStops[bottom ? mask.GradientStops.Count - 1 : 0].Color.A : 0;
+    }
+
     internal static ScrollViewer? FindScroller(DependencyObject root)
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
@@ -151,47 +158,55 @@ internal static class PaneRender
     }
 }
 
-public sealed class ScrollShadowStrengthTests
+public sealed class ScrollFadeTests
 {
     [Fact]
-    public Task TheScrollShadowIsGentleOnLightAndFullOnDark()
-        => RuntimeComponentProcess.Run(nameof(ScrollShadowStrengthScenario));
+    public Task APageFadesOutWhereMoreOfItLies()
+        => RuntimeComponentProcess.Run(nameof(ScrollFadeScenario));
 }
 
-/// <summary>
-/// The shared scroll shadow drawn over white, without a window. Black at half strength suits a
-/// dark page but turned Light's pale one mid-gray.
-/// </summary>
-public static class ScrollShadowStrengthScenario
+/// <summary>A black page that scrolls, on white and without a window. 98SE has no fade.</summary>
+public static class ScrollFadeScenario
 {
     public static void Run()
     {
         var app = RuntimeComponentProcess.StartApplication();
         try
         {
-            foreach (string cue in new[] { "ScrollTopCue", "ScrollBottomCue", "ScrollLeftCue", "ScrollRightCue" })
+            foreach (var theme in new[] { Theme.Light, Theme.Dark, Theme.SE98 })
             {
-                Assert.InRange(Darkest(app, Theme.Light, cue), 195, 220);
-                Assert.InRange(Darkest(app, Theme.Dark, cue), 120, 140);
-                Assert.Equal(255, Darkest(app, Theme.SE98, cue));
+                ThemeManager.Apply(theme);
+                var scroller = new ScrollViewer
+                {
+                    Style = (Style)app.FindResource("ShadowScrollViewer"), Padding = new Thickness(0),
+                    Content = new System.Windows.Shapes.Rectangle { Height = 400, Fill = Brushes.Black },
+                };
+                var page = new Grid { Width = 80, Height = 80, Background = Brushes.White, Children = { scroller } };
+                bool fades = theme != Theme.SE98;
+                Check(theme + " at the top", 0, above: false, below: fades);
+                Check(theme + " in the middle", 100, above: fades, below: fades);
+                Check(theme + " at the end", 320, above: fades, below: false);
+
+                void Check(string what, double offset, bool above, bool below)
+                {
+                    page.Measure(new Size(80, 80));
+                    page.Arrange(new Rect(0, 0, 80, 80));
+                    page.UpdateLayout();
+                    scroller.ScrollToVerticalOffset(offset);
+                    page.UpdateLayout();
+                    page.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(page.UpdateLayout));
+                    var shot = new RenderTargetBitmap(80, 80, 96, 96, PixelFormats.Pbgra32);
+                    shot.Render(page);
+                    var pixels = new byte[80 * 80 * 4];
+                    shot.CopyPixels(pixels, 80 * 4, 0);
+                    int At(int y) => pixels[(y * 80 + 30) * 4];
+                    Assert.True(above ? At(0) > 220 : At(0) < 5, $"{what}: the first line is {At(0)}.");
+                    Assert.True(below ? At(79) > 220 : At(79) < 5, $"{what}: the last line is {At(79)}.");
+                    Assert.True(At(18) < 5 && At(61) < 5, $"{what}: 18 units in it is {At(18)} and {At(61)}.");
+                }
             }
         }
         finally { app.Shutdown(); }
-    }
-
-    private static int Darkest(Application app, Theme theme, string cue)
-    {
-        ThemeManager.Apply(theme);
-        var page = new Grid { Width = 80, Height = 80, Background = Brushes.White };
-        page.Children.Add(new Border { Style = (Style)app.FindResource(cue) });
-        page.Measure(new Size(80, 80));
-        page.Arrange(new Rect(0, 0, 80, 80));
-        page.UpdateLayout();
-        var shot = new RenderTargetBitmap(80, 80, 96, 96, PixelFormats.Pbgra32);
-        shot.Render(page);
-        var pixels = new byte[80 * 80 * 4];
-        shot.CopyPixels(pixels, 80 * 4, 0);
-        return Enumerable.Range(0, 80 * 80).Min(i => (int)pixels[i * 4]);
     }
 }
 
@@ -214,8 +229,9 @@ public static class TabScrollShadowScenario
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => scroller.VerticalOffset > 60);
 
-        // The list's cue leaves out its tab.
-        ShellWindowFixture.PumpUntil(() => scroller.Resources.Contains("ScrollBottomCueMask"));
+        // The list's foot is whole over its tab, and fades out at the top.
+        ShellWindowFixture.PumpUntil(() => PaneRender.Faded(scroller, bottom: false) > 200);
+        Assert.Equal(0, PaneRender.Faded(scroller, bottom: true));
 
         var tabFace = MenuBarTabBlendScenario.TabBorder(pane, pane.Active);
         var peek = PaneRender.FindNamedBorder(tabFace, "tabListPeek")!;
@@ -234,17 +250,16 @@ public static class TabScrollShadowScenario
                 brightest = Math.Max(brightest, PaneRender.Luma(seen, stride, px, py));
         Assert.True(brightest > 120, "The cut-off icons must show through the tab's face: brightest " + brightest.ToString("0"));
 
-        // Scrolled to the end there is nothing below, so the peek goes and the
-        // gap in the list's cue goes too.
+        // Scrolled to the end there is nothing below, so the peek goes, and there is nothing to fade out for.
         scroller.ScrollToEnd();
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => !pane.HasBottomTabPeek);
-        Assert.False(scroller.Resources.Contains("ScrollBottomCueMask"));
+        Assert.Equal(0, PaneRender.Faded(scroller, bottom: true));
     }
 }
 
 /// <summary>
-/// The Performance page scrolls its tiles under the same bottom shadow as the file list with the tabs on top
+/// The Performance page's tiles fade out at its foot as the file list does, with the tabs on top
 /// and below. Below, a strip of bare page is left between the tiles and the tab.
 /// </summary>
 public static class PerformanceScrollShadowScenario
@@ -267,26 +282,17 @@ public static class PerformanceScrollShadowScenario
         ShellWindowFixture.PumpUntil(() => PaneRender.FindScroller(pane.PerformanceSlot) is ScrollViewer s && s.ScrollableHeight > 30);
         var scroller = PaneRender.FindScroller(pane.PerformanceSlot)!;
 
-        // Tabs on top: the scroller's own 28px cue darkens the page's foot.
         window.SetTabPlacement(bottom: false, persist: false);
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => !pane.HasBottomTabPeek);
-        double scale = PaneRender.DeviceScale(window);
-        Rect page = PaneRender.Device(PaneRender.BoundsIn(scroller, PaneRender.Screen(window)), scale);
-        byte[] shaded = PaneRender.Pixels(window, "perf-shadow-top", out _, out int height, out int stride);
-        scroller.Resources["ScrollBottomCueBrush"] = Brushes.Transparent;
-        byte[] plain = PaneRender.Pixels(window, "perf-shadow-top-plain", out _, out _, out _);
-        scroller.Resources.Remove("ScrollBottomCueBrush");
-        int foot = (int)page.Bottom - 2;
-        double ratio = BottomShadow.RowLuma(shaded, stride, page, foot) / Math.Max(1, BottomShadow.RowLuma(plain, stride, page, foot));
-        Assert.True(ratio < 0.85, "Tabs on top: the Performance page's foot must carry the scroll shadow: " + ratio.ToString("0.00"));
+        ShellWindowFixture.PumpUntil(() => PaneRender.Faded(scroller, bottom: true) > 200, diagnostic: () => "tabs on top, " + PaneRender.Faded(scroller, bottom: true) + " gone at the foot");
 
-        // Tabs below: the cards keep their shadow and stop short of the tab, which joins the bare page.
+        // Tabs below: the cards fade out too and stop short of the tab, which joins the bare page.
         window.SetTabPlacement(bottom: true, persist: false);
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => pane.Active!.Perf!.TabBelow);
         Assert.False(pane.HasBottomTabPeek);
-        Assert.False(scroller.Resources.Contains("ScrollBottomCueBrush"));
+        ShellWindowFixture.PumpUntil(() => PaneRender.Faded(scroller, bottom: true) > 200, diagnostic: () => "tabs below, " + PaneRender.Faded(scroller, bottom: true) + " gone at the foot");
         BottomShadow.Join(window, pane, "perf-shadow-bottom", out _, out _, out _);
 
         // The cards scroll right to the foot of the room they have: the scroller holds no strip of its own under them.

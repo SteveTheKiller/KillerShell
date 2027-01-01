@@ -78,7 +78,7 @@ public static class RecycleBinViewScenario
             ShellWindowFixture.PumpUntil(() => pane.Active.Results.Count == 4, diagnostic: () => "rows=" + pane.Active.Results.Count + " status=" + pane.Active.StatusKey);
             Assert.Equal("Recycle Bin", pane.Active.Title);
             Assert.Equal("Recycle Bin", pane.ScopePathLabel.Text);
-            Assert.Equal("deleted", pane.ColModifiedText.Text);
+            Assert.Equal("Deleted", pane.ColModifiedText.Text);
             Assert.False(pane.ViewState.LocationHidden);
             Assert.False(pane.NavUpBtn.IsEnabled);
             Assert.NotNull(new TabFolderIconConverter().Convert(pane.Active, typeof(ImageSource), null!, System.Globalization.CultureInfo.InvariantCulture));
@@ -136,7 +136,7 @@ public static class RecycleBinViewScenario
             // Back in a folder, the date column and the hidden location are as they were.
             window.GoToFolder(fixture.Root);
             ShellWindowFixture.PumpUntil(() => pane.Active.Results.Count == 1);
-            Assert.Equal("modified", pane.ColModifiedText.Text);
+            Assert.Equal("Modified", pane.ColModifiedText.Text);
             Assert.True(pane.ViewState.LocationHidden);
         }
         finally { MainWindow.Bin = new RecycleBin(); }

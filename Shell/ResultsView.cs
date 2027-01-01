@@ -91,6 +91,7 @@ namespace KillerShell.Shell
                 Notify();
                 Notify(nameof(CardIconSize));
                 Notify(nameof(RowIconColumn));
+                Notify(nameof(NameHeadRoom));
                 Notify(nameof(ListItemWidth));
                 Notify(nameof(ListItemHeight));
             }
@@ -404,6 +405,7 @@ namespace KillerShell.Shell
                 Notify(nameof(RowPad));
                 Notify(nameof(CardPad));
                 Notify(nameof(HeaderPad));
+                Notify(nameof(NameHeadRoom));
             }
         }
 
@@ -460,12 +462,17 @@ namespace KillerShell.Shell
         // The header's own vertical padding is fixed - it is a band of type, not a row of
         // results, and letting it shrink would just make the column names harder to hit.
         // On the left it is the row's number and 2: the rows also have the list's own 8, and a
-        // heading's words have the 6 of its button.
+        // heading's words have the 6 of its button. None on the right: the last heading goes on
+        // to the end of the rows.
         private static readonly Thickness[] HeaderPads =
         [
-            new(22, 1, 36, 1), new(16, 1, 30, 1), new(12, 1, 26, 1),
-            new(10, 1, 24, 1), new(8, 1, 22, 1),
+            new(22, 1, 0, 1), new(16, 1, 0, 1), new(12, 1, 0, 1),
+            new(10, 1, 0, 1), new(8, 1, 0, 1),
         ];
+
+        // The first heading's piece reaches left over the icons, to where the rows' strips begin:
+        // the list's 8 and the strip's 2.
+        public Thickness NameHeadRoom => new(10 - HeaderPad.Left - RowIconColumn.Value, 3, 2, 1);
 
         public Thickness RowPad    => RowPads[_density];
         public Thickness CardPad   => CardPads[_density];

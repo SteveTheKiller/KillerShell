@@ -68,7 +68,7 @@ namespace KillerShell.Shell
             bool bin = InBin(Pane);
             Pane.ViewState.LocationHidden = browsing && !bin;
             string date = bin ? "Str_Col_Deleted" : "Str_Col_Modified";
-            Pane.ColModifiedText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, date);
+            Pane.ColModifiedText.SetResourceReference(Controls.HeadFace.WordsProperty, date);
             Pane.DetailsModifiedLabel.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, date);
             Pane.SortModifiedChoice.SetResourceReference(System.Windows.Controls.ContentControl.ContentProperty, date);
 

@@ -66,8 +66,10 @@ namespace KillerShell.Shell
             bool bottom = tabsBelow && pane.MenuBarHidden;
             if (WearsLocationRow(t))
             {
-                // What the tab meets with the bar put away: the details header on top, the page's foot below.
-                FrameworkElement content = !tabsBelow && pane.ViewMode == 2 ? pane.DetailsHeader : pane.ResultsSurface;
+                // What the tab meets with the bar put away: the list's paper, which the headings lie on too. 98SE and a
+                // contrast theme have a strip behind the headings.
+                FrameworkElement content = !tabsBelow && pane.ViewMode == 2 && pane.TryFindResource("CutPaper") is not true
+                    ? pane.DetailsHeaderBand : pane.ResultsSurface;
                 if (tabsBelow)
                 {
                     // The summary spans the bottom edge; side details leave the listing beside it.

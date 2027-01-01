@@ -15,7 +15,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class ThemeSurfaceRegressionTests
 {
     [Fact]
-    public Task BlackDetailsHeaderSharesTheContentSurfaceAndKeepsItsAccentRule()
+    public Task HeadingsLieOnTheListsOwnPaperAndClassicKeepsItsStrip()
         => RuntimeComponentProcess.Run(nameof(BlackHeaderSurfaceScenario));
 
     [Fact]
@@ -100,7 +100,7 @@ public static class BottomListingTabSurfaceScenario
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
             MatchSurface(pane.LocationRow.Background, "top tabs with the menu shown");
             window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
-            MatchSurface(pane.DetailsHeader.Background, "top tabs with the menu hidden");
+            MatchSurface(pane.DetailsHeaderBand.IsVisible ? pane.DetailsHeaderBand.Background : pane.ResultsSurface.Background, "top tabs with the menu hidden");
             // Back to the bar put away the next theme starts from, as set up above.
             PlaceTabs(bottom: true);
         }
@@ -134,9 +134,15 @@ public static class BlackHeaderSurfaceScenario
         var pane = fixture.Window.Pane;
         pane.ViewDetailsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         fixture.Window.UpdateLayout();
-        Assert.Equal(ColorOf(pane.ResultsSurface.Background), ColorOf(pane.DetailsHeader.Background));
-        Assert.Same(pane.FindResource("HeaderLineBrush"), pane.DetailsHeader.BorderBrush);
-        Assert.Equal(1, pane.DetailsHeader.BorderThickness.Bottom);
+        Assert.True(pane.DetailsHeader.IsVisible);
+        Assert.False(pane.DetailsHeaderBand.IsVisible);
+        Assert.False(pane.DetailsHeaderLine.IsVisible);
+
+        ThemeManager.Apply(Theme.SE98);
+        fixture.Window.UpdateLayout();
+        Assert.True(pane.DetailsHeaderBand.IsVisible);
+        Assert.Same(pane.FindResource("HeaderLineBrush"), pane.DetailsHeaderLine.Background);
+        Assert.Equal(1, pane.DetailsHeaderLine.ActualHeight);
     }
 
     internal static Color ColorOf(object brush) => Assert.IsType<SolidColorBrush>(brush).Color;

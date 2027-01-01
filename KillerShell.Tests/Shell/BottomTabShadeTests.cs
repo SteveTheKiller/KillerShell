@@ -16,8 +16,8 @@ using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
-/// <summary>With the tabs below the page, the folder's bar stands between its files and the open tab. The shadow that says there
-/// is more to scroll lies on the files, and the open tab is as bright as it is in a folder that fits. The window is built and
+/// <summary>With the tabs below the page, the folder's bar stands between its files and the open tab. The files fade out where
+/// more of them lie, and the open tab is as bright as it is in a folder that fits. The window is built and
 /// never shown, but there is a native window behind it.</summary>
 [Trait("Category", "Window")]
 [Collection(NativeAccessibilityCollection.Name)]
@@ -75,8 +75,8 @@ public static class BottomTabShadeScenario
         double apart = fits.Zip(scrolls, (a, b) => Math.Abs(a - b)).Max();
         Assert.True(apart <= 2, theme + ": the open tab is up to " + apart.ToString("0") + " of 255 levels off when the folder scrolls.");
 
-        // The files keep their own shadow at their foot.
-        Assert.False(list.Resources.Contains("ScrollBottomCueBrush"), theme + ": the files have no shadow of their own.");
+        // The files fade out at their foot, over the folder's bar.
+        Assert.True(PaneRender.Faded(list, bottom: true) > 200, theme + ": the files don't fade out over the folder's bar.");
 
         // With the bar hidden the files meet their tab, and the two are one surface.
         it.Window.SetMenuBar(pane, hidden: true, animate: false);
@@ -84,15 +84,15 @@ public static class BottomTabShadeScenario
         Assert.True(pane.HasBottomTabPeek, theme + ": the files don't run on into their tab.");
         list.ScrollToVerticalOffset(43);   // the room between two rows of icons is at the foot
         it.Settle(200);
+        Assert.True(PaneRender.Faded(list, bottom: true) == 0, theme + ": the files fade out where they run on into their tab.");
         Joined(theme + ", files", it, pane, bottom: true);
         it.Window.SetMenuBar(pane, hidden: false, animate: false);
         it.Settle(400);
         Assert.False(pane.HasBottomTabPeek, theme + ": the files still run on into the tab when the bar comes back.");
-        Assert.False(list.Resources.Contains("ScrollBottomCueMask"), theme + ": the mask stayed when the folder's bar came back.");
-        int over = Shade(pane, bottom: true, under: true);
-        Assert.True(over > 10, $"{theme}: over the folder's bar the files' edge is only {over} levels darker, {list.VerticalOffset:0} of {list.ScrollableHeight:0} scrolled.");
+        int over = PaneRender.Faded(list, bottom: true);
+        Assert.True(over > 200, $"{theme}: over the folder's bar only {over} of 255 is gone at the files' edge, {list.VerticalOffset:0} of {list.ScrollableHeight:0} scrolled.");
 
-        // The same with the tabs on top, where the shadow says there is more above.
+        // The same with the tabs on top, where the fade says there is more above.
         it.Window.SetMenuBar(pane, hidden: true, animate: false);
         it.Window.SetTabPlacement(bottom: false, persist: false);
         it.Settle(400);
@@ -101,7 +101,7 @@ public static class BottomTabShadeScenario
         Joined(theme + ", files with their tab on top", it, pane, bottom: false);
         it.Window.SetMenuBar(pane, hidden: false, animate: false);
         it.Settle(400);
-        Assert.True(Shade(pane, bottom: false, under: true) > 10, theme + ": the files' shadow has a gap under the folder's bar.");
+        Assert.True(PaneRender.Faded(list, bottom: false) > 200, theme + ": the files don't fade out under the folder's bar.");
 
         // Performance has no bar in between. Its tab is as gray below the page as it is on top of it.
         it.Window.OpenPerformanceMonitor();
@@ -116,15 +116,13 @@ public static class BottomTabShadeScenario
         Assert.InRange(OneSurface(theme + ", Performance with its tab below", pane, bottom: true), page - 2, page + 2);
     }
 
-    /// <summary>The page has its shadow beside the open tab and none across it, wherever the tab is.</summary>
+    /// <summary>The page and its open tab are one surface, wherever the tab is.</summary>
     private static void Joined(string what, RailWindow it, FilePane pane, bool bottom)
     {
         void Look(string where)
         {
             if (Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is { Length: > 0 } folder) Picture(Path.Combine(folder, (what + where).Replace(", ", "-").Replace(' ', '-') + ".png"), it.Content);
             OneSurface(what + where, pane, bottom);
-            int beside = Shade(pane, bottom, under: false);
-            Assert.True(beside > 10, $"{what}{where}: beside the tab the page's edge is only {beside} levels darker than the page.");
         }
         Look("");
         it.Room = new Size(760, 330);
@@ -154,32 +152,6 @@ public static class BottomTabShadeScenario
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         using var stream = File.Create(file);
         png.Save(stream);
-    }
-
-    /// <summary>How much darker the scroll shadow makes the page's edge, across the open tab or at the page's far side.</summary>
-    private static int Shade(FilePane pane, bool bottom, bool under)
-    {
-        var tab = (FrameworkElement)pane.TabStrip.ItemContainerGenerator.ContainerFromItem(pane.Active);
-        Rect at = tab.TransformToAncestor(pane).TransformBounds(new Rect(tab.RenderSize));
-        Rect page = pane.ResultsPane.TransformToAncestor(pane).TransformBounds(new Rect(pane.ResultsPane.RenderSize));
-        var scroller = PaneRender.FindScroller(pane.ResultsList)!;
-        Rect list = scroller.TransformToAncestor(pane).TransformBounds(new Rect(scroller.RenderSize));
-        int wide = (int)Math.Ceiling(pane.ActualWidth), high = (int)Math.Ceiling(pane.ActualHeight);
-        var row = new Int32Rect(under ? (int)at.Left + 10 : (int)page.Right - 100, (int)(bottom ? list.Bottom - 3 : list.Top + 3), under ? (int)at.Width - 20 : 70, 1);
-        double Row()
-        {
-            pane.UpdateLayout();
-            var bitmap = new RenderTargetBitmap(wide, high, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(pane);
-            var pixels = new byte[row.Width * 4];
-            bitmap.CopyPixels(row, pixels, row.Width * 4, 0);
-            return Enumerable.Range(0, row.Width).Average(x => pixels[x * 4 + 1]);
-        }
-        double shaded = Row();
-        scroller.Resources["EdgeShadowOpacity"] = 0.0;
-        double plain = Row();
-        scroller.Resources.Remove("EdgeShadowOpacity");
-        return (int)(plain - shaded);
     }
 
     private static int OneSurface(string what, FilePane pane, bool bottom)

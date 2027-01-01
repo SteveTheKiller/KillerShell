@@ -170,7 +170,10 @@ namespace KillerShell.Shell
             _date = LongestDate(SearchResult.DateLabel) + Gap;
             _day = LongestDate(SearchResult.DayLabel) + Gap;
             foreach (var (column, key) in new[] { (1, "Str_Col_Name"), (2, "Str_Col_Folder"), (3, "Str_Col_Size"), (5, "Str_Col_Type") })
-                _headings[column] = Wide((string)pane.FindResource(key), 11.5, FontWeights.SemiBold) + 24;   // its button's edges and the arrow
+            {
+                Controls.HeadFace.SetWords(_text, (string)pane.FindResource(key));   // with their capital, as the heading has them
+                _headings[column] = Wide(_text.Text, 11.5, FontWeights.SemiBold) + 24;   // its button's edges and the arrow
+            }
             _headings[3] = Math.Max(_headings[3], Wide("1023.9 MB", 10.5) + Gap);   // no size is longer
         }
 

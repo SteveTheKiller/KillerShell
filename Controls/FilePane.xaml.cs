@@ -42,7 +42,7 @@ namespace KillerShell
             // hooks queue a snap of their own as well, so a pane never keeps a stale position
             // when that notification arrives late or not at all: a hidden pane skips the snap,
             // and showing it again need not run another layout pass.
-            PaneStack.LayoutUpdated += (_, _) => { SnapPaneSidesToPixels(); UpdateShadeGap(); };
+            PaneStack.LayoutUpdated += (_, _) => SnapPaneSidesToPixels();
             PaneStack.SizeChanged += (_, _) => QueueSnap();
             ResultsPane.SizeChanged += (_, _) => QueueSnap();
             PaneStack.IsVisibleChanged += (_, _) => QueueSnap();
@@ -61,6 +61,14 @@ namespace KillerShell
             // to reach the old static ResultsViewState.Current.
             ResultsList.Tag = ViewState;
             ResultsList.SizeChanged += (_, _) => Owner.UpdateColumnFit();
+
+            // The headings end where the rows' strips do. Both have 2 px of their box free there.
+            RowStrip.KeepOver(DetailsHeadings, ResultsList, 0);
+            RowStripes.Watch(ResultsList);
+            ViewState.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(Shell.ResultsViewState.NameHeadRoom)) (ColNameHead.Template?.FindName("bg", ColNameHead) as UIElement)?.InvalidateVisual();
+            };
 
             // ScrollChanged is routed, so one handler sees the large viewport inside whichever
             // tab is currently visible: the file list, editor, a DataGrid, Performance, etc.
@@ -215,12 +223,8 @@ namespace KillerShell
             => ClipToBounds ? base.GetLayoutClip(layoutSlotSize) : null;
 
         private ScrollViewer? _paneScroller;
-        private Brush? _paneScrollerOriginalMask;
-        private LinearGradientBrush? _paneFadeMask;
-        private LinearGradientBrush? _paneSideFadeMask;
-        private UIElement? _paneFadeViewport;
-        private UIElement? _paneSideFadeHost;
-        private bool _paneUsesShadow;
+        private FadeEdges _paneEdges;      // where it fades while no tab below carries its last row on
+        private bool _paneIsKitViewer;
 
         /// <summary>True while the tabs sit below a list that has more below: the active tab then shows the cut-off
         /// row carrying on into its face (tabListPeek).</summary>
@@ -231,7 +235,7 @@ namespace KillerShell
 
         private void ApplyBottomTabPeek()
         {
-            UpdateShadeGap();   // FilePane.ShadeGap.cs
+            FadePane();
             if (!HasBottomTabPeek) return;
             UpdateBottomTabPeek();
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,
@@ -347,7 +351,7 @@ namespace KillerShell
                 covered = true;
             }
             SetValue(HasBottomTabPeekProperty, Grid.GetRow(TabBar) == 2 && !covered &&
-                _paneUsesShadow && _paneScroller?.IsVisible == true &&
+                _paneIsKitViewer && _paneScroller?.IsVisible == true &&
                 _paneScroller.ScrollableHeight - _paneScroller.VerticalOffset > 0.5);
         }
 
@@ -401,59 +405,28 @@ namespace KillerShell
         {
             if (ReferenceEquals(_paneScroller, scroller)) return;
 
-            // Restore any mask the control arrived with when its tab is left. The shared fade
-            // belongs to the active pane viewport, not permanently to a recycled DataGrid or
-            // ListBox template part.
-            if (_paneScroller != null && ReferenceEquals(_paneScroller.OpacityMask, _paneFadeMask))
-                _paneScroller.OpacityMask = _paneScrollerOriginalMask;
-            if (_paneFadeViewport != null && ReferenceEquals(_paneFadeViewport.OpacityMask, _paneFadeMask))
-                _paneFadeViewport.OpacityMask = null;
-            if (_paneSideFadeHost != null && ReferenceEquals(_paneSideFadeHost.OpacityMask, _paneSideFadeMask))
-                _paneSideFadeHost.OpacityMask = null;
+            // A page that is left gets back every edge it fades at.
+            if (_paneScroller != null) ScrollFade.SetEdges(_paneScroller, _paneEdges);
 
             _paneScroller = scroller;
-            _paneFadeMask = null;
-            _paneSideFadeMask = null;
-            _paneFadeViewport = null;
-            _paneSideFadeHost = null;
-            _paneUsesShadow = scroller != null && UsesShadowCue(scroller);
-            _paneScrollerOriginalMask = scroller?.OpacityMask;
+            _paneIsKitViewer = scroller != null && IsKitViewer(scroller);
+            if (scroller != null)
+            {
+                // A viewer that isn't one of the kit's fades like the others while it fills a pane.
+                _paneEdges = ScrollFade.GetEdges(scroller);
+                if (_paneEdges == FadeEdges.None) _paneEdges = FadeEdges.All;
+            }
             RefreshBottomTabPeek();
+            FadePane();
+        }
 
-            if (scroller == null) return;
-            _paneFadeMask = new LinearGradientBrush
-            {
-                StartPoint = new Point(0, 0),
-                EndPoint = new Point(0, 1),
-                MappingMode = BrushMappingMode.RelativeToBoundingBox
-            };
-            if (!_paneUsesShadow)
-            {
-                scroller.OpacityMask = _paneFadeMask;
-                return;
-            }
-
-            // A kit viewer draws its edge shadows above the content, so the fade goes on the
-            // content alone: up and down on the presenter, sideways on the host around it. A mask
-            // on the whole viewer would dissolve the shadows right where they are darkest.
-            if (scroller.Template?.FindName("PART_ScrollContentPresenter", scroller) is ScrollContentPresenter presenter
-                && scroller.Template.FindName("ViewportFadeHost", scroller) is Border host)
-            {
-                _paneFadeViewport = presenter;
-                _paneSideFadeHost = host;
-                _paneSideFadeMask = new LinearGradientBrush
-                {
-                    StartPoint = new Point(0, 0),
-                    EndPoint = new Point(1, 0),
-                    MappingMode = BrushMappingMode.RelativeToBoundingBox
-                };
-                presenter.OpacityMask = _paneFadeMask;
-                host.OpacityMask = _paneSideFadeMask;
-            }
-            else
-            {
-                _paneFadeMask = null;
-            }
+        /// <summary>The page fades out at every edge with more behind it (ScrollFade.cs). Its foot stays whole while the list
+        /// runs on into a bottom tab, whose face carries the cut-off row on through the join.</summary>
+        private void FadePane()
+        {
+            if (_paneScroller == null) return;
+            FadeEdges edges = HasBottomTabPeek ? _paneEdges & ~FadeEdges.Bottom : _paneEdges;
+            if (ScrollFade.GetEdges(_paneScroller) != edges) ScrollFade.SetEdges(_paneScroller, edges);
         }
 
         private void FindScrollers(DependencyObject root, ref ScrollViewer? best, ref double bestScore)
@@ -484,82 +457,14 @@ namespace KillerShell
         private void SyncScrollChrome(ScrollViewer scroller)
         {
             if (!scroller.IsVisible) return;
-            bool hasAbove = scroller.VerticalOffset > 0.5;
-            bool hasBelow = scroller.VerticalOffset < scroller.ScrollableHeight - 0.5;
-
             if (!ReferenceEquals(_paneScroller, scroller)) SetPaneScroller(scroller);
             RefreshBottomTabPeek();
             // The tab's peek into the list tracks the viewport as it scrolls.
             if (HasBottomTabPeek) UpdateBottomTabPeek();
-            if (scroller.ActualHeight <= 1) return;
-
-            if (_paneFadeMask == null) return;
-
-            // Inside a window every kit viewer says "more this way" twice: its template draws the
-            // edge shadow, and the content dissolves into it here, on all four sides.
-            // The bottom stays solid while the list runs on into a bottom tab, whose
-            // face carries the cut-off row on through the join.
-            if (_paneUsesShadow)
-            {
-                if (_paneFadeViewport is not FrameworkElement viewport || _paneSideFadeMask == null
-                    || _paneSideFadeHost is not FrameworkElement host) return;
-                double strength = Application.Current.TryFindResource("EdgeFadeOpacity") is double s ? s : 1.0;
-                double viewHeight = viewport.ActualHeight;
-                if (viewHeight > 1)
-                {
-                    double top = Math.Min(1, scroller.VerticalOffset / 30.0) * strength;
-                    double bottom = HasBottomTabPeek ? 0 : Math.Min(1,
-                        Math.Max(0, scroller.ScrollableHeight - scroller.VerticalOffset) / 34.0) * strength;
-                    BuildVerticalFade(_paneFadeMask, viewHeight, 0, viewHeight,
-                        hasAbove ? top : 0, hasBelow ? bottom : 0);
-                }
-                double width = host.ActualWidth;
-                if (width > 1)
-                {
-                    // The editor's line numbers are a fixed gutter on its left edge (EditorControl),
-                    // so nothing scrolls out past that side to fade.
-                    double left = scroller.TemplatedParent is Editing.EditorControl ? 0
-                        : Math.Min(1, Math.Max(0, scroller.HorizontalOffset) / 30.0) * strength;
-                    double right = Math.Min(1,
-                        Math.Max(0, scroller.ScrollableWidth - scroller.HorizontalOffset) / 34.0) * strength;
-                    BuildSideFade(_paneSideFadeMask, width, left, right);
-                }
-                return;
-            }
-
-            // The mask is on the FULL ScrollViewer, so it naturally reaches through the vertical
-            // scrollbar gutter instead of ending a few pixels early. Ordinary viewers fade from
-            // their outer edge. A DataGrid keeps its fixed column header fully opaque and starts
-            // the fade at the scrolling presenter immediately below it.
-            ScrollContentPresenter? presenter = FindViewportPresenter(scroller);
-            FrameworkElement verticalViewport = presenter != null && IsInsideDataGrid(scroller)
-                ? (FrameworkElement)presenter : scroller;
-            Point verticalOrigin;
-            try
-            {
-                verticalOrigin = verticalViewport.TransformToVisual(scroller)
-                    .Transform(new Point(0, 0));
-            }
-            catch { return; }
-
-            double height = scroller.ActualHeight;
-            // Pull the top transition two physical layout pixels upward. The previous overlay
-            // began just below the actual clip edge on file-browser grids and exposed a thin row.
-            double topY = Math.Max(0, verticalOrigin.Y - 2);
-            double bottomY = Math.Min(height,
-                verticalOrigin.Y + verticalViewport.ActualHeight);
-            double fade = Application.Current.TryFindResource("EdgeFadeOpacity") is double e ? e : 1.0;
-            double topStrength = Math.Min(1, scroller.VerticalOffset / 30.0) * fade;
-            double bottomStrength = Math.Min(1,
-                Math.Max(0, scroller.ScrollableHeight - scroller.VerticalOffset) / 34.0) * fade;
-
-            BuildVerticalFade(_paneFadeMask, height, topY, bottomY,
-                hasAbove ? topStrength : 0, hasBelow ? bottomStrength : 0);
         }
 
-        /// <summary>True for a viewer on one of the kit's shadow templates (ShadowScrollViewer,
-        /// ShadowDataGridTemplate), which draw their own edge shadows above the content.</summary>
-        private bool UsesShadowCue(ScrollViewer scroller)
+        /// <summary>True for a viewer on one of the kit's templates (ShadowScrollViewer, ShadowDataGridTemplate).</summary>
+        private bool IsKitViewer(ScrollViewer scroller)
         {
             if (TryFindResource("ShadowScrollViewer") is Style style && ReferenceEquals(scroller.Style, style))
                 return true;
@@ -568,72 +473,12 @@ namespace KillerShell
                 && ReferenceEquals(grid.Template, template);
         }
 
-        /// <summary>The sideways twin of BuildVerticalFade: solid across the middle, dissolving
-        /// over the outer 30 px on a side while more columns lie past it.</summary>
-        private static void BuildSideFade(LinearGradientBrush brush, double width, double left, double right)
-        {
-            double O(double px) => Math.Min(1, Math.Max(0, px / width));
-            Color A(double strength) => Color.FromArgb(
-                (byte)Math.Round(255 * (1 - Math.Min(1, Math.Max(0, strength)))), 0, 0, 0);
-
-            brush.GradientStops.Clear();
-            brush.GradientStops.Add(new GradientStop(A(left), 0));
-            brush.GradientStops.Add(new GradientStop(A(left * 0.35), O(11)));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, O(30)));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, O(width - 34)));
-            brush.GradientStops.Add(new GradientStop(A(right * 0.35), O(width - 12)));
-            brush.GradientStops.Add(new GradientStop(A(right), 1));
-        }
-
         private static bool IsVisualDescendantOf(DependencyObject child, DependencyObject ancestor)
         {
             DependencyObject? current = child;
             while (current != null)
             {
                 if (ReferenceEquals(current, ancestor)) return true;
-                current = VisualTreeHelper.GetParent(current);
-            }
-            return false;
-        }
-
-        private static void BuildVerticalFade(LinearGradientBrush brush, double height,
-            double topY, double bottomY, double topStrength, double bottomStrength)
-        {
-            double O(double px) => Math.Min(1, Math.Max(0, px / height));
-            Color A(double strength) => Color.FromArgb(
-                (byte)Math.Round(255 * (1 - Math.Min(1, Math.Max(0, strength)))), 0, 0, 0);
-
-            double topOuter = O(topY);
-            double topMid = O(topY + 11);
-            double topInner = O(Math.Min(bottomY, topY + 30));
-            double bottomInner = O(Math.Max(topY, bottomY - 34));
-            double bottomMid = O(Math.Max(topY, bottomY - 12));
-            double bottomOuter = O(bottomY);
-            double restore = Math.Min(1, bottomOuter + 0.001);
-
-            brush.GradientStops.Clear();
-            brush.GradientStops.Add(new GradientStop(Colors.Black, 0));
-            if (topOuter > 0.001)
-                brush.GradientStops.Add(new GradientStop(Colors.Black, Math.Max(0, topOuter - 0.001)));
-            brush.GradientStops.Add(new GradientStop(A(topStrength), topOuter));
-            brush.GradientStops.Add(new GradientStop(A(topStrength * 0.35), topMid));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, topInner));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, bottomInner));
-            brush.GradientStops.Add(new GradientStop(A(bottomStrength * 0.35), bottomMid));
-            brush.GradientStops.Add(new GradientStop(A(bottomStrength), bottomOuter));
-            // A DataGrid may have a horizontal scrollbar beneath its content presenter. Restore
-            // opacity immediately after the viewport so the bar itself never dissolves.
-            if (bottomOuter < 0.999)
-                brush.GradientStops.Add(new GradientStop(Colors.Black, restore));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, 1));
-        }
-
-        private static bool IsInsideDataGrid(DependencyObject element)
-        {
-            DependencyObject? current = element;
-            while (current != null)
-            {
-                if (current is DataGrid) return true;
                 current = VisualTreeHelper.GetParent(current);
             }
             return false;
