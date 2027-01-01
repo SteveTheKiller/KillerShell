@@ -102,7 +102,7 @@
         <Grid x:Name="TitleBarGrid" Grid.Row="0" Panel.ZIndex="1"
               Margin="{DynamicResource TitleBarBleed}"
               Background="{DynamicResource TitleBarBrush}"
-              icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
+              icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush" icons:ThemeMotif.EdgePrint="True">
             <Border IsHitTestVisible="False">
                 <Border.Background>
                     <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
