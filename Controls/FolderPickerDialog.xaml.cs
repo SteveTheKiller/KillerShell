@@ -88,6 +88,8 @@ namespace KillerShell
             _validationWork = new Services.PickerWork(Dispatcher);
             Closed += (_, _) => { _navigationWork.Dispose(); _sortWork.Dispose(); _placesWork.Dispose(); _validationWork.Dispose(); };
             InitializeComponent();
+            RowStrip.KeepOver(DetailsHeader, FolderList, 10);
+            RowStripes.Watch(FolderList);
             DialogFade.Follow(this, RootBorder);
             // Esc is Cancel. Enter is Select, the default button, except in the path box, which goes to the typed path.
             PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
@@ -338,6 +340,8 @@ namespace KillerShell
                     break;
             }
 
+            // Only the view with columns has lines to keep track of.
+            FolderList.Tag = _viewMode == 2 ? "columns" : null;
             DetailsHeader.Visibility = _viewMode == 2 ? Visibility.Visible : Visibility.Collapsed;
             ViewListBtn.Tag    = _viewMode == 0 ? "on" : null;
             ViewIconsBtn.Tag   = _viewMode == 1 ? "on" : null;

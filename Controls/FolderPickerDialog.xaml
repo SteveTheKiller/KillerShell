@@ -22,7 +22,48 @@
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <!-- Row, view and column styles live in Controls.xaml, shared with FileDialog. -->
+    <!-- Row, view and column styles live in Controls.xaml, shared with FileDialog. These two are FileDialog's own. -->
+    <Window.Resources>
+        <!-- A row of the view with columns: every other one has the quiet tint, and that, the hover and the
+             selection are one strip with slanted ends (RowStrip in CutFace.cs). In 98SE and a contrast
+             theme it is PickerRow. -->
+        <Style x:Key="PickerLineRow" TargetType="ListBoxItem" BasedOn="{StaticResource PickerRow}">
+            <Setter Property="Padding" Value="{DynamicResource PickerLinePadding}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <picker:RowStrip x:Name="bg" picker:RowStripes.Counted="True" Inset="1,0,4,0" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="{TemplateBinding Padding}" Margin="{DynamicResource PickerLineMargin}">
+                            <ContentPresenter/>
+                        </picker:RowStrip>
+                        <ControlTemplate.Triggers>
+                            <Trigger SourceName="bg" Property="picker:RowStripes.Odd" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource FileRowAltBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PickerPaneList" TargetType="ListBox">
+            <Setter Property="Padding" Value="2,4"/>
+            <Setter Property="picker:ScrollFade.Edges" Value="All"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource PickerRow}"/>
+            <Style.Triggers>
+                <!-- The view with columns (ApplyView). -->
+                <Trigger Property="Tag" Value="columns">
+                    <Setter Property="ItemContainerStyle" Value="{StaticResource PickerLineRow}"/>
+                    <Setter Property="Padding" Value="{DynamicResource PickerLinesPadding}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
 <!-- The window's own fill again, because Trash Polka's artwork needs an element to be on. -->
 <picker:PickerBorder x:Name="RootBorder" Tag="{DynamicResource UseDialogCaption}" Opacity="0" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="0">
@@ -209,21 +250,21 @@
                                 <ColumnDefinition Width="80"/>
                                 <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" Click="SortName_Click">
+                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" picker:HeadFace.Room="-4,3,16,1" Click="SortName_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Name}"/>
+                                    <TextBlock picker:HeadFace.Words="{DynamicResource Str_Col_Name}"/>
                                     <TextBlock x:Name="NameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" Click="SortSize_Click">
+                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" picker:HeadFace.Room="-4,3,2,1" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Size}"/>
+                                    <TextBlock picker:HeadFace.Words="{DynamicResource Str_Col_Size}"/>
                                     <TextBlock x:Name="SizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="10,0,0,0" Click="SortModified_Click">
+                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="{DynamicResource PickerDateHeadMargin}" Click="SortModified_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Modified}"/>
+                                    <TextBlock picker:HeadFace.Words="{DynamicResource Str_Col_Modified}"/>
                                     <TextBlock x:Name="ModArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
@@ -234,9 +275,8 @@
                                  scrolling DISABLED gave the pane one tall single column until
                                  the first view-button press (2026-08-09). ApplyView owns both
                                  from then on; these are just the same starting state. -->
-                            <ListBox x:Name="FolderList" Background="Transparent" BorderThickness="0" Padding="2,4"
+                            <ListBox x:Name="FolderList" Background="Transparent" BorderThickness="0" Style="{StaticResource PickerPaneList}"
                                      AutomationProperties.Name="{DynamicResource Str_Col_Name}"
-                                     ItemContainerStyle="{StaticResource PickerRow}"
                                      ItemTemplate="{StaticResource RowTemplate}"
                                      ItemsPanel="{StaticResource PanelListCols}"
                                      SelectionChanged="Folders_SelectionChanged" MouseDoubleClick="Folders_DoubleClick"

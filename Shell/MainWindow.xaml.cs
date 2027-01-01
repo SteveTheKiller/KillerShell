@@ -100,11 +100,12 @@ namespace KillerShell.Shell
                 UpdateThemeSwatchSelection(); UpdateAccentStrip(animate: false); SyncTitleBarMetrics();
                 if (RailAway) HideRail(Autohide.IsOut);          // TreeAutohide.cs: 98SE's rail is narrower
                 UpdateTabBar();
-                foreach (var pane in AllPanes) pane.RefreshPaneClip();
+                foreach (var pane in AllPanes)
+                {
+                    pane.RefreshPaneClip();
+                    RefreshActiveTabSurface(pane);               // 98SE's headings lie on a strip, the others' on the list
+                }
                 RefitColumns();                                 // ResultsView.cs: 98SE's type is another
-                SyncTreeFade();
-                Controls.TreeSideFade.Refresh(FolderTree);
-                SyncBookmarksEdgeFades();
                 // Timed so one theme click prints this next to CrossfadeSwap's heavy work and the
                 // slow half of the pause before the fade can be identified instead of guessed at
                 // (ThemeFlyout.cs TimedStep). DEBUG only; a release build prints nothing.

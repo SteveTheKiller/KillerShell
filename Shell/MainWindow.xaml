@@ -395,14 +395,6 @@
                          the tree above simply gives up the room (the Killculator arrangement). -->
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <!-- The edge fades are an OpacityMask on the TREE ITSELF, so its rows dissolve to
-                     transparent and the real window shows through. They used to be two Borders
-                     painted with BackgroundBrush sitting OVER the tree - which works only while
-                     that key is a flat color. On Sepulchre, Decay, Delirium, Ectoplasm and
-                     Malaise it is a full-window LinearGradientBrush, so each 30px strip re-ramped
-                     the entire window gradient and showed up as a colored band across the
-                     sidebar. Stop alphas and offsets are driven from
-                     TreePanel.cs SyncTreeEdgeFades. -->
                 <!-- SidebarPaneBrush is Transparent on every ordinary theme, so the tree keeps
                      showing the window through it; on 98SE it is the sunken white list well, with
                      the recessed bevel drawn by the two borders below. -->
@@ -425,14 +417,6 @@
                      Win98 list well is filled edge to edge, so the flat theme zeroes the top,
                      bottom and right; every other theme keeps the literal it had. -->
                 <Border x:Name="TreeFadeHost" Background="Transparent" Padding="{DynamicResource TreePanePadding}">
-                    <Border.Resources>
-                        <LinearGradientBrush x:Key="TreeEdgeMask" StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Color="#FF000000" Offset="0"/>
-                            <GradientStop Color="#FF000000" Offset="0.08"/>
-                            <GradientStop Color="#FF000000" Offset="0.92"/>
-                            <GradientStop Color="#FF000000" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Border.Resources>
                     <TreeView x:Name="FolderTree" Style="{StaticResource FolderTreeView}"
                               ScrollViewer.CanContentScroll="True"
                               VirtualizingPanel.IsVirtualizing="True"
@@ -503,30 +487,6 @@
                     </Grid>
                 </Border>
 
-                <!-- Edge fades, KillerNotes' NotesFade pattern on both ends: nodes dissolve into
-                     the chrome as they scroll off rather than being clipped mid-row. The overlay
-                     IS the chrome - BackgroundBrush plus the same grain - under an opacity mask,
-                     so it fades to an exact match for the sidebar (never darker, grain intact)
-                     instead of a flat black band. Inset 12px on the right to clear the
-                     scrollbar, and hit-test-transparent so the tree still takes clicks under it.
-                     Each one is only there while there is something PAST it - none at the very
-                     top, none at the very bottom, the way the sites do it. A fade over an edge
-                     that is already flush just looks like that row has been smudged. Both ramp
-                     in over their own height as a row slides under them
-                     (TreePanel.SyncTreeEdgeFades), so they arrive exactly as fast as they become
-                     true and neither pops. -->
-                <!-- A straight 2-stop linear ramp (0 -> 1 alpha) reads as a hard edge against a
-                     busy tree of text and icons - the eye is far more sensitive to the first bit
-                     of opacity than the last, so a "smooth" linear fade still looks like it snaps
-                     on. Eased with extra stops instead, and the band is taller (18->30, 22->34)
-                     so the curve has room to read as a dissolve rather than a stripe.
-                     A first pass (2026-08-03) still finished the ramp exactly AT the outer
-                     edge - full opacity landed on the very last pixel, which still reads as a
-                     snap because there is no room left to perceive it arriving. Both now reach
-                     their terminal value (fully solid for Bottom, fully clear for Top) with the
-                     LAST QUARTER of the band held flat at that value, so the transition visibly
-                     finishes with margin to spare rather than exactly on the boundary. -->
-
                 <!-- FAVORITES SLIDE-UP (Bookmarks.cs). Height animates 0 -> open so it rises
                      out of the sidebar's bottom edge, the way KillerNotes' Killculator does.
                      No header and no close button by design: the rail star is the handle and
@@ -570,7 +530,9 @@
                                  beats teaching the measurements about a hidden template literal. -->
                             <ListBox.Template>
                                 <ControlTemplate TargetType="ListBox">
-                                    <ScrollViewer Focusable="False"
+                                    <!-- The rows fade out at an edge with more behind it (ScrollFade.cs), and what
+                                         is really behind them shows through. -->
+                                    <ScrollViewer Focusable="False" icons:ScrollFade.Edges="Top,Bottom"
                                                   Padding="{TemplateBinding Padding}"
                                                   HorizontalScrollBarVisibility="Disabled"
                                                   VerticalScrollBarVisibility="Auto"
@@ -579,22 +541,6 @@
                                     </ScrollViewer>
                                 </ControlTemplate>
                             </ListBox.Template>
-                            <!-- Edge fades as an OpacityMask on the LIST ITSELF, the tree's own
-                                 mechanism (TreeFadeHost): rows dissolve to TRANSPARENT and
-                                 whatever is genuinely behind them shows through. They were two
-                                 overlay Borders painted with BackgroundBrush, which is a
-                                 full-window gradient on five themes - each strip re-ramped the
-                                 entire gradient inside its own 18/22px and the list faded to the
-                                 WRONG color. Stop alphas are
-                                 driven from Bookmarks.cs SyncBookmarksEdgeFades. -->
-                            <ListBox.OpacityMask>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop x:Name="BmFadeTopOuter" Color="#FF000000" Offset="0"/>
-                                    <GradientStop x:Name="BmFadeTopInner" Color="#FF000000" Offset="0.10"/>
-                                    <GradientStop x:Name="BmFadeBotInner" Color="#FF000000" Offset="0.90"/>
-                                    <GradientStop x:Name="BmFadeBotOuter" Color="#FF000000" Offset="1"/>
-                                </LinearGradientBrush>
-                            </ListBox.OpacityMask>
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem">
                                     <!-- The Apps key and Shift+F10 open the menu of the focused item,

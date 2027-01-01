@@ -14,7 +14,6 @@ namespace KillerShell.Shell
     public partial class MainWindow
     {
         private bool _treeOpen = true;
-        private LinearGradientBrush? _treeEdgeMask;
 
         // Where the panel opens to. Seeded from the last drag, so a resize survives collapsing
         // the sidebar and restarting the app.
@@ -40,83 +39,9 @@ namespace KillerShell.Shell
             if (double.TryParse(saved, NumberStyles.Float, CultureInfo.InvariantCulture, out double w))
                 _treeWidth = Clamp(w);
 
+            // The tree's style fades it out at every edge with more behind it (ScrollFade.cs).
             ApplyTreePanel(animate: false);   // startup should not slide
-
-            // Layout and extent changes can move the viewport without changing the tree's size.
-            FolderTree.SizeChanged += (_, _) => SyncTreeFade();
-            FolderTree.Loaded      += (_, _) => SyncTreeFade();
-
-            // ScrollChanged bubbles from the tree's inner ScrollViewer, including extent changes.
-            FolderTree.AddHandler(System.Windows.Controls.ScrollViewer.ScrollChangedEvent,
-                new System.Windows.Controls.ScrollChangedEventHandler((_, _) => SyncTreeFade()));
-
-            // Both masks belong to the content viewport, outside either scrollbar's subtree.
-            KillerShell.Controls.TreeSideFade.Attach(FolderTree);
         }
-
-        /// <summary>
-        /// Fade each edge only while there is something PAST it, ramped over the fade's own
-        /// height: none at the very top, none at the very bottom, full in between.
-        /// </summary>
-        /// <remarks>
-        /// A proportional ramp rather than a flip at the ends. The fade exists to dissolve a row
-        /// that is half gone, so at one pixel of scroll it should be one pixel's worth of fade;
-        /// a hard on/off would pop the moment the wheel moved.
-        ///
-        /// The bottom one used to be pinned on, on the theory that a lazy load changing the
-        /// content height would make it blink. It does not: the remaining distance is computed
-        /// from the extent, and ScrollChanged fires when the extent changes as well as when the
-        /// offset does, so an expanding folder just moves the ramp. Pinned on, it was drawing a
-        /// fade over the last row of a tree that had nothing below it.
-        /// </remarks>
-        private const double TopFadePx = 30;
-        private const double BotFadePx = 34;
-
-        private void SyncTreeEdgeFades()
-        {
-            var sv = FindDescendant<System.Windows.Controls.ScrollViewer>(FolderTree);
-            if (sv == null || TreeFadeHost == null) return;
-
-            if (sv.Template.FindName("ViewportFadeHost", sv) is not System.Windows.Controls.Border viewport) return;
-            _treeEdgeMask ??= ((LinearGradientBrush)TreeFadeHost.Resources["TreeEdgeMask"]).Clone();
-            double h = viewport.ActualHeight;
-            if (h <= 1) return;                       // not laid out yet; a later pass covers it
-
-            // EdgeFadeOpacity is 0 on a FLAT theme: 98SE has no soft edges anywhere - a list ends
-            // at its sunken bevel, it does not dissolve - so the ramp is scaled to nothing rather
-            // than special-cased here (2026-08-08).
-            double fade = Application.Current.TryFindResource("EdgeFadeOpacity") is double e ? e : 1.0;
-
-            double top = Ramp(sv.VerticalOffset, TopFadePx, 18) * fade;
-            double bot = Ramp(sv.ExtentHeight - sv.ViewportHeight - sv.VerticalOffset, BotFadePx, 22) * fade;
-
-            // The mask only while an edge actually fades. A masked viewport renders its rows
-            // through an intermediate layer, and text drawn there loses ClearType and goes soft
-            // gray, which on 98SE (no fades at all) was every row all the time.
-            viewport.OpacityMask = top > 0 || bot > 0 ? _treeEdgeMask : null;
-
-            // The mask is on the viewport, so a stop's ALPHA is how much content survives there:
-            // 0 at the outer edge means that row has dissolved and the window shows through.
-            // Fully opaque when there is nothing past the edge, so an unscrolled tree is untouched.
-            _treeEdgeMask.GradientStops[0].Color = Alpha(1 - top);
-            _treeEdgeMask.GradientStops[3].Color = Alpha(1 - bot);
-
-            // The viewport excludes both bars and the outer tree padding at every size.
-            _treeEdgeMask.GradientStops[1].Offset = Math.Min(0.45, TopFadePx / h);
-            _treeEdgeMask.GradientStops[2].Offset = Math.Max(0.5, 1 - BotFadePx / h);
-        }
-
-        private static Color Alpha(double a) =>
-            Color.FromArgb((byte)Math.Round(Math.Min(1, Math.Max(0, a)) * 255), 0, 0, 0);
-
-        private static double Ramp(double distance, double height, double fallback)
-        {
-            double h = double.IsNaN(height) || height <= 0 ? fallback : height;
-            return Math.Min(1, Math.Max(0, distance) / h);
-        }
-
-        // Keep the existing layout-event entry point; the viewport now supplies the exact bounds.
-        private void SyncTreeFade() => SyncTreeEdgeFades();
 
         private static double Clamp(double w)
             => Math.Max(TreeWidthMin, Math.Min(TreeWidthMax, w));

@@ -255,7 +255,6 @@ namespace KillerShell.Tools
                 AlternationCount = 2,
             };
             grid.SetResourceReference(DataGrid.ForegroundProperty, "TextBrush");
-            grid.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
             grid.RowStyle          = (Style)FindResourceStatic("DarkDataGridRow");
             grid.CellStyle         = (Style)FindResourceStatic("DarkDataGridCell");
             grid.ColumnHeaderStyle = (Style)FindResourceStatic("DarkDataGridColumnHeader");

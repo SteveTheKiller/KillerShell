@@ -66,12 +66,15 @@ public static class ToolTableSurfaceScenario
             Assert.InRange(Math.Abs(grid.TranslatePoint(new Point(), well).X), 0, 0.1);
             Assert.InRange(Math.Abs(grid.ActualWidth - well.ActualWidth), 0, 0.1);
             Assert.InRange(Math.Abs(well.TranslatePoint(new Point(well.ActualWidth, 0), control).X - control.ActualWidth), 0, 0.1);
+            // 98SE has one strip in the bar's own face behind all of the headings, and lines between the rows. Elsewhere each
+            // heading is a piece of its own on the page, and the rows have no lines.
+            bool classic = ThemeManager.Current == Theme.SE98;
             var band = MenuBarTabBlendScenario.Descendants<Border>(well).Single(b => b.Name == "ToolTableHeaderBand");
+            Assert.Equal(classic, band.IsVisible);
             Assert.Equal(well.ActualWidth, band.ActualWidth, 1);
-            // The header row is the bar's own face, so bar, active tab and header read as one band: the folder
-            // bar's menu tier, and 98SE's window face (ToolBarBrush).
             Assert.Same(control.FindResource("ToolBarBrush"), band.Background);
-            Assert.Same(control.FindResource(ThemeManager.Current == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush"), band.Background);
+            if (classic) Assert.Same(control.FindResource("PaneBorderBrush"), grid.HorizontalGridLinesBrush);
+            else Assert.Equal(Colors.Transparent, Assert.IsType<SolidColorBrush>(grid.HorizontalGridLinesBrush).Color);
             Assert.Same(control.FindResource("ToolBarBrush"), pane.MenuBarShownBrush);
             var barFace = MenuBarTabBlendScenario.Descendants<Border>(control)
                 .First(b => global::KillerShell.Controls.ThemeMotif.GetBaseBrush(b) == "ToolBarBrush" && b.Name != "ToolTableHeaderBand");
@@ -85,9 +88,7 @@ public static class ToolTableSurfaceScenario
                 var face = (Border)header.Template.FindName("hdrBg", header);
                 Assert.Equal(new CornerRadius(0), face.CornerRadius);
                 Assert.Equal(Colors.Transparent, Assert.IsType<SolidColorBrush>(face.Background).Color);
-                var grain = Assert.Single(MenuBarTabBlendScenario.Descendants<Border>(header), b => b.Name == "ToolTableHeaderGrain");
-                // At rest the band's grain shows through the clear face; the header's own layer waits for hover.
-                Assert.Equal(Visibility.Collapsed, grain.Visibility);
+                Assert.IsType<global::KillerShell.Controls.HeadFace>(face);
             }
         }
     }
@@ -142,7 +143,7 @@ public static class ActiveTabSurfaceScenario
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
             Matches(folder, pane.LocationRow.Background);
             window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
-            Matches(folder, pane.DetailsHeader.Background);
+            Matches(folder, pane.ResultsSurface.Background);   // the headings lie on the list's own paper
             pane.ViewIconsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Matches(folder, pane.ResultsSurface.Background);
 

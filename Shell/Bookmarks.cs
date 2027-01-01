@@ -141,16 +141,8 @@ namespace KillerShell.Shell
             BookmarksList.ItemsSource = _bookmarks;
             HookNicknames();   // NicknameCommands.cs - labels redraw when a nickname changes
 
-            // Both edge fades follow the scroll position, the same as the tree's
-            // (TreePanel.cs). ScrollChanged is handled at the ListBox rather than dug out of
-            // its template, since it bubbles. SizeChanged covers the drawer's own open/close
-            // animation - it opens from a height of 0, so without this the fades would pop in
-            // at whatever opacity the LAST open left them at instead of ramping with the slide.
-            BookmarksList.AddHandler(System.Windows.Controls.ScrollViewer.ScrollChangedEvent,
-                new System.Windows.Controls.ScrollChangedEventHandler((_, _) => SyncBookmarksEdgeFades()));
-            BookmarksList.SizeChanged  += (_, _) =>
-                { SyncBookmarksEdgeFades(); CorrectBookmarksOverflow(); SyncBookmarksScrollbar(); };
-            BookmarksPanel.SizeChanged += (_, _) => { SyncBookmarksEdgeFades(); SyncBookmarksScrollbar(); };
+            BookmarksList.SizeChanged  += (_, _) => { CorrectBookmarksOverflow(); SyncBookmarksScrollbar(); };
+            BookmarksPanel.SizeChanged += (_, _) => SyncBookmarksScrollbar();
 
             // The ceiling is a share of the sidebar's height, so it has to follow the window.
             // Without this it was computed once on open and a resized window kept the old cap,
@@ -241,51 +233,6 @@ namespace KillerShell.Shell
                 ceiling = Math.Min(ceiling, sidebar - TreeMinVisible);
 
             return ceiling;
-        }
-
-        /// <summary>
-        /// Fade each edge only while there is something PAST it - none at the very top, none
-        /// at the very bottom, both ramped over the fade's own height. Same treatment and same
-        /// reasoning as TreePanel.SyncTreeEdgeFades. Uses the ScrollViewer's own numbers - the
-        /// fade only needs to be roughly right while actively scrolling, not exact.
-        /// </summary>
-        private Brush? _bookmarksEdgeMask;
-
-        private void SyncBookmarksEdgeFades()
-        {
-            var sv = FindDescendant<System.Windows.Controls.ScrollViewer>(BookmarksList);
-            if (sv == null) return;
-            if (sv.Template.FindName("PART_ScrollContentPresenter", sv)
-                    is not ScrollContentPresenter viewport) return;
-
-            // Fade only the content viewport, outside the scrollbar's subtree.
-            // Keep the existing named stops and theme-controlled fade strength.
-            double fade   = Application.Current.TryFindResource("EdgeFadeOpacity") is double e ? e : 1.0;
-            double top    = Ramp(sv.VerticalOffset, 18, 18) * fade;
-            double bottom = Ramp(sv.ExtentHeight - sv.ViewportHeight - sv.VerticalOffset, 22, 22) * fade;
-
-            // The mask only while an edge actually fades, for the tree's reason: masked rows
-            // render through an intermediate layer and their text loses ClearType.
-            _bookmarksEdgeMask ??= BookmarksList.OpacityMask;
-            BookmarksList.OpacityMask = null;
-            if (_bookmarksEdgeMask is LinearGradientBrush mask)
-            {
-                mask.MappingMode = BrushMappingMode.Absolute;
-                mask.EndPoint = new Point(0, viewport.ActualHeight);
-            }
-            viewport.OpacityMask = top > 0 || bottom > 0 ? _bookmarksEdgeMask : null;
-
-            BmFadeTopOuter.Color = System.Windows.Media.Color.FromArgb(
-                (byte)(255 - (int)(top * 255)), 0, 0, 0);
-            BmFadeBotOuter.Color = System.Windows.Media.Color.FromArgb(
-                (byte)(255 - (int)(bottom * 255)), 0, 0, 0);
-
-            double h = viewport.ActualHeight;
-            if (h > 40)
-            {
-                BmFadeTopInner.Offset = 18.0 / h;
-                BmFadeBotInner.Offset = 1.0 - 22.0 / h;
-            }
         }
 
         /// <summary>

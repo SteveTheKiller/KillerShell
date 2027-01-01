@@ -680,9 +680,9 @@ namespace KillerShell.Editing
         /// </remarks>
         /// <summary>
         /// Puts AvalonEdit's viewer on the kit's ShadowScrollViewer: the horizontal bar floats over
-        /// the text instead of reserving a strip along the foot, and edge shadows mark more lines
-        /// or columns past each side, as in the file browser and the table tools. The left cue is
-        /// off: the line numbers are a fixed gutter there and the text scrolls beside them.
+        /// the text instead of reserving a strip along the foot, and the text fades out at an edge with
+        /// more behind it, as in the file browser and the table tools. It doesn't on the left, where the
+        /// line numbers are a fixed gutter and the text scrolls beside them.
         /// </summary>
         public override void OnApplyTemplate()
         {
@@ -690,7 +690,7 @@ namespace KillerShell.Editing
             if (Template?.FindName("PART_ScrollViewer", this) is System.Windows.Controls.ScrollViewer viewer)
             {
                 viewer.SetResourceReference(StyleProperty, "ShadowScrollViewer");
-                viewer.Resources["ScrollLeftCueBrush"] = Brushes.Transparent;
+                KillerShell.Controls.ScrollFade.SetEdges(viewer, KillerShell.Controls.FadeEdges.All & ~KillerShell.Controls.FadeEdges.Left);
                 // The thumb sits 2px off the pane edge, the edge its 2,2 hover already reaches, instead of
                 // the shared 4, which is too far in here. Still 4 wide at rest.
                 if (TryFindResource("ScrollThumbMargin") is Thickness thumb && thumb.Right > 2)

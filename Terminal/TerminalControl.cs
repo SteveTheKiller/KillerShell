@@ -870,15 +870,14 @@ namespace KillerShell.Terminal
 
             int first = Math.Max(0, _buf.ScrollbackCount - _scroll);
 
-            // The edge cues every kit list and the editor wear (Controls.xaml ScrollTopCue, FilePane.xaml.cs
-            // SyncScrollChrome): with lines past an edge, the text dissolves into it and a shadow sits over it.
+            // The text fades out at an edge with more lines past it, as every list does (ScrollFade.cs).
             // Above means scrollback above the first visible row; below means scrolled back off the live screen.
-            // EdgeFadeOpacity is 0 on 98SE, which has neither.
-            double edge = TryFindResource("EdgeFadeOpacity") is double e ? e : 1.0;
-            // Above counts only rows with something on them: a fresh tab's blank pushed-up rows get no shadow.
-            double topCue = first > 0 && _buf.HasTextAbove(first) ? edge * Math.Min(1, first * _cellH / 30.0) : 0;
-            double bottomCue = _scroll > 0 ? edge * Math.Min(1, _scroll * _cellH / 34.0) : 0;
-            var fade = topCue > 0 || bottomCue > 0 ? EdgeFade(ActualHeight, topCue, bottomCue) : null;
+            // ScrollFadeOpacity is 0 on 98SE and in a contrast theme.
+            double edge = TryFindResource("ScrollFadeOpacity") is double e ? e : 1.0;
+            // Above counts only rows with something on them: a fresh tab's blank pushed-up rows get no fade.
+            double above = first > 0 && _buf.HasTextAbove(first) ? edge * Math.Min(1, first * _cellH / KillerShell.Controls.ScrollFade.Reach) : 0;
+            double below = _scroll > 0 ? edge * Math.Min(1, _scroll * _cellH / KillerShell.Controls.ScrollFade.Reach) : 0;
+            var fade = above > 0 || below > 0 ? EdgeFade(ActualHeight, above, below) : null;
             if (fade != null) dc.PushOpacityMask(fade);
             dc.PushTransform(new TranslateTransform(LeftInset, TopInset));
 
@@ -896,54 +895,21 @@ namespace KillerShell.Terminal
             if (fade != null) dc.Pop();
 
             if (_palette.Scanlines) DrawScanlines(dc);
-            // The text fades by the same amount on every theme; only the shadow is gentler on Light.
-            double shade = TryFindResource("EdgeShadowOpacity") is double s ? s : 1.0;
-            DrawEdgeShadows(dc, rect, topCue * shade, bottomCue * shade);
         }
 
-        // The kit's ScrollTopCue gradient, which Controls.xaml writes inline rather than as a resource.
-        private static readonly Brush TopCueBrush = FrozenCue(new LinearGradientBrush(new GradientStopCollection
-        {
-            new GradientStop(Color.FromArgb(0x80, 0, 0, 0), 0),
-            new GradientStop(Color.FromArgb(0x38, 0, 0, 0), 0.35),
-            new GradientStop(Color.FromArgb(0x00, 0, 0, 0), 1),
-        }, new Point(0, 0), new Point(0, 1)));
-
-        private static Brush FrozenCue(Brush brush) { brush.Freeze(); return brush; }
-
-        /// <summary>The text's opacity down the screen: solid in the middle, dissolving over the last 30px at the top
-        /// and 34px at the bottom, the editor's own ramps (FilePane.xaml.cs BuildVerticalFade).</summary>
+        /// <summary>The text's opacity down the screen, over the same 16 px as ScrollFade's. The terminal draws its own text, so it
+        /// has no viewer for that one to lie on.</summary>
         private static Brush EdgeFade(double height, double top, double bottom)
         {
-            double O(double px) => Math.Min(1, Math.Max(0, px / Math.Max(1, height)));
             Color A(double strength) => Color.FromArgb((byte)Math.Round(255 * (1 - Math.Min(1, Math.Max(0, strength)))), 0, 0, 0);
+            double edge = Math.Min(0.45, KillerShell.Controls.ScrollFade.Reach / Math.Max(1, height));
             var brush = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
             brush.GradientStops.Add(new GradientStop(A(top), 0));
-            brush.GradientStops.Add(new GradientStop(A(top * 0.35), O(11)));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, O(30)));
-            brush.GradientStops.Add(new GradientStop(Colors.Black, O(height - 34)));
-            brush.GradientStops.Add(new GradientStop(A(bottom * 0.35), O(height - 12)));
+            brush.GradientStops.Add(new GradientStop(Colors.Black, edge));
+            brush.GradientStops.Add(new GradientStop(Colors.Black, 1 - edge));
             brush.GradientStops.Add(new GradientStop(A(bottom), 1));
             brush.Freeze();
             return brush;
-        }
-
-        /// <summary>The shadow over each edge with lines past it: the kit's 24px top and 28px bottom cues.</summary>
-        private void DrawEdgeShadows(DrawingContext dc, Rect rect, double top, double bottom)
-        {
-            if (top > 0)
-            {
-                dc.PushOpacity(top);
-                dc.DrawRectangle(TopCueBrush, null, new Rect(0, 0, rect.Width, Math.Min(24, rect.Height)));
-                dc.Pop();
-            }
-            if (bottom > 0 && TryFindResource("ScrollBottomCueBrush") is Brush cue)
-            {
-                double h = Math.Min(28, rect.Height);
-                dc.PushOpacity(bottom);
-                dc.DrawRectangle(cue, null, new Rect(0, rect.Height - h, rect.Width, h));
-                dc.Pop();
-            }
         }
 
         private void DrawBackgrounds(DrawingContext dc, Cell[] line, double y)

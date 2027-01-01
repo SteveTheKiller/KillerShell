@@ -580,8 +580,6 @@ namespace KillerShell.Tools
             tree.SelectedItemChanged += Tree_SelectedItemChanged;
             tree.ContextMenuOpening += Tree_ContextMenuOpening;
             tree.PreviewKeyDown += Tree_PreviewKeyDown;
-            // Keep the existing viewport fade host and vertical scrollbar treatment.
-            KillerShell.Controls.TreeSideFade.Attach(tree);
             // Sunken well around the tree - see the note on the toolbar in the constructor.
             var treeHost = ToolTabChrome.WrapContent(tree, "ToolTreeBrush");
             SetColumn(treeHost, 0);
@@ -605,8 +603,6 @@ namespace KillerShell.Tools
             // Its own sunken WHITE well, separate from the tree's, with the skinny splitter
             // between them as the divider.
             var gridHost = ToolTabChrome.WrapTable(grid, "ToolContentBrush");
-            // The header band leaves the bar with a curve over the tree's corner, like a tab's foot.
-            gridHost.Children.Add(ToolTabChrome.HeaderFillet(this));
             SetColumn(gridHost, 2);
             split.Children.Add(gridHost);
 
@@ -662,7 +658,6 @@ namespace KillerShell.Tools
             };
             grid.CanUserReorderColumns = false;
             grid.SetResourceReference(DataGrid.ForegroundProperty, "TextBrush");
-            grid.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
             grid.RowStyle          = (Style)FindResourceStatic("DarkDataGridRow");
             grid.CellStyle         = (Style)FindResourceStatic("DarkDataGridCell");
             grid.ColumnHeaderStyle = (Style)FindResourceStatic("DarkDataGridColumnHeader");

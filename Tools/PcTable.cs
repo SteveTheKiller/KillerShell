@@ -24,7 +24,6 @@ namespace KillerShell.Tools
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,   // the columns share the width out, and rounding it at 110% scaling would bring the bar up
             };
             table.SetResourceReference(Control.ForegroundProperty, "TextBrush");
-            table.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
             table.SetResourceReference(AutomationProperties.NameProperty, nameKey);
             table.PreviewMouseRightButtonDown += (_, e) =>
             {

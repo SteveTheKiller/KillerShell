@@ -88,48 +88,6 @@ namespace KillerShell.Tools
             FitBarMargin(barHost, false);
         }
 
-        private static readonly DependencyProperty HeaderFilletProperty = DependencyProperty.RegisterAttached(
-            "HeaderFillet", typeof(System.Action), typeof(ToolTabChrome), new PropertyMetadata(null));
-
-        /// <summary>
-        /// The curve where a table's header band leaves the bar above it, the way a tab's foot curves into its page.
-        /// Same face as the bar: solid backing, the window-pinned ink and grain, clipped to a
-        /// quarter round cut out of a square at the tab's corner radius. It sits just left of the table host's top
-        /// edge, so add it to that host. Shown only while the bar is on top; a flat theme's radius of 0 draws nothing.
-        /// </summary>
-        internal static FrameworkElement HeaderFillet(Grid root)
-        {
-            var fillet = new Grid
-            {
-                IsHitTestVisible = false,
-                HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Top,
-            };
-            fillet.Children.Add(new ToolFaceBacking());
-            var face = new Border();
-            face.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
-            Controls.ThemeMotif.SetBaseBrush(face, "ToolBarBrush");
-            Controls.ThemeMotif.SetMotifBrush(face, "MenuBackgroundBrush");
-            Controls.ThemeMotif.SetPart(face, Controls.MotifPart.Window);
-            fillet.Children.Add(face);
-            fillet.Children.Add(Grain());
-            void Fit()
-            {
-                double r = fillet.TryFindResource("TabCornerRadius") is CornerRadius c ? c.TopLeft : 0;
-                fillet.Width = fillet.Height = r;
-                fillet.Margin = new Thickness(-r, 0, 0, 0);
-                fillet.Visibility = r > 0 && !(bool)root.GetValue(BarsAtBottomProperty) ? Visibility.Visible : Visibility.Collapsed;
-                if (r <= 0) return;
-                var square = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, r, r));
-                var round = new System.Windows.Media.EllipseGeometry(new Point(0, r), r, r);
-                fillet.Clip = new System.Windows.Media.CombinedGeometry(System.Windows.Media.GeometryCombineMode.Exclude, square, round);
-            }
-            fillet.Loaded += (_, _) => { Fit(); Services.ThemeManager.ThemeChanged += Fit; };
-            fillet.Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= Fit;
-            root.SetValue(HeaderFilletProperty, (System.Action)Fit);
-            return fillet;
-        }
-
         /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>
         internal static readonly DependencyProperty BarRowsProperty = DependencyProperty.RegisterAttached(
             "BarRows", typeof(int), typeof(ToolTabChrome), new PropertyMetadata(0));
@@ -174,7 +132,6 @@ namespace KillerShell.Tools
                 Grid.SetRow(child, map(Grid.GetRow(child)));
             }
             root.SetValue(BarsAtBottomProperty, bottom);
-            (root.GetValue(HeaderFilletProperty) as System.Action)?.Invoke();
         }
 
         /// <summary>Trash Polka: the tool tab's PaneBrush root shows its window-pinned stretch of the ink at the
@@ -252,20 +209,20 @@ namespace KillerShell.Tools
             return host;
         }
 
-        /// <summary>One square header band across the full table well, including its filler.</summary>
+        /// <summary>A tool's table on its page, with the kit's cut headings and strips, and no lines between the rows. 98SE and a contrast
+        /// theme have the lines, and one strip behind all of the headings, across the whole well.</summary>
         internal static Grid WrapTable(DataGrid table, string faceKey)
         {
-            // Trash Polka stops the table short of the well's foot (ToolTableInset), so the rows, their dividers and
+            // Trash Polka stops the table short of the well's foot (ToolTableInset), so the rows and
             // their stripes never sit on the edge where a bottom tab row joins the page; the inked page meets it.
             table.SetResourceReference(FrameworkElement.MarginProperty, "ToolTableInset");
             // The kit's table template: the horizontal bar floats over the rows instead of reserving a strip along
-            // the foot, and edge shadows mark more rows or columns past each side.
+            // the foot, and the rows fade out where more of them lie.
             table.SetResourceReference(Control.TemplateProperty, "ShadowDataGridTemplate");
-            // The column headers are clear, so the band below paints the whole header row, grain included.
+            table.SetResourceReference(CutProperty, "CutPaper");
+            // The headings are clear where nothing is cut, so the band below paints the whole row.
             var headerStyle = new Style(typeof(DataGridColumnHeader), table.ColumnHeaderStyle);
             headerStyle.Setters.Add(new Setter(Control.BackgroundProperty, System.Windows.Media.Brushes.Transparent));
-            headerStyle.Setters.Add(new EventSetter(FrameworkElement.LoadedEvent,
-                new RoutedEventHandler(TableHeader_Loaded)));
             table.ColumnHeaderStyle = headerStyle;
 
             var host = WrapContent(table, faceKey);
@@ -275,48 +232,24 @@ namespace KillerShell.Tools
                 VerticalAlignment = VerticalAlignment.Top,
                 BorderThickness = new Thickness(0, 0, 0, 1),
                 IsHitTestVisible = false,
-                Child = Grain()
             };
             band.SetBinding(FrameworkElement.HeightProperty,
                 new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });
-            // The header row is the bar's own face: PaneBrush, and the menu tier's window-pinned ink on Trash Polka,
-            // so the bar, the active tab and the column header read as one band. It was
-            // TableHeaderBrush, a second shade that sat between the bar and the rows like a stray strip.
+            // The bar's own face, so the bar, the open tab and the headings read as one.
             band.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
-            Controls.ThemeMotif.SetBaseBrush(band, "ToolBarBrush");
-            Controls.ThemeMotif.SetMotifBrush(band, "MenuBackgroundBrush");
-            Controls.ThemeMotif.SetPart(band, Controls.MotifPart.Window);
             band.SetResourceReference(Border.BorderBrushProperty, "HeaderLineBrush");
-            // The bar's solid backing goes under the band too. Without it the ink sat over the well, so the page's
-            // artwork showed through the header and it read as a different face from the bar.
-            var backing = new ToolFaceBacking { VerticalAlignment = VerticalAlignment.Top };
-            backing.SetBinding(FrameworkElement.HeightProperty,
-                new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });
-            host.Children.Insert(1, backing);
-            host.Children.Insert(2, band);
+            band.SetResourceReference(UIElement.VisibilityProperty, "UncutVisibility");
+            host.Children.Insert(1, band);
             return host;
         }
 
-        // A header's own grain shows only while its face paints something (hover, pressed): at rest the face is clear
-        // and the band's grain already shows through, so a second layer would double the texture.
-        private static void TableHeader_Loaded(object sender, RoutedEventArgs e)
-        {
-            var header = (DataGridColumnHeader)sender;
-            if (header.Template?.FindName("hdrBg", header) is not Border face || face.Child is not Grid content) return;
-            foreach (UIElement child in content.Children)
-                if (child is FrameworkElement element && element.Name == "ToolTableHeaderGrain") return;
-            var grain = Grain();
-            grain.Name = "ToolTableHeaderGrain";
-            Grid.SetColumnSpan(grain, System.Math.Max(1, content.ColumnDefinitions.Count));
-            // Undo the header's text inset so grain reaches the same edges as its face.
-            grain.Margin = new Thickness(-face.Padding.Left, -face.Padding.Top, -face.Padding.Right, -face.Padding.Bottom);
-            content.Children.Insert(0, grain);
-            void Sync() => grain.Visibility = face.Background is System.Windows.Media.SolidColorBrush { Color.A: 0 } or null
-                ? Visibility.Collapsed : Visibility.Visible;
-            Sync();
-            System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Border.BackgroundProperty, typeof(Border))
-                .AddValueChanged(face, (_, _) => Sync());
-        }
+        // Whether the theme cuts its pieces, on a table. It decides over the lines between the rows.
+        private static readonly DependencyProperty CutProperty = DependencyProperty.RegisterAttached(
+            "Cut", typeof(object), typeof(ToolTabChrome), new PropertyMetadata(null, (d, e) =>
+            {
+                if (e.NewValue is true) d.SetValue(DataGrid.HorizontalGridLinesBrushProperty, System.Windows.Media.Brushes.Transparent);
+                else ((DataGrid)d).SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
+            }));
 
         private static Border Edge(string brushKey, string thicknessKey, int z)
         {
