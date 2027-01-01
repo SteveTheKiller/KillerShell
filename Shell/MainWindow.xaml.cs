@@ -881,6 +881,25 @@ namespace KillerShell.Shell
 
         // Global keys: Enter runs the search, Esc closes the filter bar or stops a
         // running search, Ctrl+F opens the results quick-filter.
+        /// <summary>Esc closes the card over the window. False when none is open, or when the open ones are fading out.</summary>
+        private bool CardOwnsEsc(System.Windows.Input.KeyEventArgs e)
+        {
+            bool Open(UIElement card) => card.Visibility == Visibility.Visible && !_overlayFadesOut.ContainsKey(card);   // About.cs
+
+            if (Open(PatternHelpOverlay)) PatternHelpClose_Click(this, new RoutedEventArgs());
+            else if (Open(ShortcutsOverlay)) ShortcutsClose_Click(this, new RoutedEventArgs());
+            else if (Open(AboutOverlay)) AboutClose_Click(this, new RoutedEventArgs());
+            else if (Open(FontsOverlay))
+            {
+                // An open list of fonts closes first, by itself.
+                if (new[] { FontAppCombo, FontTermCombo, FontEditorCombo }.Any(list => list.IsDropDownOpen)) return true;
+                HideFonts();   // Fonts.cs
+            }
+            else return false;
+            e.Handled = true;
+            return true;
+        }
+
         private void Window_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
             // The board follows the hand: holding a modifier previews that layer on the visual
@@ -926,8 +945,11 @@ namespace KillerShell.Shell
                 }
                 return;
             }
+            // Ahead of the guards below: the shell or document behind a card may still have the keyboard.
+            if (e.Key == System.Windows.Input.Key.Escape && CardOwnsEsc(e)) return;
+
             var mods  = System.Windows.Input.Keyboard.Modifiers;
-            bool ctrl  = (mods & System.Windows.Input.ModifierKeys.Control) != 0;
+            bool ctrl = (mods & System.Windows.Input.ModifierKeys.Control) != 0;
             bool shift = (mods & System.Windows.Input.ModifierKeys.Shift)   != 0;
             bool alt   = (mods & System.Windows.Input.ModifierKeys.Alt)     != 0;
 
@@ -1577,17 +1599,11 @@ namespace KillerShell.Shell
             }
             else if (e.Key == System.Windows.Input.Key.Escape)
             {
-                // Smart Esc, in order: close the filter bar > close an open overlay >
+                // Smart Esc, in order: close an open card (CardOwnsEsc, above) > close the filter bar >
                 // stop a running search. It never closes the window; Alt+F4 does that.
                 e.Handled = true;
                 if (Pane.ResultFilterBar.Visibility == Visibility.Visible)
                     ResultFilterClose_Click(this, new RoutedEventArgs());
-                else if (PatternHelpOverlay.Visibility == Visibility.Visible)
-                    PatternHelpClose_Click(this, new RoutedEventArgs());
-                else if (ShortcutsOverlay.Visibility == Visibility.Visible)
-                    ShortcutsClose_Click(this, new RoutedEventArgs());
-                else if (AboutOverlay.Visibility == Visibility.Visible)
-                    AboutClose_Click(this, new RoutedEventArgs());
                 else if (_active.IsSearching)
                     _active.Cts?.Cancel();
             }

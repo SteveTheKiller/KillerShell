@@ -17,7 +17,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
 - The language and theme menus scroll in a low window, so the last ones can be reached.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
-- A window that opens maximized shows the Restore button right away.
+- A tab inside an archive has its files again after a restart.
+- Esc closes the Fonts card, and closes the cards over a terminal or a document too.
+- A maximized window shows the Restore button right away, and the button's hint says so.
+- The green and amber status marks follow Windows' contrast themes.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it.
 - Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer.
 
@@ -34,7 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
 - Exposure, a new theme that looks like a damaged strip of film, has eight accent colors that tint the whole window.
-- New keys undo and redo file changes (Ctrl+Z and Ctrl+Y), reopen the last closed tab (Ctrl+Shift+T), and go to the pane on that side (Ctrl+Alt with an arrow key).
+- New keys undo and redo file changes in a folder or on the desktop (Ctrl+Z and Ctrl+Y), reopen the last closed tab (Ctrl+Shift+T), and go to the pane on that side (Ctrl+Alt with an arrow key).
 - Keys shared with the other Killer apps open the theme (Alt+Shift+K), the language (Alt+Shift+J) and the release notes (Shift+F12). Ctrl+Q exits unless you're in a terminal.
 - Dutch and Thai, which makes thirty languages.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
