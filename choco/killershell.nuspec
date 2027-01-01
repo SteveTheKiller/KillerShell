@@ -19,7 +19,7 @@
     <summary>Free and open-source Windows shell for power users and admins, with a file manager, terminals, a text editor, search, and administration tools.</summary>
     <description>Free and open-source Windows shell for power users and admins. Use KillerShell as a file manager with terminals, a text editor, search, and administration tools in one window, or turn on its taskbar and desktop too.
 
-- Browse folders in tabs and in panes you tile by dragging, with bookmarks and a folder tree
+- Browse folders in tabs and in panes you tile by dragging, with bookmarks, a folder tree, and folder sizes
 - Copy, move, and rename many files at once, with pause, undo, and redo
 - Search file names and contents with several terms at once, and export the results
 - Open PowerShell, CMD, or WSL in the current folder
@@ -28,7 +28,7 @@
 - Manage processes, services, events, the registry, and disk space, and watch CPU, RAM, disks, networks, and GPUs live
 - Keep your PCs and servers in one list for Remote Desktop and SSH, with no passwords asked for or saved
 - Turn on a KillerShell taskbar and desktop, with an app menu, live window previews, and an encrypted clipboard history
-- Fourteen themes and thirty languages
+- Fifteen themes and thirty languages
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install
 - GPLv3, no account, no telemetry. The only connection KillerShell makes on its own is an update check, which can be turned off
     </description>

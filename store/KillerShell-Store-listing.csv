@@ -23,13 +23,13 @@ Tiled panes
 Drag a tab to the edge of a pane to split it into halves, quarters, or three over one. Each pane has its own tabs, files drag from one to another, and the layout comes back next time.
 
 Storage analyzer
-Shift+F4 draws a treemap of any folder or drive: one rectangle per file, sized by how much space it takes. Zoom into a folder, filter by depth or minimum size, and send what you find to the Recycle Bin.
+Shift+F3 draws a treemap of any folder or drive: one rectangle per file, sized by how much space it takes. Zoom into a folder, filter by depth or minimum size, and send what you find to the Recycle Bin.
 
 Processes & services
 F9 opens a live CPU, memory and owner grid you can filter by name, path or user. End or restart a process, or start, stop and restart a service, each behind a confirm dialog.
 
 Performance monitor
-Shift+F11 opens a live hardware dashboard: a summary strip, large CPU and RAM panels, a row for every disk and network adapter, and a card per GPU. Every graph keeps a minute of history, and the CPU panel shows a load square for each logical processor.
+Shift+F9 opens a live hardware dashboard: a summary strip, large CPU and RAM panels, a row for every disk and network adapter, and a card per GPU. Every graph keeps a minute of history, and the CPU panel shows a load square for each logical processor.
 
 Registry Editor
 Ctrl+F11 opens a full tree over all five hives with type-aware value editing, create/rename/delete for keys and values, and Ctrl+F to search loaded names.
@@ -41,7 +41,7 @@ Real file operations
 Copy, move, rename and delete, with real progress. Pause a long copy, undo any of the last 20 changes, and rename several files at once. KillerShell stops to ask before it replaces anything, with both files' size and date in front of you. The Recycle Bin opens in a tab, where you can restore what you deleted.
 
 Read without opening
-Select a PDF, Word, Excel or text file and read it in the details strip. Office doesn't need to be installed. Videos and PDFs show thumbnails too.
+Select a PDF, Word, Excel or text file and read it in the preview pane. Office doesn't need to be installed. Videos and PDFs show thumbnails too.
 
 Taskbar & desktop
 Turn on a KillerShell taskbar with live window previews, the system tray and a menu of every app on the PC, on each monitor you choose. A KillerShell desktop can take the place of the Windows one too. Both are off until you turn them on.
@@ -77,7 +77,7 @@ Private by design
 App data is processed locally, with no telemetry or automatic uploads. Update checks, downloads and network features you choose to use make external connections.
 
 Themes & accents
-14 themes, 49 looks: Dark, Light, Black, 98SE and Trash Polka each have 8 accent colors. The other 9 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.
+15 themes, 57 looks: Dark, Light, Black, 98SE, Trash Polka and Exposure each have 8 accent colors. The other 9 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.
 
 Thirty languages
 The interface is localized in thirty languages (English, Slovenian, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Arabic, Hebrew, Persian, Urdu, Hindi, Indonesian, Dutch and Thai), switchable live from the toolbar. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.","দক্ষ ব্যবহারকারী ও অ্যাডমিনদের জন্য Windows-এর বিনামূল্যের ওপেন সোর্স শেল। এক উইন্ডোতে টার্মিনাল, টেক্সট এডিটর, সার্চ আর অ্যাডমিন টুলসহ ফাইল ম্যানেজার হিসেবে KillerShell ব্যবহার করুন, অথবা এর টাস্কবার ও ডেস্কটপও চালু করুন।
@@ -103,13 +103,13 @@ F7 চেপে যেকোনো ফাইল খুলুন। সিনট�
 একটি ট্যাব প্যানের কিনারায় টেনে আনলে সেটি দুই ভাগ, চার ভাগ বা উপরে তিন নিচে এক হিসেবে ভাগ হয়। প্রতিটি প্যানের নিজস্ব ট্যাব আছে, এক প্যান থেকে অন্যটিতে ফাইল টেনে নেওয়া যায়, আর বিন্যাসটি পরের বার ফিরে আসে।
 
 স্টোরেজ অ্যানালাইজার
-Shift+F4 যেকোনো ফোল্ডার বা ড্রাইভের একটি ট্রিম্যাপ আঁকে: প্রতিটি ফাইল একটি আয়তক্ষেত্র, যতটা জায়গা নেয় সেই মাপে। ফোল্ডারে জুম করুন, গভীরতা বা ন্যূনতম আকারে ফিল্টার করুন, আর যা পাবেন তা রিসাইকেল বিনে পাঠান।
+Shift+F3 যেকোনো ফোল্ডার বা ড্রাইভের একটি ট্রিম্যাপ আঁকে: প্রতিটি ফাইল একটি আয়তক্ষেত্র, যতটা জায়গা নেয় সেই মাপে। ফোল্ডারে জুম করুন, গভীরতা বা ন্যূনতম আকারে ফিল্টার করুন, আর যা পাবেন তা রিসাইকেল বিনে পাঠান।
 
 প্রসেস ও সার্ভিস
 F9 একটি লাইভ CPU, মেমরি ও মালিক তালিকা খোলে, যা নাম, পাথ বা ব্যবহারকারী দিয়ে ফিল্টার করা যায়। প্রসেস শেষ বা পুনরায় চালু করুন, কিংবা সার্ভিস চালু, বন্ধ ও পুনরায় চালু করুন, প্রতিটি কাজের আগে একটি নিশ্চিতকরণ ডায়ালগ।
 
 পারফরম্যান্স মনিটর
-Shift+F11 একটি লাইভ হার্ডওয়্যার ড্যাশবোর্ড খোলে: একটি সারাংশ স্ট্রিপ, বড় CPU ও RAM প্যানেল, প্রতিটি ডিস্ক ও নেটওয়ার্ক অ্যাডাপ্টারের জন্য একটি সারি, আর প্রতিটি GPU-র জন্য একটি কার্ড। প্রতিটি গ্রাফ এক মিনিটের ইতিহাস রাখে, আর CPU প্যানেল প্রতিটি লজিক্যাল প্রসেসরের জন্য একটি লোড-ঘর দেখায়।
+Shift+F9 একটি লাইভ হার্ডওয়্যার ড্যাশবোর্ড খোলে: একটি সারাংশ স্ট্রিপ, বড় CPU ও RAM প্যানেল, প্রতিটি ডিস্ক ও নেটওয়ার্ক অ্যাডাপ্টারের জন্য একটি সারি, আর প্রতিটি GPU-র জন্য একটি কার্ড। প্রতিটি গ্রাফ এক মিনিটের ইতিহাস রাখে, আর CPU প্যানেল প্রতিটি লজিক্যাল প্রসেসরের জন্য একটি লোড-ঘর দেখায়।
 
 রেজিস্ট্রি এডিটর
 Ctrl+F11 পাঁচটি হাইভের ওপর একটি পূর্ণ ট্রি খোলে: টাইপ-সচেতন মান সম্পাদনা, কী ও মানের তৈরি/নাম বদল/মুছে ফেলা, আর লোড হওয়া নামে খুঁজতে Ctrl+F।
@@ -121,7 +121,7 @@ Ctrl+F12 অ্যাপ্লিকেশন, সিস্টেম ও সি�
 কপি, মুভ, রিনেম ও ডিলিট, সত্যিকারের প্রোগ্রেসসহ। লম্বা কপি থামিয়ে রাখুন, শেষ 20টি পরিবর্তনের যেকোনোটি আনডু করুন, আর একসাথে অনেক ফাইলের নাম বদলান। KillerShell কিছু প্রতিস্থাপনের আগে থেমে জিজ্ঞেস করে, দুটি ফাইলেরই আকার ও তারিখ আপনার সামনে রেখে। রিসাইকেল বিন একটি ট্যাবে খোলে, যেখানে মুছে ফেলা জিনিস ফিরিয়ে আনতে পারেন।
 
 না খুলেই পড়ুন
-একটি PDF, Word, Excel বা টেক্সট ফাইল নির্বাচন করে বিস্তারিত ফিতায় পড়ুন। Office ইনস্টল থাকার দরকার নেই। ভিডিও ও PDF-এরও থাম্বনেইল দেখায়।
+একটি PDF, Word, Excel বা টেক্সট ফাইল নির্বাচন করে প্রিভিউ প্যানে পড়ুন। Office ইনস্টল থাকার দরকার নেই। ভিডিও ও PDF-এরও থাম্বনেইল দেখায়।
 
 টাস্কবার ও ডেস্কটপ
 আপনার বেছে নেওয়া প্রতিটি মনিটরে লাইভ উইন্ডো প্রিভিউ, সিস্টেম ট্রে আর পিসির সব অ্যাপের মেনুসহ একটি KillerShell টাস্কবার চালু করুন। একটি KillerShell ডেস্কটপও Windows-এর ডেস্কটপের জায়গা নিতে পারে। দুটোই আপনি চালু না করা পর্যন্ত বন্ধ থাকে।
@@ -157,7 +157,7 @@ HTML ও CSV এক্সপোর্ট
 অ্যাপের ডেটা স্থানীয়ভাবে প্রক্রিয়াকৃত হয়, টেলিমেট্রি বা স্বয়ংক্রিয় আপলোড নেই। আপডেট পরীক্ষা, ডাউনলোড ও আপনার নির্বাচিত নেটওয়ার্ক সুবিধা বাইরের সংযোগ করে।
 
 থিম ও অ্যাকসেন্ট
-14টি থিম, 49টি রূপ: Dark, Light, Black, 98SE ও Trash Polka-তে 8টি করে অ্যাকসেন্ট রং আছে। অন্য 9টির স্থির প্যালেট। পুনরায় চালু না করেই বদলান। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।
+15টি থিম, 57টি রূপ: Dark, Light, Black, 98SE, Trash Polka ও Exposure-এ 8টি করে অ্যাকসেন্ট রং আছে। অন্য 9টির স্থির প্যালেট। পুনরায় চালু না করেই বদলান। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।
 
 ত্রিশটি ভাষা
 ইন্টারফেস ত্রিশটি ভাষায় স্থানীয়কৃত (ইংরেজি, স্লোভেনীয়, স্প্যানিশ, জার্মান, ফরাসি, হাঙ্গেরীয়, ইতালীয়, তুর্কি, ভিয়েতনামি, পোলিশ, চেক, জাপানি, সনাতন ও সরলীকৃত চীনা, বাংলা, রুশ, কাজাখ, কোরিয়ান, ইউক্রেনীয়, নরওয়েজীয় (বোকমাল), সুইডিশ, ব্রাজিলীয় পর্তুগিজ, আরবি, হিব্রু, ফার্সি, উর্দু, হিন্দি, ইন্দোনেশীয়, ডাচ এবং থাই), টুলবার থেকে লাইভ বদলানো যায়। আরবি, হিব্রু, ফার্সি এবং উর্দু পুরো ইন্টারফেসকে ডান থেকে বামে সাজায়।","Bezplatný open-source shell pro Windows, určený pokročilým uživatelům a správcům. Používejte KillerShell jako správce souborů s terminály, textovým editorem, hledáním a nástroji pro správu v jednom okně, nebo si zapněte i jeho hlavní panel a plochu.
@@ -183,13 +183,13 @@ Dlaždicové panely
 Přetáhněte kartu k okraji panelu a rozdělte ho na poloviny, čtvrtiny nebo tři nad jedním. Každý panel má vlastní karty, soubory lze mezi nimi přetahovat a rozložení se příště vrátí.
 
 Analyzátor úložiště
-Shift+F4 vykreslí treemapu libovolné složky nebo disku: jeden obdélník na soubor, velikostí podle zabraného místa. Přibližte si složku, filtrujte podle hloubky nebo minimální velikosti a pošlete nalezené do Koše.
+Shift+F3 vykreslí treemapu libovolné složky nebo disku: jeden obdélník na soubor, velikostí podle zabraného místa. Přibližte si složku, filtrujte podle hloubky nebo minimální velikosti a pošlete nalezené do Koše.
 
 Procesy a služby
 F9 otevře živou mřížku CPU, paměti a vlastníků, filtrovatelnou podle názvu, cesty nebo uživatele. Ukončete nebo restartujte proces, případně spusťte, zastavte a restartujte službu, každá akce za potvrzovacím dialogem.
 
 Sledování výkonu
-Shift+F11 otevře živý přehled hardwaru: souhrnný pruh, velké panely CPU a RAM, řádek pro každý disk a síťový adaptér a kartu pro každé GPU. Každý graf uchovává minutu historie a panel CPU ukazuje čtvereček zátěže pro každý logický procesor.
+Shift+F9 otevře živý přehled hardwaru: souhrnný pruh, velké panely CPU a RAM, řádek pro každý disk a síťový adaptér a kartu pro každé GPU. Každý graf uchovává minutu historie a panel CPU ukazuje čtvereček zátěže pro každý logický procesor.
 
 Editor registru
 Ctrl+F11 otevře úplný strom všech pěti podregistrů s úpravou hodnot podle typu, vytvářením/přejmenováním/mazáním klíčů a hodnot a Ctrl+F pro hledání v načtených názvech.
@@ -201,7 +201,7 @@ Skutečné operace se soubory
 Kopírování, přesun, přejmenování a mazání se skutečným průběhem. Dlouhé kopírování můžete pozastavit, kteroukoli z posledních 20 změn vrátit zpět a přejmenovat několik souborů najednou. KillerShell se před nahrazením čehokoli zastaví a zeptá se, s velikostí a datem obou souborů před očima. Koš se otevře na kartě, kde můžete obnovit, co jste smazali.
 
 Čtěte bez otevírání
-Vyberte soubor PDF, Word, Excel nebo textový a přečtěte si ho v panelu podrobností. Office nemusí být nainstalovaný. Videa a soubory PDF mají také miniatury.
+Vyberte soubor PDF, Word, Excel nebo textový a přečtěte si ho v panelu náhledu. Office nemusí být nainstalovaný. Videa a soubory PDF mají také miniatury.
 
 Hlavní panel a plocha
 Zapněte hlavní panel KillerShell s živými náhledy oken, oznamovací oblastí a nabídkou všech aplikací v počítači, na každém monitoru, který zvolíte. Plocha KillerShell může také nahradit plochu Windows. Obojí je vypnuté, dokud to nezapnete.
@@ -237,7 +237,7 @@ Soukromí už v návrhu
 Data aplikace se zpracovávají místně, bez telemetrie a automatického odesílání. Kontroly aktualizací, stahování a zvolené síťové funkce navazují externí spojení.
 
 Motivy & akcenty
-14 motivů, 49 vzhledů: Dark, Light, Black, 98SE a Trash Polka má každý 8 barev akcentu. Ostatních 9 má pevné palety. Přepínejte bez restartu. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.
+15 motivů, 57 vzhledů: Dark, Light, Black, 98SE, Trash Polka a Exposure má každý 8 barev akcentu. Ostatních 9 má pevné palety. Přepínejte bez restartu. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.
 
 Třicet jazyků
 Rozhraní je lokalizováno do třiceti jazyků (angličtina, slovinština, španělština, němčina, francouzština, maďarština, italština, turečtina, vietnamština, polština, čeština, japonština, tradiční a zjednodušená čínština, bengálština, ruština, kazaština, korejština, ukrajinština, norština (bokmål), švédština, brazilská portugalština, arabština, hebrejština, perština, urdština, hindština, indonéština, nizozemština a thajština) a přepíná se za běhu z panelu nástrojů. Arabština, hebrejština, perština a urdština obracejí celé rozhraní zprava doleva.","Kostenlose Open-Source-Shell für Windows, für Power-User und Admins. Nutze KillerShell als Dateimanager mit Terminals, Texteditor, Suche und Verwaltungswerkzeugen in einem Fenster, oder schalte auch die Taskleiste und den Desktop von KillerShell ein.
@@ -263,13 +263,13 @@ Gekachelte Bereiche
 Ziehe einen Tab an den Rand eines Bereichs und teile ihn in Hälften, Viertel oder drei über einem. Jeder Bereich hat eigene Tabs, Dateien lassen sich dazwischen ziehen, und die Aufteilung ist beim nächsten Start wieder da.
 
 Speicher-Analysator
-Shift+F4 zeichnet eine Treemap eines beliebigen Ordners oder Laufwerks: ein Rechteck je Datei, dimensioniert nach ihrem Platzbedarf. In einen Ordner zoomen, nach Tiefe oder Mindestgröße filtern und Gefundenes in den Papierkorb schicken.
+Shift+F3 zeichnet eine Treemap eines beliebigen Ordners oder Laufwerks: ein Rechteck je Datei, dimensioniert nach ihrem Platzbedarf. In einen Ordner zoomen, nach Tiefe oder Mindestgröße filtern und Gefundenes in den Papierkorb schicken.
 
 Prozesse & Dienste
 F9 öffnet ein Live-Raster mit CPU, Speicher und Besitzer, filterbar nach Name, Pfad oder Benutzer. Prozess beenden oder neu starten, Dienst starten, stoppen und neu starten, jede Aktion hinter einem Bestätigungsdialog.
 
 Leistungsanzeige
-Shift+F11 öffnet ein Live-Dashboard der Hardware: eine Übersichtsleiste, große CPU- und RAM-Bereiche, eine Zeile je Datenträger und Netzwerkadapter und eine Karte je GPU. Jedes Diagramm hält eine Minute Verlauf, und der CPU-Bereich zeigt ein Lastquadrat je logischem Prozessor.
+Shift+F9 öffnet ein Live-Dashboard der Hardware: eine Übersichtsleiste, große CPU- und RAM-Bereiche, eine Zeile je Datenträger und Netzwerkadapter und eine Karte je GPU. Jedes Diagramm hält eine Minute Verlauf, und der CPU-Bereich zeigt ein Lastquadrat je logischem Prozessor.
 
 Registrierungs-Editor
 Strg+F11 öffnet einen vollständigen Baum über alle fünf Hives mit typbewusster Wertebearbeitung, Anlegen/Umbenennen/Löschen von Schlüsseln und Werten sowie Strg+F zur Suche in den geladenen Namen.
@@ -281,7 +281,7 @@ Echte Dateioperationen
 Kopieren, Verschieben, Umbenennen und Löschen, mit echtem Fortschritt. Pausiere ein langes Kopieren, mach eine der letzten 20 Änderungen rückgängig und benenne mehrere Dateien auf einmal um. KillerShell hält an und fragt nach, bevor etwas ersetzt wird, mit Größe und Datum beider Dateien vor dir. Der Papierkorb öffnet sich in einem Tab, in dem du wiederherstellen kannst, was du gelöscht hast.
 
 Lesen, ohne zu öffnen
-Wähle eine PDF-, Word-, Excel- oder Textdatei aus und lies sie im Detailbereich. Office muss nicht installiert sein. Auch Videos und PDFs zeigen Miniaturen.
+Wähle eine PDF-, Word-, Excel- oder Textdatei aus und lies sie im Vorschaubereich. Office muss nicht installiert sein. Auch Videos und PDFs zeigen Miniaturen.
 
 Taskleiste und Desktop
 Schalte auf jedem Monitor, den du wählst, eine KillerShell-Taskleiste mit Live-Fenstervorschau, Infobereich und einem Menü aller Apps auf dem PC ein. Ein KillerShell-Desktop kann auch den von Windows ersetzen. Beides ist aus, bis du es einschaltest.
@@ -317,7 +317,7 @@ Privat by Design
 App-Daten werden lokal verarbeitet, ohne Telemetrie oder automatische Uploads. Updateprüfungen, Downloads und gewählte Netzwerkfunktionen stellen externe Verbindungen her.
 
 Themes & Akzente
-14 Designs, 49 Varianten: Dark, Light, Black, 98SE und Trash Polka haben jeweils 8 Akzentfarben. Die anderen 9 haben feste Paletten. Wechsel ohne Neustart. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.
+15 Designs, 57 Varianten: Dark, Light, Black, 98SE, Trash Polka und Exposure haben jeweils 8 Akzentfarben. Die anderen 9 haben feste Paletten. Wechsel ohne Neustart. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.
 
 Dreißig Sprachen
 Die Oberfläche ist in dreißig Sprachen lokalisiert (Englisch, Slowenisch, Spanisch, Deutsch, Französisch, Ungarisch, Italienisch, Türkisch, Vietnamesisch, Polnisch, Tschechisch, Japanisch, Chinesisch traditionell und vereinfacht, Bengalisch, Russisch, Kasachisch, Koreanisch, Ukrainisch, Norwegisch (Bokmål), Schwedisch, Portugiesisch (Brasilien), Arabisch, Hebräisch, Persisch, Urdu, Hindi, Indonesisch, Niederländisch und Thailändisch), live umschaltbar aus der Symbolleiste. Arabisch, Hebräisch, Persisch und Urdu stellen die gesamte Oberfläche auf Rechts-nach-links um.","Shell gratuito y de código abierto para Windows, para usuarios avanzados y administradores. Usa KillerShell como gestor de archivos con terminales, editor de texto, búsqueda y herramientas de administración en una sola ventana, o activa también su barra de tareas y su escritorio.
@@ -343,13 +343,13 @@ Paneles en mosaico
 Arrastra una pestaña al borde de un panel para dividirlo en mitades, cuartos o tres sobre uno. Cada panel tiene sus propias pestañas, los archivos se arrastran de uno a otro y la distribución vuelve la próxima vez.
 
 Analizador de almacenamiento
-Shift+F4 dibuja un treemap de cualquier carpeta o unidad: un rectángulo por archivo, dimensionado por el espacio que ocupa. Entra en una carpeta, filtra por profundidad o tamaño mínimo y manda lo que encuentres a la Papelera de reciclaje.
+Shift+F3 dibuja un treemap de cualquier carpeta o unidad: un rectángulo por archivo, dimensionado por el espacio que ocupa. Entra en una carpeta, filtra por profundidad o tamaño mínimo y manda lo que encuentres a la Papelera de reciclaje.
 
 Procesos y servicios
 F9 abre una cuadrícula en vivo de CPU, memoria y propietario, filtrable por nombre, ruta o usuario. Termina o reinicia un proceso, o inicia, detén y reinicia un servicio, cada acción tras un diálogo de confirmación.
 
 Monitor de rendimiento
-Shift+F11 abre un panel de hardware en vivo: una franja de resumen, paneles grandes de CPU y RAM, una fila por cada disco y adaptador de red, y una tarjeta por GPU. Cada gráfico conserva un minuto de historial, y el panel de CPU muestra un cuadro de carga por cada procesador lógico.
+Shift+F9 abre un panel de hardware en vivo: una franja de resumen, paneles grandes de CPU y RAM, una fila por cada disco y adaptador de red, y una tarjeta por GPU. Cada gráfico conserva un minuto de historial, y el panel de CPU muestra un cuadro de carga por cada procesador lógico.
 
 Editor del Registro
 Ctrl+F11 abre un árbol completo de las cinco ramas con edición de valores según su tipo, crear/renombrar/eliminar claves y valores, y Ctrl+F para buscar en los nombres cargados.
@@ -361,7 +361,7 @@ Operaciones de archivo de verdad
 Copiar, mover, renombrar y eliminar, con progreso real. Pausa una copia larga, deshaz cualquiera de los últimos 20 cambios y renombra varios archivos a la vez. KillerShell se detiene a preguntar antes de reemplazar nada, con el tamaño y la fecha de ambos archivos delante de ti. La Papelera de reciclaje se abre en una pestaña, donde puedes restaurar lo que eliminaste.
 
 Lee sin abrir
-Selecciona un archivo PDF, Word, Excel o de texto y léelo en el panel de detalles. No hace falta tener Office instalado. Los videos y los PDF también muestran miniaturas.
+Selecciona un archivo PDF, Word, Excel o de texto y léelo en el panel de vista previa. No hace falta tener Office instalado. Los videos y los PDF también muestran miniaturas.
 
 Barra de tareas y escritorio
 Activa una barra de tareas de KillerShell con vistas previas de ventanas en vivo, la bandeja del sistema y un menú con todas las aplicaciones del PC, en cada monitor que elijas. Un escritorio de KillerShell también puede ocupar el lugar del de Windows. Ambos están desactivados hasta que los actives.
@@ -397,7 +397,7 @@ Privado por diseño
 Los datos se procesan localmente, sin telemetría ni subidas automáticas. Las comprobaciones de actualizaciones, las descargas y las funciones de red que elijas usar hacen conexiones externas.
 
 Temas y acentos
-14 temas, 49 apariencias: Dark, Light, Black, 98SE y Trash Polka tienen 8 colores de acento cada uno. Los otros 9 tienen paletas fijas. Cambia sin reiniciar. El menú de temas permite activar o desactivar Grano de película.
+15 temas, 57 apariencias: Dark, Light, Black, 98SE, Trash Polka y Exposure tienen 8 colores de acento cada uno. Los otros 9 tienen paletas fijas. Cambia sin reiniciar. El menú de temas permite activar o desactivar Grano de película.
 
 Treinta idiomas
 La interfaz está localizada en treinta idiomas (inglés, esloveno, español, alemán, francés, húngaro, italiano, turco, vietnamita, polaco, checo, japonés, chino tradicional y simplificado, bengalí, ruso, kazajo, coreano, ucraniano, noruego (bokmål), sueco, portugués brasileño, árabe, hebreo, persa, urdu, hindi, indonesio, neerlandés y tailandés), cambiables en vivo desde la barra de herramientas. El árabe, el hebreo, el persa y el urdu muestran toda la interfaz de derecha a izquierda.","Shell gratuit et open source pour Windows, destiné aux utilisateurs avancés et aux administrateurs. Utilisez KillerShell comme gestionnaire de fichiers avec terminaux, éditeur de texte, recherche et outils d'administration dans une seule fenêtre, ou activez aussi sa barre des tâches et son bureau.
@@ -423,13 +423,13 @@ Volets en mosaïque
 Faites glisser un onglet vers le bord d'un volet pour le diviser en moitiés, en quarts ou en trois sur un. Chaque volet a ses propres onglets, les fichiers se glissent de l'un à l'autre et la disposition revient la fois suivante.
 
 Analyseur de stockage
-Shift+F4 dessine un treemap de n'importe quel dossier ou lecteur : un rectangle par fichier, dimensionné selon la place qu'il occupe. Zoomez dans un dossier, filtrez par profondeur ou taille minimale, et envoyez ce que vous trouvez à la Corbeille.
+Shift+F3 dessine un treemap de n'importe quel dossier ou lecteur : un rectangle par fichier, dimensionné selon la place qu'il occupe. Zoomez dans un dossier, filtrez par profondeur ou taille minimale, et envoyez ce que vous trouvez à la Corbeille.
 
 Processus & services
 F9 ouvre une grille en direct de CPU, mémoire et propriétaire, filtrable par nom, chemin ou utilisateur. Terminez ou redémarrez un processus, ou démarrez, arrêtez et redémarrez un service, chaque action derrière un dialogue de confirmation.
 
 Moniteur de performances
-Shift+F11 ouvre un tableau de bord matériel en direct : une bande de synthèse, de grands panneaux CPU et RAM, une ligne par disque et par carte réseau, et une carte par GPU. Chaque graphique garde une minute d'historique, et le panneau CPU affiche un carré de charge par processeur logique.
+Shift+F9 ouvre un tableau de bord matériel en direct : une bande de synthèse, de grands panneaux CPU et RAM, une ligne par disque et par carte réseau, et une carte par GPU. Chaque graphique garde une minute d'historique, et le panneau CPU affiche un carré de charge par processeur logique.
 
 Éditeur du Registre
 Ctrl+F11 ouvre un arbre complet sur les cinq ruches avec édition des valeurs selon leur type, création/renommage/suppression des clés et des valeurs, et Ctrl+F pour chercher dans les noms chargés.
@@ -441,7 +441,7 @@ De vraies opérations sur les fichiers
 Copier, déplacer, renommer et supprimer, avec une vraie progression. Mettez une longue copie en pause, annulez n'importe lequel des 20 derniers changements et renommez plusieurs fichiers à la fois. KillerShell s'arrête pour demander avant de remplacer quoi que ce soit, avec la taille et la date des deux fichiers sous les yeux. La Corbeille s'ouvre dans un onglet, où vous pouvez restaurer ce que vous avez supprimé.
 
 Lire sans ouvrir
-Sélectionnez un fichier PDF, Word, Excel ou texte et lisez-le dans le bandeau de détails. Office n'a pas besoin d'être installé. Les vidéos et les PDF affichent aussi des miniatures.
+Sélectionnez un fichier PDF, Word, Excel ou texte et lisez-le dans le volet d'aperçu. Office n'a pas besoin d'être installé. Les vidéos et les PDF affichent aussi des miniatures.
 
 Barre des tâches et bureau
 Activez une barre des tâches KillerShell avec des aperçus de fenêtres en direct, la zone de notification et un menu de toutes les applications du PC, sur chaque écran de votre choix. Un bureau KillerShell peut aussi remplacer celui de Windows. Les deux sont désactivés tant que vous ne les activez pas.
@@ -477,7 +477,7 @@ Privé par conception
 Les données sont traitées localement, sans télémétrie ni envoi automatique. Les recherches de mises à jour, téléchargements et fonctions réseau choisies établissent des connexions externes.
 
 Thèmes & accents
-14 thèmes, 49 apparences : Dark, Light, Black, 98SE et Trash Polka ont chacun 8 couleurs d'accent. Les 9 autres ont une palette fixe. Changez sans redémarrer. Le menu des thèmes permet d'activer ou de désactiver le grain de film.
+15 thèmes, 57 apparences : Dark, Light, Black, 98SE, Trash Polka et Exposure ont chacun 8 couleurs d'accent. Les 9 autres ont une palette fixe. Changez sans redémarrer. Le menu des thèmes permet d'activer ou de désactiver le grain de film.
 
 Trente langues
 L'interface est localisée en trente langues (anglais, slovène, espagnol, allemand, français, hongrois, italien, turc, vietnamien, polonais, tchèque, japonais, chinois traditionnel et simplifié, bengali, russe, kazakh, coréen, ukrainien, norvégien (bokmål), suédois, portugais brésilien, arabe, hébreu, persan, ourdou, hindi, indonésien, néerlandais et thaï), commutables en direct depuis la barre d'outils. L'arabe, l'hébreu, le persan et l'ourdou affichent toute l'interface de droite à gauche.","Ingyenes, nyílt forráskódú rendszerhéj Windowshoz, haladó felhasználóknak és rendszergazdáknak. Használja a KillerShellt fájlkezelőként, terminálokkal, szövegszerkesztővel, kereséssel és felügyeleti eszközökkel egyetlen ablakban, vagy kapcsolja be a tálcáját és az asztalát is.
@@ -503,13 +503,13 @@ Csempézett panelek
 Húzzon egy lapot a panel széléhez, és ossza fel felekre, negyedekre vagy három az egy felett elrendezésre. Minden panelnek saját lapjai vannak, a fájlok áthúzhatók közöttük, és az elrendezés legközelebb visszatér.
 
 Tároló elemző
-A Shift+F4 bármely mappáról vagy meghajtóról fatérképet rajzol: fájlonként egy téglalapot, aszerint méretezve, hogy mennyi helyet foglal. Nagyítson rá egy mappára, szűrjön mélység vagy minimális méret szerint, és küldje el a talált tartalmat a Lomtárba.
+A Shift+F3 bármely mappáról vagy meghajtóról fatérképet rajzol: fájlonként egy téglalapot, aszerint méretezve, hogy mennyi helyet foglal. Nagyítson rá egy mappára, szűrjön mélység vagy minimális méret szerint, és küldje el a talált tartalmat a Lomtárba.
 
 Folyamatok és szolgáltatások
 Az F9 megnyit egy élő CPU-t, memóriát és tulajdonosi rácsot, amelyet név, elérési út vagy felhasználó szerint szűrhet. Folyamat befejezése vagy újraindítása, vagy szolgáltatás elindítása, leállítása és újraindítása, mindegyik egy megerősítési párbeszédpanel mögött.
 
 Teljesítmény monitor
-A Shift+F11 élő hardver-irányítópultot nyit meg: összesítő sáv, nagy CPU- és RAM-panel, egy sor minden lemezhez és hálózati adapterhez, valamint egy kártya GPU-nként. Minden grafikon egy percnyi előzményt őriz, a CPU-panel pedig minden logikai processzorhoz mutat egy terhelési négyzetet.
+A Shift+F9 élő hardver-irányítópultot nyit meg: összesítő sáv, nagy CPU- és RAM-panel, egy sor minden lemezhez és hálózati adapterhez, valamint egy kártya GPU-nként. Minden grafikon egy percnyi előzményt őriz, a CPU-panel pedig minden logikai processzorhoz mutat egy terhelési négyzetet.
 
 Rendszerleíróadatbázis-szerkesztő
 A Ctrl+F11 billentyűkombinációval megnyit egy teljes fát mind az öt kaptáron típus-tudatos értékszerkesztéssel, a kulcsok és értékek létrehozásával/átnevezésével/törlésével, a Ctrl+F pedig a betöltött nevek kereséséhez.
@@ -521,7 +521,7 @@ Valódi fájlműveletek
 Másolás, áthelyezés, átnevezés és törlés valódi előrehaladás-jelzéssel. Szüneteltessen egy hosszú másolást, vonja vissza a legutóbbi 20 módosítás bármelyikét, és nevezzen át egyszerre több fájlt. A KillerShell megáll és rákérdez, mielőtt bármit felülírna, mindkét fájl méretét és dátumát megjelenítve. A Lomtár egy lapon nyílik meg, ahol visszaállíthatja, amit törölt.
 
 Olvasás megnyitás nélkül
-Jelöljön ki egy PDF-, Word-, Excel- vagy szövegfájlt, és olvassa el a részletek sávjában. Az Office telepítése nem szükséges. A videók és a PDF-ek miniatűrt is mutatnak.
+Jelöljön ki egy PDF-, Word-, Excel- vagy szövegfájlt, és olvassa el az előnézeti panelen. Az Office telepítése nem szükséges. A videók és a PDF-ek miniatűrt is mutatnak.
 
 Tálca és asztal
 Kapcsoljon be egy KillerShell-tálcát élő ablakelőnézettel, értesítési területtel és a számítógép összes alkalmazását tartalmazó menüvel minden Ön által választott monitoron. A KillerShell asztala a Windowsét is helyettesítheti. Mindkettő ki van kapcsolva, amíg be nem kapcsolja.
@@ -557,7 +557,7 @@ Tervezés szerint privát
 Az adatok helyben dolgozódnak fel, telemetria és automatikus feltöltés nélkül. A frissítéskeresés, letöltés és választott hálózati funkciók külső kapcsolatokat létesítenek.
 
 Témák és hangsúlyok
-14 téma, 49 megjelenés: a Dark, Light, Black, 98SE és Trash Polka egyenként 8 kiemelőszínt kínál. A többi 9 rögzített palettát használ. Váltás újraindítás nélkül. A témamenüben be- és kikapcsolható a filmszemcsézettség.
+15 téma, 57 megjelenés: a Dark, Light, Black, 98SE, Trash Polka és Exposure egyenként 8 kiemelőszínt kínál. A többi 9 rögzített palettát használ. Váltás újraindítás nélkül. A témamenüben be- és kikapcsolható a filmszemcsézettség.
 
 Harminc nyelv
 Az interfész harminc nyelvre lokalizált (angol, szlovén, spanyol, német, francia, magyar, olasz, török, vietnámi, lengyel, cseh, japán, hagyományos és egyszerűsített kínai, valamint bengáli, orosz, kazah, koreai, ukrán, norvég (bokmål), svéd, brazil portugál, arab, héber, perzsa, urdu, hindi, indonéz, holland és thai), élőben váltható az eszköztárról. Az arab, a héber, a perzsa és az urdu az egész felületet jobbról balra fordítja.","Shell gratuita e open source per Windows, per utenti esperti e amministratori. Usa KillerShell come gestore di file con terminali, editor di testo, ricerca e strumenti di amministrazione in un'unica finestra, oppure attiva anche la sua barra delle applicazioni e il suo desktop.
@@ -583,13 +583,13 @@ Riquadri affiancabili
 Trascina una scheda sul bordo di un riquadro per dividerlo a metà, in quarti o in tre sopra uno. Ogni riquadro ha le proprie schede, i file si trascinano dall'uno all'altro e la disposizione torna la volta dopo.
 
 Analizzatore di spazio
-Shift+F4 disegna una treemap di qualsiasi cartella o unità: un rettangolo per file, dimensionato in base allo spazio che occupa. Entra in una cartella, filtra per profondità o dimensione minima, e manda quello che trovi al Cestino.
+Shift+F3 disegna una treemap di qualsiasi cartella o unità: un rettangolo per file, dimensionato in base allo spazio che occupa. Entra in una cartella, filtra per profondità o dimensione minima, e manda quello che trovi al Cestino.
 
 Processi e servizi
 F9 apre una griglia dal vivo di CPU, memoria e proprietario filtrabile per nome, percorso o utente. Termina o riavvia un processo, o avvia, arresta e riavvia un servizio, ognuno dietro una finestra di conferma.
 
 Monitor delle prestazioni
-Shift+F11 apre una dashboard hardware dal vivo: una striscia di riepilogo, grandi pannelli CPU e RAM, una riga per ogni disco e scheda di rete, e una scheda per GPU. Ogni grafico conserva un minuto di storia, e il pannello CPU mostra un quadrato di carico per ogni processore logico.
+Shift+F9 apre una dashboard hardware dal vivo: una striscia di riepilogo, grandi pannelli CPU e RAM, una riga per ogni disco e scheda di rete, e una scheda per GPU. Ogni grafico conserva un minuto di storia, e il pannello CPU mostra un quadrato di carico per ogni processore logico.
 
 Editor del Registro
 Ctrl+F11 apre un albero completo su tutti e cinque gli hive con modifica dei valori consapevole del tipo, crea/rinomina/elimina per chiavi e valori, e Ctrl+F per cercare tra i nomi caricati.
@@ -601,7 +601,7 @@ Vere operazioni sui file
 Copia, sposta, rinomina ed elimina, con un progresso reale. Metti in pausa una copia lunga, annulla uno qualsiasi degli ultimi 20 cambiamenti e rinomina più file in una volta. KillerShell si ferma a chiedere prima di sostituire qualsiasi cosa, con dimensione e data di entrambi i file davanti a te. Il Cestino si apre in una scheda, dove puoi ripristinare ciò che hai eliminato.
 
 Leggi senza aprire
-Seleziona un file PDF, Word, Excel o di testo e leggilo nel riquadro dei dettagli. Non serve avere Office installato. Anche video e PDF mostrano le miniature.
+Seleziona un file PDF, Word, Excel o di testo e leggilo nel riquadro di anteprima. Non serve avere Office installato. Anche video e PDF mostrano le miniature.
 
 Barra delle applicazioni e desktop
 Attiva una barra delle applicazioni di KillerShell con anteprime delle finestre dal vivo, l'area di notifica e un menu con tutte le app del PC, su ogni monitor che scegli. Un desktop di KillerShell può anche prendere il posto di quello di Windows. Entrambi restano disattivati finché non li attivi.
@@ -637,7 +637,7 @@ Privato per progettazione
 I dati sono elaborati localmente, senza telemetria o caricamenti automatici. I controlli degli aggiornamenti, i download e le funzioni di rete scelte effettuano connessioni esterne.
 
 Temi e accenti
-14 temi, 49 aspetti: Dark, Light, Black, 98SE e Trash Polka hanno 8 colori di accento ciascuno. Gli altri 9 hanno tavolozze fisse. Cambia senza riavviare. Il menu dei temi permette di attivare o disattivare la grana della pellicola.
+15 temi, 57 aspetti: Dark, Light, Black, 98SE, Trash Polka ed Exposure hanno 8 colori di accento ciascuno. Gli altri 9 hanno tavolozze fisse. Cambia senza riavviare. Il menu dei temi permette di attivare o disattivare la grana della pellicola.
 
 Trenta lingue
 L'interfaccia è localizzata in trenta lingue (inglese, sloveno, spagnolo, tedesco, francese, ungherese, italiano, turco, vietnamita, polacco, ceco, giapponese, cinese tradizionale e semplificato, bengalese, russo, kazako, coreano, ucraino, norvegese (bokmål), svedese, portoghese brasiliano, arabo, ebraico, persiano, urdu, hindi, indonesiano, olandese e thailandese), commutabili dal vivo dalla barra degli strumenti. Arabo, ebraico, persiano e urdu dispongono l'intera interfaccia da destra a sinistra.","パワーユーザーと管理者のための、無料でオープンソースの Windows 用シェル。ターミナル、テキストエディター、検索、管理ツールをひとつのウィンドウにまとめたファイルマネージャーとして使うことも、KillerShell のタスク バーとデスクトップをオンにすることもできます。
@@ -663,13 +663,13 @@ F7 でどんなファイルでも開けます。構文ハイライト、行番�
 タブをペインの端へドラッグすると、2 分割、4 分割、上に 3 つ下に 1 つなどに分けられます。各ペインは自分のタブを持ち、ファイルはペイン間でドラッグでき、レイアウトは次回も元どおりです。
 
 ストレージ アナライザー
-Shift+F4 で任意のフォルダーやドライブのツリーマップを描きます。ファイルごとに占有量に応じた大きさの長方形が並び、フォルダーへのズーム、深さや最小サイズでのフィルター、見つけたもののごみ箱送りができます。
+Shift+F3 で任意のフォルダーやドライブのツリーマップを描きます。ファイルごとに占有量に応じた大きさの長方形が並び、フォルダーへのズーム、深さや最小サイズでのフィルター、見つけたもののごみ箱送りができます。
 
 プロセスとサービス
 F9 で、名前・パス・ユーザーで絞り込めるライブの CPU・メモリ・所有者一覧が開きます。プロセスの終了や再起動、サービスの開始・停止・再起動ができ、どの操作にも確認ダイアログが挟まります。
 
 パフォーマンス モニター
-Shift+F11 でハードウェアのライブ ダッシュボードが開きます。概要ストリップ、大きな CPU と RAM のパネル、ディスクとネットワーク アダプターごとの行、GPU ごとのカードで構成されます。各グラフは 1 分間の履歴を保持し、CPU パネルには論理プロセッサごとの負荷マスが表示されます。
+Shift+F9 でハードウェアのライブ ダッシュボードが開きます。概要ストリップ、大きな CPU と RAM のパネル、ディスクとネットワーク アダプターごとの行、GPU ごとのカードで構成されます。各グラフは 1 分間の履歴を保持し、CPU パネルには論理プロセッサごとの負荷マスが表示されます。
 
 レジストリ エディター
 Ctrl+F11 で全 5 ハイブにわたる完全なツリーが開きます。型を認識した値の編集、キーと値の作成・名前変更・削除、読み込み済みの名前を検索する Ctrl+F を備えます。
@@ -681,7 +681,7 @@ Ctrl+F12 で Application、System、Security の各ログが開きます。レ�
 コピー、移動、名前の変更、削除を、実際の進行状況つきで行えます。長いコピーは一時停止でき、直近 20 件までの変更は元に戻せ、複数のファイルの名前をまとめて変更することもできます。KillerShell は何かを置き換える前に必ず止まって確認し、両方のファイルのサイズと日付を目の前に見せます。ごみ箱はタブで開き、削除したものをそこから復元できます。
 
 開かずに読む
-PDF、Word、Excel、テキスト ファイルを選択すると、詳細の帯で読めます。Office のインストールは不要です。動画と PDF もサムネイルを表示します。
+PDF、Word、Excel、テキスト ファイルを選択すると、プレビュー ペインで読めます。Office のインストールは不要です。動画と PDF もサムネイルを表示します。
 
 タスク バーとデスクトップ
 選んだモニターごとに、ライブのウィンドウ プレビュー、システム トレイ、PC のすべてのアプリのメニューを備えた KillerShell のタスク バーを表示できます。KillerShell のデスクトップで Windows のデスクトップを置き換えることもできます。どちらも、オンにするまでオフです。
@@ -717,7 +717,7 @@ Explorer の流儀があるところはそれに従い、ないところは組�
 データはローカルで処理し、テレメトリや自動アップロードは行いません。更新確認、ダウンロード、選択したネットワーク機能は外部と接続します。
 
 テーマとアクセント
-14 テーマ、49 通りの外観。Dark、Light、Black、98SE、Trash Polka は各 8 色のアクセントカラーを持ち、残る 9 テーマは固定パレットです。再起動せずに切り替えられます。 テーマメニューでフィルムグレインをオンまたはオフにできます。
+15 テーマ、57 通りの外観。Dark、Light、Black、98SE、Trash Polka、Exposure は各 8 色のアクセントカラーを持ち、残る 9 テーマは固定パレットです。再起動せずに切り替えられます。 テーマメニューでフィルムグレインをオンまたはオフにできます。
 
 30 言語
 インターフェイスは 30 言語 (英語、スロベニア語、スペイン語、ドイツ語、フランス語、ハンガリー語、イタリア語、トルコ語、ベトナム語、ポーランド語、チェコ語、日本語、繁体字と簡体字の中国語、ベンガル語、ロシア語、カザフ語、韓国語、ウクライナ語、ノルウェー語 (ブークモール)、スウェーデン語、ブラジルのポルトガル語、アラビア語、ヘブライ語、ペルシア語、ウルドゥー語、ヒンディー語、インドネシア語、オランダ語、タイ語) にローカライズされ、ツールバーからライブで切り替えられます。アラビア語、ヘブライ語、ペルシア語、ウルドゥー語では、インターフェイス全体が右から左の配置になります。","Тәжірибелі пайдаланушылар мен әкімшілерге арналған Windows үшін тегін, ашық бастапқы кодты қабықша. KillerShell-ді терминалдары, мәтін өңдегіші, іздеуі және әкімшілік құралдары бір терезеде тұрған файл басқарушысы ретінде пайдаланыңыз немесе оның тапсырмалар тақтасы мен жұмыс үстелін де қосыңыз.
@@ -743,13 +743,13 @@ PowerShell, CMD, WSL және жеке пәрмендер ортақ қойын�
 Қойындыны тақтаның шетіне сүйреп, оны жартыға, төртке немесе бірінің үстінде үшеу етіп бөліңіз. Әр тақтаның өз қойындылары бар, файлдар олардың арасында сүйреледі, ал орналасу келесі жолы қайтып келеді.
 
 Жинақтауыш талдағышы
-Shift+F4 кез келген қалтаның немесе дискінің картасын салады: әр файлға бір тіктөртбұрыш, өлшемі алатын орнына сай. Қалтаға тереңдеп кіріңіз, тереңдігі немесе ең аз өлшемі бойынша сүзіңіз және тапқаныңызды себетке жіберіңіз.
+Shift+F3 кез келген қалтаның немесе дискінің картасын салады: әр файлға бір тіктөртбұрыш, өлшемі алатын орнына сай. Қалтаға тереңдеп кіріңіз, тереңдігі немесе ең аз өлшемі бойынша сүзіңіз және тапқаныңызды себетке жіберіңіз.
 
 Процестер және қызметтер
 F9 атауы, жолы немесе пайдаланушысы бойынша сүзуге болатын тірі CPU, жады және иесі кестесін ашады. Процесті аяқтаңыз немесе қайта іске қосыңыз, не қызметті іске қосыңыз, тоқтатыңыз және қайта іске қосыңыз, әрқайсысы растау терезесі арқылы.
 
 Өнімділік мониторы
-Shift+F11 жабдықтың тірі бақылау тақтасын ашады: жиынтық жолағы, үлкен CPU және RAM панельдері, әр диск пен желі адаптеріне бір жол және әр GPU-ға бір карта. Әр график бір минуттық тарихты сақтайды, ал CPU панелі әр логикалық процессор үшін жүктеме шаршысын көрсетеді.
+Shift+F9 жабдықтың тірі бақылау тақтасын ашады: жиынтық жолағы, үлкен CPU және RAM панельдері, әр диск пен желі адаптеріне бір жол және әр GPU-ға бір карта. Әр график бір минуттық тарихты сақтайды, ал CPU панелі әр логикалық процессор үшін жүктеме шаршысын көрсетеді.
 
 Тізілім өңдегіші
 Ctrl+F11 бес ұяның бәрін қамтитын толық ағашты ашады, түрін ескеретін мән өңдеуімен, бөлімдер мен параметрлерді жасау, атын өзгерту және жоюмен, сондай-ақ жүктелген атаулардан іздеуге арналған Ctrl+F пернесімен.
@@ -761,7 +761,7 @@ Ctrl+F12 Қолданба, Жүйе және Қауіпсіздік журнал
 Нақты барыспен көшіру, жылжыту, атын өзгерту және жою. Ұзақ көшіруді кідіртуге, соңғы 20 өзгерістің кез келгенін болдырмауға және бірнеше файлдың атын бірден өзгертуге болады. KillerShell бірдеңені ауыстырар алдында тоқтап, екі файлдың да өлшемі мен күнін көрсетіп сұрайды. Себет қойындыда ашылады, онда жойғаныңызды қалпына келтіруге болады.
 
 Ашпай оқыңыз
-PDF, Word, Excel немесе мәтін файлын таңдап, оны мәліметтер панелінде оқыңыз. Office орнатылуы міндетті емес. Бейнелер мен PDF файлдарының да нобайлары көрсетіледі.
+PDF, Word, Excel немесе мәтін файлын таңдап, оны алдын ала қарау тақтасында оқыңыз. Office орнатылуы міндетті емес. Бейнелер мен PDF файлдарының да нобайлары көрсетіледі.
 
 Тапсырмалар тақтасы және жұмыс үстелі
 Таңдаған әр мониторда терезелердің тірі алдын ала көрінісі, жүйелік трей және компьютердегі барлық қолданбаның мәзірі бар KillerShell тапсырмалар тақтасын қосыңыз. KillerShell жұмыс үстелі де Windows жұмыс үстелінің орнын баса алады. Екеуі де өзіңіз қоспайынша өшірулі тұрады.
@@ -797,7 +797,7 @@ Explorer-дің дағдылары бар жерде солар, ал жоқ ж�
 Қолданба деректері телеметриясыз және автоматты жүктеп жіберусіз жергілікті өңделеді. Жаңарту тексерулері, жүктеп алулар және таңдалған желілік мүмкіндіктер сыртқы байланыстар орнатады.
 
 Тақырыптар және акценттер
-14 тақырып, 49 көрініс: Dark, Light, Black, 98SE және Trash Polka әрқайсысында 8 екпін түсі бар. Қалған 9 тақырыптың палитрасы тұрақты. Қайта іске қоспай ауыстырыңыз. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.
+15 тақырып, 57 көрініс: Dark, Light, Black, 98SE, Trash Polka және Exposure әрқайсысында 8 екпін түсі бар. Қалған 9 тақырыптың палитрасы тұрақты. Қайта іске қоспай ауыстырыңыз. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.
 
 Отыз тіл
 Интерфейс отыз тілге аударылған (ағылшын, словен, испан, неміс, француз, венгр, итальян, түрік, вьетнам, поляк, чех, жапон, дәстүрлі және жеңілдетілген қытай, бенгал, орыс, қазақ, корей, украин, норвег (букмол), швед, португал (Бразилия), араб, иврит, парсы, урду, хинди, индонез, нидерланд және тай) және құралдар тақтасынан бірден ауысады. Араб, иврит, парсы және урду тілдері бүкіл интерфейсті оңнан солға қарай бұрады.","Gratis skall for Windows med åpen kildekode, for avanserte brukere og administratorer. Bruk KillerShell som filbehandler med terminaler, tekstredigering, søk og administrasjonsverktøy i ett vindu, eller slå på oppgavelinjen og skrivebordet også.
@@ -823,13 +823,13 @@ Flislagte ruter
 Dra en fane til kanten av en rute for å dele den i halvdeler, kvarte eller tre over én. Hver rute har egne faner, filer kan dras mellom dem, og oppsettet kommer tilbake neste gang.
 
 Lagringsanalyse
-Shift+F4 tegner et trekart over en hvilken som helst mappe eller stasjon: ett rektangel per fil, dimensjonert etter hvor mye plass den tar. Zoom inn i en mappe, filtrer etter dybde eller minstestørrelse, og send det du finner til Papirkurven.
+Shift+F3 tegner et trekart over en hvilken som helst mappe eller stasjon: ett rektangel per fil, dimensjonert etter hvor mye plass den tar. Zoom inn i en mappe, filtrer etter dybde eller minstestørrelse, og send det du finner til Papirkurven.
 
 Prosesser & tjenester
 F9 åpner et levende rutenett med CPU, minne og eier som du kan filtrere etter navn, sti eller bruker. Avslutt eller start en prosess på nytt, eller start, stopp og start en tjeneste på nytt, hver bak en bekreftelsesdialog.
 
 Ytelsesovervåker
-Shift+F11 åpner et levende maskinvaredashbord: en oppsummeringsstripe, store CPU- og RAM-paneler, en rad for hver disk og nettverksadapter, og et kort per GPU. Hver graf beholder ett minutts historikk, og CPU-panelet viser et belastningsfirkant for hver logiske prosessor.
+Shift+F9 åpner et levende maskinvaredashbord: en oppsummeringsstripe, store CPU- og RAM-paneler, en rad for hver disk og nettverksadapter, og et kort per GPU. Hver graf beholder ett minutts historikk, og CPU-panelet viser et belastningsfirkant for hver logiske prosessor.
 
 Registerredigering
 Ctrl+F11 åpner et fullt tre over alle fem hivene med typebevisst verdiredigering, opprett/gi nytt navn/slett for nøkler og verdier, og Ctrl+F for å søke i innlastede navn.
@@ -841,7 +841,7 @@ Ekte filoperasjoner
 Kopier, flytt, gi nytt navn og slett, med ekte fremdrift. Sett en lang kopiering på pause, angre en av de 20 siste endringene og gi nytt navn til flere filer samtidig. KillerShell stopper og spør før noe erstattes, med begge filenes størrelse og dato foran deg. Papirkurven åpnes i en fane, der du kan gjenopprette det du slettet.
 
 Les uten å åpne
-Merk en PDF-, Word-, Excel- eller tekstfil og les den i detaljfeltet. Office trenger ikke å være installert. Videoer og PDF-er viser også miniatyrer.
+Merk en PDF-, Word-, Excel- eller tekstfil og les den i forhåndsvisningsruten. Office trenger ikke å være installert. Videoer og PDF-er viser også miniatyrer.
 
 Oppgavelinje og skrivebord
 Slå på en oppgavelinje i KillerShell med direkte vindusforhåndsvisning, varslingsområdet og en meny med alle appene på PC-en, på hver skjerm du velger. Et skrivebord i KillerShell kan også ta over etter det i Windows. Begge er av til du slår dem på.
@@ -877,7 +877,7 @@ Personvern fra grunnen av
 Appdata behandles lokalt, uten telemetri eller automatisk opplasting. Oppdateringssjekker, nedlastinger og nettverksfunksjoner du velger å bruke, oppretter eksterne forbindelser.
 
 Temaer & aksenter
-14 temaer, 49 uttrykk: Dark, Light, Black, 98SE og Trash Polka har 8 aksentfarger hver. De andre 9 har faste paletter. Bytt uten omstart. Temamenyen kan slå filmkorn av eller på.
+15 temaer, 57 uttrykk: Dark, Light, Black, 98SE, Trash Polka og Exposure har 8 aksentfarger hver. De andre 9 har faste paletter. Bytt uten omstart. Temamenyen kan slå filmkorn av eller på.
 
 Tretti språk
 Grensesnittet er lokalisert til tretti språk (engelsk, slovensk, spansk, tysk, fransk, ungarsk, italiensk, tyrkisk, vietnamesisk, polsk, tsjekkisk, japansk, tradisjonell og forenklet kinesisk, bengali, russisk, kasakhisk, koreansk, ukrainsk, norsk bokmål, svensk, brasiliansk portugisisk, arabisk, hebraisk, persisk, urdu, hindi, indonesisk, nederlandsk og thai), og kan byttes live fra verktøylinjen. Arabisk, hebraisk, persisk og urdu snur hele grensesnittet fra høyre til venstre.","Darmowa powłoka open source dla Windows, dla zaawansowanych użytkowników i administratorów. Używaj KillerShell jako menedżera plików z terminalami, edytorem tekstu, wyszukiwaniem i narzędziami administracyjnymi w jednym oknie albo włącz też jego pasek zadań i pulpit.
@@ -903,13 +903,13 @@ Panele w kafelkach
 Przeciągnij kartę na krawędź panelu, aby podzielić go na połowy, ćwiartki albo trzy nad jednym. Każdy panel ma własne karty, pliki można przeciągać między nimi, a układ wraca przy następnym uruchomieniu.
 
 Analizator pamięci masowej
-Shift+F4 rysuje mapę drzewa dowolnego folderu lub dysku: jeden prostokąt na plik, wielkości zajmowanego miejsca. Wejdź w folder, filtruj po głębokości lub minimalnym rozmiarze i wyślij znalezione do Kosza.
+Shift+F3 rysuje mapę drzewa dowolnego folderu lub dysku: jeden prostokąt na plik, wielkości zajmowanego miejsca. Wejdź w folder, filtruj po głębokości lub minimalnym rozmiarze i wyślij znalezione do Kosza.
 
 Procesy i usługi
 F9 otwiera żywą siatkę CPU, pamięci i właścicieli, filtrowaną po nazwie, ścieżce lub użytkowniku. Zakończ lub uruchom ponownie proces, albo uruchom, zatrzymaj i zrestartuj usługę, każde za dialogiem potwierdzenia.
 
 Monitor wydajności
-Shift+F11 otwiera żywy pulpit sprzętu: pasek podsumowania, duże panele CPU i RAM, wiersz dla każdego dysku i karty sieciowej oraz kartę dla każdego GPU. Każdy wykres przechowuje minutę historii, a panel CPU pokazuje kwadrat obciążenia dla każdego procesora logicznego.
+Shift+F9 otwiera żywy pulpit sprzętu: pasek podsumowania, duże panele CPU i RAM, wiersz dla każdego dysku i karty sieciowej oraz kartę dla każdego GPU. Każdy wykres przechowuje minutę historii, a panel CPU pokazuje kwadrat obciążenia dla każdego procesora logicznego.
 
 Edytor rejestru
 Ctrl+F11 otwiera pełne drzewo pięciu gałęzi z edycją wartości świadomą typów, tworzeniem, zmianą nazwy i usuwaniem kluczy i wartości oraz Ctrl+F do przeszukiwania załadowanych nazw.
@@ -921,7 +921,7 @@ Prawdziwe operacje na plikach
 Kopiowanie, przenoszenie, zmiana nazwy i usuwanie, z prawdziwym postępem. Wstrzymaj długie kopiowanie, cofnij dowolną z ostatnich 20 zmian i zmień nazwy wielu plików naraz. KillerShell zatrzymuje się i pyta, zanim cokolwiek zastąpi, pokazując rozmiar i datę obu plików. Kosz otwiera się w karcie, w której możesz przywrócić usunięte pliki.
 
 Czytaj bez otwierania
-Zaznacz plik PDF, Word, Excel lub tekstowy i przeczytaj go w panelu szczegółów. Office nie musi być zainstalowany. Filmy i pliki PDF mają też miniatury.
+Zaznacz plik PDF, Word, Excel lub tekstowy i przeczytaj go w panelu podglądu. Office nie musi być zainstalowany. Filmy i pliki PDF mają też miniatury.
 
 Pasek zadań i pulpit
 Włącz pasek zadań KillerShell z podglądem okien na żywo, zasobnikiem systemowym i menu wszystkich aplikacji na komputerze, na każdym wybranym monitorze. Pulpit KillerShell może też zastąpić pulpit Windows. Oba są wyłączone, dopóki ich nie włączysz.
@@ -957,7 +957,7 @@ Prywatny z założenia
 Dane są przetwarzane lokalnie, bez telemetrii i automatycznego wysyłania. Sprawdzanie aktualizacji, pobieranie i wybrane funkcje sieciowe nawiązują połączenia zewnętrzne.
 
 Motywy i akcenty
-14 motywów, 49 wyglądów: Dark, Light, Black, 98SE i Trash Polka mają po 8 kolorów akcentu. Pozostałe 9 ma stałe palety. Zmieniaj bez restartu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.
+15 motywów, 57 wyglądów: Dark, Light, Black, 98SE, Trash Polka i Exposure mają po 8 kolorów akcentu. Pozostałe 9 ma stałe palety. Zmieniaj bez restartu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.
 
 Trzydzieści języków
 Interfejs jest przetłumaczony na trzydzieści języków (angielski, słoweński, hiszpański, niemiecki, francuski, węgierski, włoski, turecki, wietnamski, polski, czeski, japoński, chiński tradycyjny i uproszczony, bengalski, rosyjski, kazachski, koreański, ukraiński, norweski (bokmål), szwedzki, portugalski brazylijski, arabski, hebrajski, perski, urdu, hindi, indonezyjski, niderlandzki oraz tajski), przełączanych na żywo z paska narzędzi. Arabski, hebrajski, perski oraz urdu przełączają cały interfejs na układ od prawej do lewej.","Shell gratuito e de código aberto para Windows, para usuários avançados e administradores. Use o KillerShell como gerenciador de arquivos com terminais, editor de texto, pesquisa e ferramentas de administração em uma só janela, ou ative também a barra de tarefas e a área de trabalho dele.
@@ -983,13 +983,13 @@ Painéis em mosaico
 Arraste uma aba até a borda de um painel para dividi-lo em metades, quartos ou três sobre um. Cada painel tem suas próprias abas, os arquivos são arrastados de um para o outro e o layout volta na próxima vez.
 
 Analisador de armazenamento
-Shift+F4 desenha um treemap de qualquer pasta ou unidade: um retângulo por arquivo, dimensionado pelo espaço que ocupa. Aproxime uma pasta, filtre por profundidade ou tamanho mínimo e envie o que encontrar para a Lixeira.
+Shift+F3 desenha um treemap de qualquer pasta ou unidade: um retângulo por arquivo, dimensionado pelo espaço que ocupa. Aproxime uma pasta, filtre por profundidade ou tamanho mínimo e envie o que encontrar para a Lixeira.
 
 Processos & serviços
 F9 abre uma grade ao vivo de CPU, memória e proprietário que você pode filtrar por nome, caminho ou usuário. Encerre ou reinicie um processo, ou inicie, pare e reinicie um serviço, cada um atrás de uma caixa de confirmação.
 
 Monitor de desempenho
-Shift+F11 abre um painel de hardware ao vivo: uma faixa de resumo, grandes painéis de CPU e RAM, uma linha para cada disco e adaptador de rede e um cartão por GPU. Cada gráfico guarda um minuto de histórico, e o painel de CPU mostra um quadrado de carga para cada processador lógico.
+Shift+F9 abre um painel de hardware ao vivo: uma faixa de resumo, grandes painéis de CPU e RAM, uma linha para cada disco e adaptador de rede e um cartão por GPU. Cada gráfico guarda um minuto de histórico, e o painel de CPU mostra um quadrado de carga para cada processador lógico.
 
 Editor do Registro
 Ctrl+F11 abre uma árvore completa sobre as cinco chaves raiz, com edição de valores sensível ao tipo, criar/renomear/excluir para chaves e valores e Ctrl+F para pesquisar nomes carregados.
@@ -1001,7 +1001,7 @@ Operações reais com arquivos
 Copiar, mover, renomear e excluir, com progresso real. Pause uma cópia longa, desfaça qualquer uma das últimas 20 alterações e renomeie vários arquivos de uma vez. O KillerShell para para perguntar antes de substituir qualquer coisa, com o tamanho e a data dos dois arquivos à sua frente. A Lixeira abre em uma aba, onde você pode restaurar o que excluiu.
 
 Leia sem abrir
-Selecione um arquivo PDF, Word, Excel ou de texto e leia no painel de detalhes. Não é preciso ter o Office instalado. Vídeos e PDFs também mostram miniaturas.
+Selecione um arquivo PDF, Word, Excel ou de texto e leia no painel de visualização. Não é preciso ter o Office instalado. Vídeos e PDFs também mostram miniaturas.
 
 Barra de tarefas e área de trabalho
 Ative uma barra de tarefas do KillerShell com visualizações de janelas ao vivo, a bandeja do sistema e um menu com todos os aplicativos do PC, em cada monitor que você escolher. Uma área de trabalho do KillerShell também pode ocupar o lugar da do Windows. As duas ficam desativadas até você ativá-las.
@@ -1037,7 +1037,7 @@ Privado por princípio
 Os dados são processados localmente, sem telemetria nem envios automáticos. Verificações de atualização, downloads e funções de rede escolhidas fazem conexões externas.
 
 Temas & destaques
-14 temas, 49 visuais: Dark, Light, Black, 98SE e Trash Polka têm 8 cores de destaque cada. Os outros 9 têm paletas fixas. Troque sem reiniciar. O menu de temas permite ativar ou desativar o grão de filme.
+15 temas, 57 visuais: Dark, Light, Black, 98SE, Trash Polka e Exposure têm 8 cores de destaque cada. Os outros 9 têm paletas fixas. Troque sem reiniciar. O menu de temas permite ativar ou desativar o grão de filme.
 
 Trinta idiomas
 A interface está localizada em trinta idiomas (inglês, esloveno, espanhol, alemão, francês, húngaro, italiano, turco, vietnamita, polonês, tcheco, japonês, chinês tradicional e simplificado, bengali, russo, cazaque, coreano, ucraniano, norueguês bokmål, sueco, português do Brasil, árabe, hebraico, persa, urdu, híndi, indonésio, holandês e tailandês), com troca ao vivo pela barra de ferramentas. Árabe, hebraico, persa e urdu exibem toda a interface da direita para a esquerda.","Бесплатная оболочка для Windows с открытым кодом, для опытных пользователей и администраторов. Используйте KillerShell как файловый менеджер с терминалами, текстовым редактором, поиском и средствами администрирования в одном окне или включите ещё и его панель задач и рабочий стол.
@@ -1063,13 +1063,13 @@ PowerShell, CMD, WSL и пользовательские команды рабо
 Перетащите вкладку к краю панели, чтобы разделить её пополам, на четверти или на три над одной. У каждой панели свои вкладки, файлы перетаскиваются между ними, а раскладка вернётся при следующем запуске.
 
 Анализатор хранилища
-Shift+F4 рисует карту любой папки или диска: по прямоугольнику на файл, размером в занятое место. Углубляйтесь в папку, фильтруйте по глубине или минимальному размеру и отправляйте найденное в корзину.
+Shift+F3 рисует карту любой папки или диска: по прямоугольнику на файл, размером в занятое место. Углубляйтесь в папку, фильтруйте по глубине или минимальному размеру и отправляйте найденное в корзину.
 
 Процессы и службы
 F9 открывает живую таблицу CPU, памяти и владельца, которую можно фильтровать по имени, пути или пользователю. Завершите или перезапустите процесс либо запустите, остановите и перезапустите службу, каждое действие через диалог подтверждения.
 
 Монитор быстродействия
-Shift+F11 открывает живую панель оборудования: полоса сводки, большие панели CPU и RAM, строка на каждый диск и сетевой адаптер и карточка на каждый GPU. Каждый график хранит минуту истории, а панель CPU показывает квадрат нагрузки для каждого логического процессора.
+Shift+F9 открывает живую панель оборудования: полоса сводки, большие панели CPU и RAM, строка на каждый диск и сетевой адаптер и карточка на каждый GPU. Каждый график хранит минуту истории, а панель CPU показывает квадрат нагрузки для каждого логического процессора.
 
 Редактор реестра
 Ctrl+F11 открывает полное дерево по всем пяти кустам с редактированием значений с учётом типа, созданием, переименованием и удалением разделов и параметров, а также Ctrl+F для поиска по загруженным именам.
@@ -1081,7 +1081,7 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Копирование, перемещение, переименование и удаление с реальным прогрессом. Долгое копирование можно приостановить, любое из последних 20 изменений отменить, а несколько файлов переименовать сразу. KillerShell останавливается и спрашивает, прежде чем что-либо заменить, и показывает размер и дату обоих файлов. Корзина открывается во вкладке, где можно восстановить удалённое.
 
 Читайте, не открывая
-Выберите файл PDF, Word, Excel или текстовый и прочитайте его в панели сведений. Устанавливать Office не нужно. У видео и файлов PDF тоже есть эскизы.
+Выберите файл PDF, Word, Excel или текстовый и прочитайте его в панели предпросмотра. Устанавливать Office не нужно. У видео и файлов PDF тоже есть эскизы.
 
 Панель задач и рабочий стол
 Включите панель задач KillerShell с живым просмотром окон, областью уведомлений и меню всех приложений компьютера на каждом выбранном мониторе. Рабочий стол KillerShell тоже может заменить рабочий стол Windows. Оба выключены, пока вы их не включите.
@@ -1117,7 +1117,7 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Данные обрабатываются локально, без телеметрии и автоматической отправки. Проверки обновлений, загрузки и выбранные сетевые функции создают внешние соединения.
 
 Темы и акценты
-14 тем, 49 вариантов: Dark, Light, Black, 98SE и Trash Polka имеют по 8 акцентных цветов. Остальные 9 используют фиксированные палитры. Переключение без перезапуска. В меню тем можно включить или выключить зернистость плёнки.
+15 тем, 57 вариантов: Dark, Light, Black, 98SE, Trash Polka и Exposure имеют по 8 акцентных цветов. Остальные 9 используют фиксированные палитры. Переключение без перезапуска. В меню тем можно включить или выключить зернистость плёнки.
 
 Тридцать языков
 Интерфейс переведён на тридцать языков (английский, словенский, испанский, немецкий, французский, венгерский, итальянский, турецкий, вьетнамский, польский, чешский, японский, китайский традиционный и упрощённый, бенгальский, русский, казахский, корейский, украинский, норвежский (букмол), шведский, португальский (Бразилия), арабский, иврит, персидский, урду, хинди, индонезийский, нидерландский и тайский) и переключается на лету с панели инструментов. Арабский, иврит, персидский и урду разворачивают весь интерфейс справа налево.","İleri düzey kullanıcılar ve yöneticiler için ücretsiz ve açık kaynaklı Windows kabuğu. KillerShell'i terminalleri, metin düzenleyicisi, araması ve yönetim araçları tek pencerede olan bir dosya yöneticisi olarak kullanın ya da görev çubuğunu ve masaüstünü de açın.
@@ -1143,13 +1143,13 @@ Döşenmiş bölmeler
 Bir sekmeyi bölmenin kenarına sürükleyerek yarıya, dörde veya bir üstünde üç olacak şekilde bölün. Her bölmenin kendi sekmeleri vardır, dosyalar aralarında sürüklenir ve düzen bir sonraki açılışta geri gelir.
 
 Depolama Çözümleyici
-Shift+F4, herhangi bir klasörün veya sürücünün ağaç haritasını çizer: dosya başına, kapladığı yere göre boyutlanan bir dikdörtgen. Bir klasöre yakınlaşın, derinliğe veya en küçük boyuta göre filtreleyin ve bulduklarınızı Geri Dönüşüm Kutusuna gönderin.
+Shift+F3, herhangi bir klasörün veya sürücünün ağaç haritasını çizer: dosya başına, kapladığı yere göre boyutlanan bir dikdörtgen. Bir klasöre yakınlaşın, derinliğe veya en küçük boyuta göre filtreleyin ve bulduklarınızı Geri Dönüşüm Kutusuna gönderin.
 
 İşlemler ve hizmetler
 F9, ada, yola veya kullanıcıya göre filtrelenebilen canlı bir CPU, bellek ve sahip tablosu açar. Bir işlemi sonlandırın veya yeniden başlatın; bir hizmeti başlatın, durdurun ve yeniden başlatın; her biri bir onay penceresinin arkasında.
 
 Performans İzleyicisi
-Shift+F11 canlı bir donanım panosu açar: bir özet şeridi, büyük CPU ve RAM panelleri, her disk ve ağ bağdaştırıcısı için bir satır ve her GPU için bir kart. Her grafik bir dakikalık geçmiş tutar; CPU paneli her mantıksal işlemci için bir yük karesi gösterir.
+Shift+F9 canlı bir donanım panosu açar: bir özet şeridi, büyük CPU ve RAM panelleri, her disk ve ağ bağdaştırıcısı için bir satır ve her GPU için bir kart. Her grafik bir dakikalık geçmiş tutar; CPU paneli her mantıksal işlemci için bir yük karesi gösterir.
 
 Kayıt Defteri Düzenleyicisi
 Ctrl+F11, beş kovanın tamamı üzerinde tür bilinçli değer düzenleme, anahtar ve değerler için oluşturma/yeniden adlandırma/silme ve yüklü adlarda arama için Ctrl+F ile tam bir ağaç açar.
@@ -1161,7 +1161,7 @@ Gerçek dosya işlemleri
 Kopyalama, taşıma, yeniden adlandırma ve silme, gerçek ilerleme göstergesiyle. Uzun bir kopyalamayı duraklatın, son 20 değişikliğin herhangi birini geri alın ve birkaç dosyayı aynı anda yeniden adlandırın. KillerShell bir şeyin üzerine yazmadan önce durup sorar ve iki dosyanın da boyutunu ve tarihini önünüze koyar. Geri Dönüşüm Kutusu bir sekmede açılır; sildiklerinizi oradan geri yükleyebilirsiniz.
 
 Açmadan okuyun
-Bir PDF, Word, Excel veya metin dosyası seçin ve ayrıntı şeridinde okuyun. Office'in yüklü olması gerekmez. Videolar ve PDF'ler de küçük resim gösterir.
+Bir PDF, Word, Excel veya metin dosyası seçin ve önizleme bölmesinde okuyun. Office'in yüklü olması gerekmez. Videolar ve PDF'ler de küçük resim gösterir.
 
 Görev çubuğu ve masaüstü
 Seçtiğiniz her monitörde canlı pencere önizlemeleri, sistem tepsisi ve bilgisayardaki tüm uygulamaların menüsüyle bir KillerShell görev çubuğu açın. Bir KillerShell masaüstü de Windows masaüstünün yerini alabilir. İkisi de siz açana kadar kapalıdır.
@@ -1197,7 +1197,7 @@ Tasarım gereği özel
 Uygulama verileri telemetri ve otomatik yükleme olmadan yerel olarak işlenir. Güncelleme kontrolleri, indirmeler ve seçtiğiniz ağ özellikleri dış bağlantılar kurar.
 
 Temalar ve vurgular
-14 tema, 49 görünüm: Dark, Light, Black, 98SE ve Trash Polka için 8'er vurgu rengi vardır. Diğer 9 tema sabit palet kullanır. Yeniden başlatmadan değiştirin. Tema menüsünden Film Tanesi açılıp kapatılabilir.
+15 tema, 57 görünüm: Dark, Light, Black, 98SE, Trash Polka ve Exposure için 8'er vurgu rengi vardır. Diğer 9 tema sabit palet kullanır. Yeniden başlatmadan değiştirin. Tema menüsünden Film Tanesi açılıp kapatılabilir.
 
 Otuz dil
 Arayüz otuz dilde yerelleştirildi (İngilizce, İspanyolca, Almanca, Fransızca, Macarca, İtalyanca, Türkçe, Vietnamca, Lehçe, Çekçe, Japonca, Geleneksel ve Basitleştirilmiş Çince, Bengalce, Rusça, Kazakça, Korece, Ukraynaca, Norveççe (Bokmål), İsveççe, Brezilya Portekizcesi, Arapça, İbranice, Farsça, Urduca, Hintçe, Endonezce, Felemenkçe ve Tayca) ve araç çubuğundan canlı değiştirilebilir. Arapça, İbranice, Farsça ve Urduca tüm arayüzü sağdan sola çevirir.","Безкоштовна оболонка для Windows із відкритим кодом, для досвідчених користувачів і адміністраторів. Користуйтеся KillerShell як файловим менеджером із терміналами, текстовим редактором, пошуком і засобами адміністрування в одному вікні або ввімкніть ще й його панель завдань і робочий стіл.
@@ -1223,13 +1223,13 @@ PowerShell, CMD, WSL і власні команди працюють у спіл
 Перетягніть вкладку до краю панелі, щоб поділити її навпіл, на чверті або на три над однією. Кожна панель має власні вкладки, файли перетягуються між ними, а розкладка повернеться наступного разу.
 
 Аналізатор сховища
-Shift+F4 малює карту будь-якої папки чи диска: один прямокутник на файл, розміром відповідно до зайнятого місця. Наближайте папку, фільтруйте за глибиною або мінімальним розміром і надсилайте знайдене до Кошика.
+Shift+F3 малює карту будь-якої папки чи диска: один прямокутник на файл, розміром відповідно до зайнятого місця. Наближайте папку, фільтруйте за глибиною або мінімальним розміром і надсилайте знайдене до Кошика.
 
 Процеси & служби
 F9 відкриває живу таблицю CPU, пам'яті та власників, яку можна фільтрувати за назвою, шляхом або користувачем. Завершуйте чи перезапускайте процес, або запускайте, зупиняйте й перезапускайте службу, кожну дію після діалогу підтвердження.
 
 Монітор продуктивності
-Shift+F11 відкриває живу панель апаратного забезпечення: зведену смугу, великі панелі CPU та RAM, рядок для кожного диска й мережевого адаптера та картку на кожен GPU. Кожен графік зберігає хвилину історії, а панель CPU показує квадрат навантаження для кожного логічного процесора.
+Shift+F9 відкриває живу панель апаратного забезпечення: зведену смугу, великі панелі CPU та RAM, рядок для кожного диска й мережевого адаптера та картку на кожен GPU. Кожен графік зберігає хвилину історії, а панель CPU показує квадрат навантаження для кожного логічного процесора.
 
 Редактор реєстру
 Ctrl+F11 відкриває повне дерево по всіх п'яти кущах з редагуванням значень з урахуванням типу, створенням, перейменуванням і видаленням розділів і значень та Ctrl+F для пошуку по завантажених назвах.
@@ -1241,7 +1241,7 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Копіювання, переміщення, перейменування та видалення з реальним прогресом. Довге копіювання можна призупинити, будь-яку з останніх 20 змін скасувати, а кілька файлів перейменувати одразу. KillerShell зупиняється й питає, перш ніж щось замінити, і показує розмір та дату обох файлів. Кошик відкривається у вкладці, де можна відновити видалене.
 
 Читайте, не відкриваючи
-Виберіть файл PDF, Word, Excel або текстовий і прочитайте його в панелі відомостей. Встановлювати Office не потрібно. Відео та файли PDF теж мають мініатюри.
+Виберіть файл PDF, Word, Excel або текстовий і прочитайте його в панелі попереднього перегляду. Встановлювати Office не потрібно. Відео та файли PDF теж мають мініатюри.
 
 Панель завдань і робочий стіл
 Увімкніть панель завдань KillerShell із живим переглядом вікон, областю сповіщень і меню всіх програм комп'ютера на кожному вибраному моніторі. Робочий стіл KillerShell також може замінити робочий стіл Windows. Обидва вимкнені, доки ви їх не ввімкнете.
@@ -1277,7 +1277,7 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Дані обробляються локально, без телеметрії й автоматичного надсилання. Перевірки оновлень, завантаження й вибрані мережеві функції створюють зовнішні з'єднання.
 
 Теми & акценти
-14 тем, 49 виглядів: Dark, Light, Black, 98SE і Trash Polka мають по 8 кольорів акценту. Інші 9 мають фіксовані палітри. Перемикайте без перезапуску. У меню тем можна ввімкнути або вимкнути зернистість плівки.
+15 тем, 57 виглядів: Dark, Light, Black, 98SE, Trash Polka і Exposure мають по 8 кольорів акценту. Інші 9 мають фіксовані палітри. Перемикайте без перезапуску. У меню тем можна ввімкнути або вимкнути зернистість плівки.
 
 Тридцять мов
 Інтерфейс локалізовано тридцятьма мовами (англійська, словенська, іспанська, німецька, французька, угорська, італійська, турецька, в'єтнамська, польська, чеська, японська, китайська традиційна та спрощена, бенгальська, російська, казахська, корейська, українська, норвезька (букмол), шведська, бразильська португальська, арабська, іврит, перська, урду, гінді, індонезійська, нідерландська та тайська), перемикання наживо на панелі інструментів. Арабська, іврит, перська та урду розгортають увесь інтерфейс справа наліво.","Shell mã nguồn mở, miễn phí cho Windows, dành cho người dùng chuyên sâu và quản trị viên. Dùng KillerShell làm trình quản lý tệp với terminal, trình soạn thảo văn bản, tìm kiếm và công cụ quản trị trong một cửa sổ, hoặc bật thêm thanh tác vụ và màn hình nền của nó.
@@ -1303,13 +1303,13 @@ Xếp ngăn
 Kéo một tab tới cạnh của ngăn để chia thành hai nửa, bốn phần hoặc ba trên một. Mỗi ngăn có các tab riêng, kéo được tệp giữa các ngăn, và bố cục sẽ trở lại ở lần mở sau.
 
 Trình phân tích lưu trữ
-Shift+F4 vẽ sơ đồ cây của bất kỳ thư mục hoặc ổ đĩa nào: mỗi tệp là một hình chữ nhật có kích thước tương ứng với dung lượng tệp chiếm dụng. Phóng to một thư mục, lọc theo độ sâu hoặc kích thước tối thiểu rồi chuyển nội dung tìm được vào Recycle Bin.
+Shift+F3 vẽ sơ đồ cây của bất kỳ thư mục hoặc ổ đĩa nào: mỗi tệp là một hình chữ nhật có kích thước tương ứng với dung lượng tệp chiếm dụng. Phóng to một thư mục, lọc theo độ sâu hoặc kích thước tối thiểu rồi chuyển nội dung tìm được vào Recycle Bin.
 
 Tiến trình & dịch vụ
 F9 mở một bảng trực tiếp về CPU, bộ nhớ và chủ sở hữu mà bạn có thể lọc theo tên, đường dẫn hoặc người dùng. Kết thúc hoặc khởi động lại tiến trình, hay khởi động, dừng và khởi động lại dịch vụ; mỗi thao tác đều có hộp thoại xác nhận.
 
 Trình giám sát hiệu suất
-Shift+F11 mở bảng điều khiển phần cứng trực tiếp: một dải thông tin tổng quan, các bảng CPU và RAM lớn, một hàng cho mỗi ổ đĩa và bộ điều hợp mạng, cùng một thẻ cho mỗi GPU. Mỗi biểu đồ lưu lại một phút lịch sử và bảng CPU hiển thị một ô tải cho từng bộ xử lý logic.
+Shift+F9 mở bảng điều khiển phần cứng trực tiếp: một dải thông tin tổng quan, các bảng CPU và RAM lớn, một hàng cho mỗi ổ đĩa và bộ điều hợp mạng, cùng một thẻ cho mỗi GPU. Mỗi biểu đồ lưu lại một phút lịch sử và bảng CPU hiển thị một ô tải cho từng bộ xử lý logic.
 
 Trình chỉnh sửa Registry
 Ctrl+F11 mở cây đầy đủ của cả năm hive, hỗ trợ chỉnh sửa giá trị theo từng kiểu, tạo, đổi tên hoặc xóa khóa và giá trị, cùng Ctrl+F để tìm kiếm các tên đã tải.
@@ -1321,7 +1321,7 @@ Thao tác tệp thực tế
 Sao chép, di chuyển, đổi tên và xóa, với tiến độ thực tế. Bạn có thể tạm dừng một lần sao chép dài, hoàn tác bất kỳ thay đổi nào trong 20 thay đổi gần nhất và đổi tên nhiều tệp cùng lúc. KillerShell dừng lại để hỏi trước khi thay thế bất cứ thứ gì, với kích thước và ngày của cả hai tệp hiển thị ngay trước mắt bạn. Thùng rác mở trong một tab, nơi bạn có thể khôi phục những gì đã xóa.
 
 Đọc mà không cần mở
-Chọn một tệp PDF, Word, Excel hoặc văn bản rồi đọc ngay trong dải chi tiết. Không cần cài Office. Video và PDF cũng hiển thị hình thu nhỏ.
+Chọn một tệp PDF, Word, Excel hoặc văn bản rồi đọc ngay trong ngăn xem trước. Không cần cài Office. Video và PDF cũng hiển thị hình thu nhỏ.
 
 Thanh tác vụ và màn hình nền
 Bật thanh tác vụ KillerShell với bản xem trước cửa sổ trực tiếp, khay hệ thống và menu gồm mọi ứng dụng trên PC, trên từng màn hình bạn chọn. Màn hình nền KillerShell cũng có thể thay thế màn hình nền Windows. Cả hai đều tắt cho đến khi bạn bật.
@@ -1357,7 +1357,7 @@ Riêng tư ngay từ thiết kế
 Dữ liệu được xử lý cục bộ, không có đo từ xa hay tự động tải lên. Kiểm tra cập nhật, tải xuống và các tính năng mạng bạn chọn sử dụng sẽ kết nối ra bên ngoài.
 
 Giao diện & màu nhấn
-14 giao diện, 49 kiểu: Dark, Light, Black, 98SE và Trash Polka có 8 màu nhấn mỗi giao diện. 9 giao diện còn lại có bảng màu cố định. Chuyển ngay không cần khởi động lại. Menu chủ đề cho phép bật hoặc tắt hạt phim.
+15 giao diện, 57 kiểu: Dark, Light, Black, 98SE, Trash Polka và Exposure có 8 màu nhấn mỗi giao diện. 9 giao diện còn lại có bảng màu cố định. Chuyển ngay không cần khởi động lại. Menu chủ đề cho phép bật hoặc tắt hạt phim.
 
 Ba mươi ngôn ngữ
 Giao diện được bản địa hóa sang ba mươi ngôn ngữ (tiếng Anh, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Hungary, tiếng Ý, tiếng Thổ Nhĩ Kỳ, tiếng Việt, tiếng Ba Lan, tiếng Séc, tiếng Nhật, tiếng Trung Phồn thể và Giản thể, tiếng Bengal, tiếng Nga, tiếng Kazakh, tiếng Hàn, tiếng Ukraina, tiếng Na Uy (Bokmål), tiếng Thụy Điển, tiếng Bồ Đào Nha (Brazil), tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư, tiếng Urdu, tiếng Hindi, tiếng Indonesia, tiếng Hà Lan và tiếng Thái), có thể chuyển đổi theo thời gian thực từ thanh công cụ. Tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư và tiếng Urdu chuyển toàn bộ giao diện sang bố cục từ phải sang trái.","免费开源的 Windows 外壳，面向高级用户和管理员。可以把 KillerShell 当作文件管理器，在一个窗口里使用终端、文本编辑器、搜索和管理工具，也可以再打开它的任务栏和桌面。
@@ -1383,13 +1383,13 @@ PowerShell、CMD、WSL 和自定义命令共用标签栏。保存终端配置，
 把标签页拖到窗格边缘即可拆分：两半、四分之一，或上三下一。每个窗格有自己的标签页，文件可以在窗格之间拖动，布局下次会原样恢复。
 
 存储分析器
-Shift+F4 为任意文件夹或驱动器绘制矩形树图：每个文件一个矩形，按占用空间定大小。可缩放进文件夹，按深度或最小尺寸筛选，并把找到的东西送进回收站。
+Shift+F3 为任意文件夹或驱动器绘制矩形树图：每个文件一个矩形，按占用空间定大小。可缩放进文件夹，按深度或最小尺寸筛选，并把找到的东西送进回收站。
 
 进程与服务
 F9 打开一张实时的 CPU、内存和所有者表格，可按名称、路径或用户筛选。结束或重启进程，启动、停止和重启服务，每个操作都有确认对话框把关。
 
 性能监视器
-Shift+F11 打开实时硬件仪表板：顶部一条摘要栏，大幅的 CPU 和内存面板，每个磁盘和网络适配器各占一行，每个 GPU 一张卡片。每张图保留一分钟历史，CPU 面板为每个逻辑处理器显示一个负载方块。
+Shift+F9 打开实时硬件仪表板：顶部一条摘要栏，大幅的 CPU 和内存面板，每个磁盘和网络适配器各占一行，每个 GPU 一张卡片。每张图保留一分钟历史，CPU 面板为每个逻辑处理器显示一个负载方块。
 
 注册表编辑器
 Ctrl+F11 打开覆盖全部五个配置单元的完整树，支持按类型编辑值、创建/重命名/删除键和值，以及用 Ctrl+F 在已加载的名称中搜索。
@@ -1401,7 +1401,7 @@ Ctrl+F12 打开“应用程序”“系统”和“安全”日志，支持按�
 复制、移动、重命名和删除，带真实进度。长时间的复制可以暂停，最近 20 项更改中的任何一项都可以撤销，还能一次重命名多个文件。KillerShell 在替换任何内容之前会先停下来询问，并把两个文件的大小和日期摆在你面前。回收站会在标签页中打开，你可以在那里还原删除的文件。
 
 不打开也能读
-选中 PDF、Word、Excel 或文本文件，就能在详细信息栏中阅读。不需要安装 Office。视频和 PDF 也会显示缩略图。
+选中 PDF、Word、Excel 或文本文件，就能在预览窗格中阅读。不需要安装 Office。视频和 PDF 也会显示缩略图。
 
 任务栏与桌面
 在你选择的每台显示器上开启 KillerShell 任务栏，带有实时窗口预览、系统托盘和列出电脑上所有应用的菜单。KillerShell 桌面也可以取代 Windows 桌面。两者在你开启之前都是关闭的。
@@ -1437,7 +1437,7 @@ HTML 与 CSV 导出
 数据在本地处理，不发送遥测数据，也不会自动上传。更新检查、下载和您选用的网络功能会建立外部连接。
 
 主题与强调色
-14 种主题，49 种外观：Dark、Light、Black、98SE 和 Trash Polka 各有 8 种强调色，其他 9 种主题使用固定调色板。无需重启即可切换。 主题菜单可开启或关闭胶片颗粒。
+15 种主题，57 种外观：Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有 8 种强调色，其他 9 种主题使用固定调色板。无需重启即可切换。 主题菜单可开启或关闭胶片颗粒。
 
 三十种语言
 界面已本地化为三十种语言（英语、斯洛文尼亚语、西班牙语、德语、法语、匈牙利语、意大利语、土耳其语、越南语、波兰语、捷克语、日语、繁简中文、孟加拉语、俄语、哈萨克语、韩语、乌克兰语、挪威语（博克马尔语）、瑞典语、巴西葡萄牙语、阿拉伯语、希伯来语、波斯语、乌尔都语、印地语、印度尼西亚语、荷兰语和泰语），可从工具栏实时切换。阿拉伯语、希伯来语、波斯语和乌尔都语会让整个界面从右向左排列。","免費開源的 Windows 殼層，適合進階使用者和系統管理員。可以把 KillerShell 當作檔案管理員，在一個視窗裡使用終端機、文字編輯器、搜尋和管理工具，也可以再開啟它的工作列和桌面。
@@ -1463,13 +1463,13 @@ PowerShell、CMD、WSL 與自訂命令共用分頁列。儲存終端設定檔，
 把分頁拖到窗格邊緣即可分割：兩半、四分之一，或上三下一。每個窗格有自己的分頁，檔案可以在窗格之間拖曳，版面下次會原樣恢復。
 
 儲存分析器
-Shift+F4 為任何資料夾或磁碟機繪製矩形樹狀圖：每個檔案一個矩形，依佔用空間定大小。可縮放進資料夾，依深度或最小尺寸篩選，並把找到的東西送進資源回收筒。
+Shift+F3 為任何資料夾或磁碟機繪製矩形樹狀圖：每個檔案一個矩形，依佔用空間定大小。可縮放進資料夾，依深度或最小尺寸篩選，並把找到的東西送進資源回收筒。
 
 處理程序與服務
 F9 開啟一張即時的 CPU、記憶體和擁有者表格，可依名稱、路徑或使用者篩選。結束或重新啟動處理程序，啟動、停止和重新啟動服務，每個動作都有確認對話方塊把關。
 
 效能監視器
-Shift+F11 開啟即時硬體儀表板：頂端一條摘要列，大幅的 CPU 和 RAM 面板，每個磁碟和網路介面卡各佔一列，每個 GPU 一張卡片。每張圖保留一分鐘歷史，CPU 面板為每個邏輯處理器顯示一個負載方塊。
+Shift+F9 開啟即時硬體儀表板：頂端一條摘要列，大幅的 CPU 和 RAM 面板，每個磁碟和網路介面卡各佔一列，每個 GPU 一張卡片。每張圖保留一分鐘歷史，CPU 面板為每個邏輯處理器顯示一個負載方塊。
 
 登錄編輯程式
 Ctrl+F11 開啟涵蓋全部五個登錄區的完整樹狀結構，支援依類型編輯值、建立/重新命名/刪除機碼和值，以及用 Ctrl+F 在已載入的名稱中搜尋。
@@ -1481,7 +1481,7 @@ Ctrl+F12 開啟「應用程式」「系統」和「安全性」記錄檔，支�
 複製、移動、重新命名和刪除，附有真實進度。長時間的複製可以暫停，最近 20 項變更中的任何一項都可以復原，還能一次重新命名多個檔案。KillerShell 在取代任何內容之前會先停下來詢問，並把兩個檔案的大小和日期擺在你面前。資源回收筒會在分頁中開啟，你可以在那裡還原刪除的檔案。
 
 不開啟也能讀
-選取 PDF、Word、Excel 或文字檔，就能在詳細資訊列中閱讀。不需要安裝 Office。影片和 PDF 也會顯示縮圖。
+選取 PDF、Word、Excel 或文字檔，就能在預覽窗格中閱讀。不需要安裝 Office。影片和 PDF 也會顯示縮圖。
 
 工作列與桌面
 在你選擇的每台顯示器上開啟 KillerShell 工作列，附有即時視窗預覽、系統匣和列出電腦上所有應用程式的選單。KillerShell 桌面也可以取代 Windows 桌面。兩者在你開啟之前都是關閉的。
@@ -1517,7 +1517,7 @@ HTML 與 CSV 匯出
 資料在本機處理，不傳送遙測資料，也不會自動上傳。更新檢查、下載和您選用的網路功能會建立外部連線。
 
 主題與強調色
-14 種主題，49 種外觀：Dark、Light、Black、98SE 和 Trash Polka 各有 8 種強調色，其他 9 種主題使用固定調色盤。不必重新啟動即可切換。 主題選單可開啟或關閉膠片顆粒。
+15 種主題，57 種外觀：Dark、Light、Black、98SE、Trash Polka 和 Exposure 各有 8 種強調色，其他 9 種主題使用固定調色盤。不必重新啟動即可切換。 主題選單可開啟或關閉膠片顆粒。
 
 三十種語言
 介面已在地化為三十種語言（英語、斯洛維尼亞語、西班牙語、德語、法語、匈牙利語、義大利語、土耳其語、越南語、波蘭語、捷克語、日語、繁簡中文、孟加拉語、俄語、哈薩克語、韓語、烏克蘭語、挪威語（博克馬爾語）、瑞典語、巴西葡萄牙語、阿拉伯語、希伯來語、波斯語、烏爾都語、印地語、印尼語、荷蘭語與泰語），可從工具列即時切換。阿拉伯語、希伯來語、波斯語與烏爾都語會讓整個介面從右向左排列。","Brezplačna odprtokodna lupina za Windows za napredne uporabnike in skrbnike. KillerShell uporabljajte kot upravitelja datotek s terminali, urejevalnikom besedila, iskanjem in skrbniškimi orodji v enem oknu ali vklopite še njegovo opravilno vrstico in namizje.
@@ -1543,13 +1543,13 @@ Razporejena podokna
 Povlecite zavihek na rob podokna in ga razdelite na polovici, četrtine ali tri nad enim. Vsako podokno ima svoje zavihke, datoteke lahko vlečete med njimi, razporeditev pa se naslednjič vrne.
 
 Analiza shrambe
-Shift+F4 izriše drevesni zemljevid mape ali pogona: vsak pravokotnik predstavlja datoteko z velikostjo glede na porabo prostora. Povečajte mapo, filtrirajte po globini ali najmanjši velikosti in najdene elemente pošljite v koš.
+Shift+F3 izriše drevesni zemljevid mape ali pogona: vsak pravokotnik predstavlja datoteko z velikostjo glede na porabo prostora. Povečajte mapo, filtrirajte po globini ali najmanjši velikosti in najdene elemente pošljite v koš.
 
 Procesi in storitve
 F9 odpre sprotno tabelo CPU, pomnilnika in lastnikov, ki jo filtrirate po imenu, poti ali uporabniku. Po potrditvi končajte ali znova zaženite proces oziroma zaženite, ustavite ali znova zaženite storitev.
 
 Spremljanje zmogljivosti
-Shift+F11 odpre sprotni pregled strojne opreme: povzetek, veliki podokni CPU in RAM, vrstico za vsak disk in omrežni vmesnik ter kartico za vsak GPU. Grafi hranijo minuto zgodovine, podokno CPU pa prikazuje kvadratek obremenitve za vsak logični procesor.
+Shift+F9 odpre sprotni pregled strojne opreme: povzetek, veliki podokni CPU in RAM, vrstico za vsak disk in omrežni vmesnik ter kartico za vsak GPU. Grafi hranijo minuto zgodovine, podokno CPU pa prikazuje kvadratek obremenitve za vsak logični procesor.
 
 Urejevalnik registra
 Ctrl+F11 odpre celotno drevo vseh petih panjev z urejanjem vrednosti glede na vrsto, ustvarjanjem, preimenovanjem in brisanjem ključev ter vrednosti. Ctrl+F išče po naloženih imenih.
@@ -1561,7 +1561,7 @@ Prava dejanja z datotekami
 Kopirajte, premikajte, preimenujte in brišite, z dejanskim napredkom. Dolgo kopiranje lahko začasno ustavite, katero koli od zadnjih 20 sprememb razveljavite in preimenujete več datotek naenkrat. KillerShell se ustavi in vpraša, preden karkoli zamenja, pri čemer vidite velikost in datum obeh datotek. Koš se odpre v zavihku, kjer lahko obnovite izbrisano.
 
 Berite brez odpiranja
-Izberite datoteko PDF, Word, Excel ali besedilno datoteko in jo preberite v podoknu s podrobnostmi. Office ni treba imeti nameščenega. Videi in datoteke PDF imajo tudi sličice.
+Izberite datoteko PDF, Word, Excel ali besedilno datoteko in jo preberite v podoknu za predogled. Office ni treba imeti nameščenega. Videi in datoteke PDF imajo tudi sličice.
 
 Opravilna vrstica in namizje
 Vklopite opravilno vrstico KillerShell z živimi predogledi oken, sistemsko vrstico in menijem vseh programov v računalniku, na vsakem zaslonu, ki ga izberete. Namizje KillerShell lahko tudi nadomesti namizje Windows. Oboje je izklopljeno, dokler ga ne vklopite.
@@ -1597,7 +1597,7 @@ Zasebnost v zasnovi
 Podatki aplikacije se obdelujejo lokalno brez telemetrije ali samodejnega pošiljanja. Preverjanje posodobitev, prenosi in izbrane omrežne funkcije vzpostavljajo zunanje povezave.
 
 Teme in poudarki
-14 tem, 49 videzov: Temna, Svetla, Črna, 98SE in Trash Polka imajo vsaka 8 poudarkov. Drugih 9 ima določene palete. Preklopite takoj brez ponovnega zagona. Meni tem omogoča vklop ali izklop filmske zrnatosti.
+15 tem, 57 videzov: Temna, Svetla, Črna, 98SE, Trash Polka in Exposure imajo vsaka 8 poudarkov. Drugih 9 ima določene palete. Preklopite takoj brez ponovnega zagona. Meni tem omogoča vklop ali izklop filmske zrnatosti.
 
 Trideset jezikov
 Vmesnik je preveden v trideset jezikov: angleščino, španščino, nemščino, francoščino, madžarščino, italijanščino, turščino, vietnamščino, poljščino, češčino, japonščino, tradicionalno in poenostavljeno kitajščino, bengalščino, ruščino, kazaščino, korejščino, ukrajinščino, norveščino (bokmål), brazilsko portugalščino, švedščino, slovenščino, arabščino, hebrejščino, perzijščino, urdujščino, hindijščino, indonezijščino, nizozemščino in tajščino. Preklop je takojšen iz orodne vrstice. Arabščina, hebrejščina, perzijščina in urdujščina obrnejo celoten vmesnik z desne proti levi.","Gratis skal för Windows med öppen källkod, för avancerade användare och administratörer. Använd KillerShell som filhanterare med terminaler, textredigerare, sökning och administrationsverktyg i ett fönster, eller slå på dess aktivitetsfält och skrivbord också.
@@ -1623,13 +1623,13 @@ Paneler i rutnät
 Dra en flik till kanten av en panel för att dela den i halvor, fjärdedelar eller tre över en. Varje panel har egna flikar, filer kan dras mellan dem och layouten kommer tillbaka nästa gång.
 
 Lagringsanalys
-Shift+F4 ritar en trädkarta över valfri mapp eller enhet: en rektangel per fil, dimensionerad efter hur mycket utrymme den tar. Zooma in i en mapp, filtrera efter djup eller minsta storlek och skicka det du hittar till Papperskorgen.
+Shift+F3 ritar en trädkarta över valfri mapp eller enhet: en rektangel per fil, dimensionerad efter hur mycket utrymme den tar. Zooma in i en mapp, filtrera efter djup eller minsta storlek och skicka det du hittar till Papperskorgen.
 
 Processer och tjänster
 F9 öppnar ett levande rutnät med processor, minne och ägare som du kan filtrera efter namn, sökväg eller användare. Avsluta eller starta om en process, eller starta, stoppa och starta om en tjänst, var och en bakom en bekräftelsedialog.
 
 Prestandaövervakning
-Shift+F11 öppnar en levande maskinvarupanel: ett sammanfattningsfält, stora paneler för processor och RAM, en rad för varje disk och nätverkskort och ett kort per GPU. Varje graf sparar en minuts historik, och processorpanelen visar en belastningsruta för varje logisk processor.
+Shift+F9 öppnar en levande maskinvarupanel: ett sammanfattningsfält, stora paneler för processor och RAM, en rad för varje disk och nätverkskort och ett kort per GPU. Varje graf sparar en minuts historik, och processorpanelen visar en belastningsruta för varje logisk processor.
 
 Registereditor
 Ctrl+F11 öppnar ett fullständigt träd över alla fem hivar med typmedveten värderedigering, skapa/byt namn på/ta bort för nycklar och värden, och Ctrl+F för att söka i inlästa namn.
@@ -1641,7 +1641,7 @@ Riktiga filåtgärder
 Kopiera, flytta, byt namn och ta bort, med verklig förloppsindikering. Pausa en lång kopiering, ångra någon av de 20 senaste ändringarna och byt namn på flera filer på en gång. KillerShell stannar och frågar innan något ersätts, med båda filernas storlek och datum framför dig. Papperskorgen öppnas i en flik, där du kan återställa det du tog bort.
 
 Läs utan att öppna
-Markera en PDF-, Word-, Excel- eller textfil och läs den i detaljfältet. Office behöver inte vara installerat. Videor och PDF-filer visar också miniatyrer.
+Markera en PDF-, Word-, Excel- eller textfil och läs den i förhandsgranskningspanelen. Office behöver inte vara installerat. Videor och PDF-filer visar också miniatyrer.
 
 Aktivitetsfält och skrivbord
 Slå på ett aktivitetsfält från KillerShell med levande fönsterförhandsvisningar, systemfältet och en meny med alla appar på datorn, på varje skärm du väljer. Ett skrivbord från KillerShell kan också ersätta det i Windows. Båda är avstängda tills du slår på dem.
@@ -1677,7 +1677,7 @@ Privat från grunden
 Appdata behandlas lokalt, utan telemetri eller automatisk uppladdning. Uppdateringskontroller, nedladdningar och nätverksfunktioner som du väljer att använda gör externa anslutningar.
 
 Teman och accenter
-14 teman, 49 utseenden: Mörkt, Ljust, Svart, 98SE och Trash Polka har vardera 8 accentfärger. De övriga 9 har fasta paletter. Byt live utan omstart. I temamenyn kan du slå på eller av Filmkorn.
+15 teman, 57 utseenden: Mörkt, Ljust, Svart, 98SE, Trash Polka och Exposure har vardera 8 accentfärger. De övriga 9 har fasta paletter. Byt live utan omstart. I temamenyn kan du slå på eller av Filmkorn.
 
 Trettio språk
 Gränssnittet är lokaliserat till trettio språk (engelska, slovenska, spanska, tyska, franska, ungerska, italienska, turkiska, vietnamesiska, polska, tjeckiska, japanska, kinesiska traditionell och förenklad, bengali, ryska, kazakiska, koreanska, ukrainska, norska (bokmål), svenska, brasiliansk portugisiska, arabiska, hebreiska, persiska, urdu, hindi, indonesiska, nederländska och thailändska), och kan bytas live från verktygsfältet. Arabiska, hebreiska, persiska och urdu vänder hela gränssnittet från höger till vänster. ","고급 사용자와 관리자를 위한 무료 오픈 소스 Windows용 셸입니다. 터미널, 텍스트 편집기, 검색, 관리 도구를 한 창에 모은 파일 관리자로 KillerShell을 사용하거나, 작업 표시줄과 바탕 화면까지 켜서 사용하세요.
@@ -1703,13 +1703,13 @@ F7로 아무 파일이나 엽니다. 구문 강조, 줄 번호, 찾기와 줄 �
 탭을 창 가장자리로 끌면 반으로, 네 칸으로, 또는 위에 셋 아래에 하나로 나뉩니다. 각 창에는 자체 탭이 있고 창 사이에서 파일을 끌 수 있으며, 배치는 다음에 그대로 돌아옵니다.
 
 저장 공간 분석기
-Shift+F4는 폴더나 드라이브의 트리맵을 그립니다. 파일마다 사각형 하나이며, 차지하는 공간만큼 크기가 정해집니다. 폴더를 확대하고, 깊이나 최소 크기로 필터링하고, 찾은 항목을 휴지통으로 보낼 수 있습니다.
+Shift+F3는 폴더나 드라이브의 트리맵을 그립니다. 파일마다 사각형 하나이며, 차지하는 공간만큼 크기가 정해집니다. 폴더를 확대하고, 깊이나 최소 크기로 필터링하고, 찾은 항목을 휴지통으로 보낼 수 있습니다.
 
 프로세스와 서비스
 F9는 이름, 경로, 사용자로 필터링할 수 있는 실시간 CPU, 메모리, 소유자 표를 엽니다. 프로세스를 종료하거나 다시 시작하고, 서비스를 시작, 중지, 다시 시작할 수 있으며, 모두 확인 대화 상자를 거칩니다.
 
 성능 모니터
-Shift+F11은 실시간 하드웨어 대시보드를 엽니다. 요약 줄, 큰 CPU와 RAM 패널, 디스크와 네트워크 어댑터마다 한 행, GPU마다 카드 하나가 있습니다. 모든 그래프에 1분 분량의 기록이 남으며, CPU 패널에는 논리 프로세서마다 부하 사각형이 표시됩니다.
+Shift+F9은 실시간 하드웨어 대시보드를 엽니다. 요약 줄, 큰 CPU와 RAM 패널, 디스크와 네트워크 어댑터마다 한 행, GPU마다 카드 하나가 있습니다. 모든 그래프에 1분 분량의 기록이 남으며, CPU 패널에는 논리 프로세서마다 부하 사각형이 표시됩니다.
 
 레지스트리 편집기
 Ctrl+F11은 다섯 개의 하이브 전체에 대한 전체 트리를 엽니다. 형식에 맞는 값 편집, 키와 값의 만들기, 이름 바꾸기, 삭제, 로드된 이름을 검색하는 Ctrl+F를 지원합니다.
@@ -1721,7 +1721,7 @@ Ctrl+F12는 응용 프로그램, 시스템, 보안 로그를 수준 및 텍스�
 복사, 이동, 이름 바꾸기, 삭제를 실제 진행률과 함께 지원합니다. 긴 복사는 일시 중지할 수 있고, 최근 변경 20개까지는 실행 취소할 수 있으며, 여러 파일의 이름을 한 번에 바꿀 수도 있습니다. KillerShell은 무언가를 바꾸기 전에 멈춰서 두 파일의 크기와 날짜를 보여 주며 물어봅니다. 휴지통은 탭에서 열리며, 삭제한 항목을 거기서 복원할 수 있습니다.
 
 열지 않고 읽기
-PDF, Word, Excel 또는 텍스트 파일을 선택하면 세부 정보 띠에서 바로 읽을 수 있습니다. Office가 설치되어 있지 않아도 됩니다. 동영상과 PDF도 썸네일을 보여 줍니다.
+PDF, Word, Excel 또는 텍스트 파일을 선택하면 미리 보기 창에서 바로 읽을 수 있습니다. Office가 설치되어 있지 않아도 됩니다. 동영상과 PDF도 썸네일을 보여 줍니다.
 
 작업 표시줄과 바탕 화면
 선택한 모니터마다 실시간 창 미리 보기, 시스템 트레이, PC의 모든 앱이 있는 메뉴를 갖춘 KillerShell 작업 표시줄을 켤 수 있습니다. KillerShell 바탕 화면이 Windows 바탕 화면을 대신할 수도 있습니다. 둘 다 켜기 전까지는 꺼져 있습니다.
@@ -1757,7 +1757,7 @@ HTML 및 CSV 내보내기
 앱 데이터는 로컬에서 처리되며 원격 측정이나 자동 업로드가 없습니다. 업데이트 확인, 다운로드, 사용자가 선택해 쓰는 네트워크 기능은 외부에 연결합니다.
 
 테마와 강조 색
-14가지 테마, 49가지 모습. 어두운 테마, 밝은 테마, 검정, 98SE, Trash Polka는 각각 8가지 강조 색을 제공합니다. 나머지 9가지는 고정된 팔레트를 씁니다. 다시 시작하지 않고 즉시 전환할 수 있습니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.
+15가지 테마, 57가지 모습. 어두운 테마, 밝은 테마, 검정, 98SE, Trash Polka, Exposure는 각각 8가지 강조 색을 제공합니다. 나머지 9가지는 고정된 팔레트를 씁니다. 다시 시작하지 않고 즉시 전환할 수 있습니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.
 
 서른 가지 언어
 인터페이스는 서른 가지 언어로 현지화되어 있으며(영어, 슬로베니아어, 스페인어, 독일어, 프랑스어, 헝가리어, 이탈리아어, 튀르키예어, 베트남어, 폴란드어, 체코어, 일본어, 중국어 번체 및 간체, 벵골어, 러시아어, 카자흐어, 한국어, 우크라이나어, 노르웨이어(보크몰), 스웨덴어, 브라질 포르투갈어, 아랍어, 히브리어, 페르시아어, 우르두어, 힌디어, 인도네시아어, 네덜란드어, 태국어) 도구 모음에서 즉시 전환할 수 있습니다. 아랍어, 히브리어, 페르시아어, 우르두어는 인터페이스 전체를 오른쪽에서 왼쪽으로 표시합니다.","واجهة Shell مجانية ومفتوحة المصدر لنظام Windows، للمستخدمين المتقدمين والمسؤولين. استخدم KillerShell مديرًا للملفات مع طرفيات ومحرر نصوص وبحث وأدوات إدارة في نافذة واحدة، أو شغّل شريط مهامه وسطح مكتبه أيضًا.
@@ -1783,13 +1783,13 @@ HTML 및 CSV 내보내기
 اسحب علامة تبويب إلى حافة لوحة لتقسيمها إلى نصفين أو أرباع أو ثلاث فوق واحدة. لكل لوحة علامات تبويبها، وتُسحب الملفات بينها، ويعود التخطيط في المرة التالية.
 
 محلل التخزين
-يرسم Shift+F4 خريطة شجرية لأي مجلد أو قرص: مستطيل لكل ملف بحجم يتناسب مع المساحة التي يشغلها. قرّب على مجلد، وصفِّ حسب العمق أو الحد الأدنى للحجم، وأرسل ما تجده إلى سلة المحذوفات.
+يرسم Shift+F3 خريطة شجرية لأي مجلد أو قرص: مستطيل لكل ملف بحجم يتناسب مع المساحة التي يشغلها. قرّب على مجلد، وصفِّ حسب العمق أو الحد الأدنى للحجم، وأرسل ما تجده إلى سلة المحذوفات.
 
 العمليات والخدمات
 يفتح F9 جدولًا مباشرًا للمعالج والذاكرة والمالك، يمكنك تصفيته بالاسم أو المسار أو المستخدم. أنهِ عملية أو أعد تشغيلها، أو شغّل خدمة أو أوقفها أو أعد تشغيلها، وكل ذلك بعد مربع حوار تأكيد.
 
 مراقب الأداء
-يفتح Shift+F11 لوحة مباشرة للأجهزة: شريط ملخص، ولوحتان كبيرتان للمعالج والذاكرة، وصف لكل قرص ومحوّل شبكة، وبطاقة لكل وحدة معالجة رسومية. يحتفظ كل رسم بياني بدقيقة من السجل، وتعرض لوحة المعالج مربعًا للحمل لكل معالج منطقي.
+يفتح Shift+F9 لوحة مباشرة للأجهزة: شريط ملخص، ولوحتان كبيرتان للمعالج والذاكرة، وصف لكل قرص ومحوّل شبكة، وبطاقة لكل وحدة معالجة رسومية. يحتفظ كل رسم بياني بدقيقة من السجل، وتعرض لوحة المعالج مربعًا للحمل لكل معالج منطقي.
 
 محرر السجل
 يفتح Ctrl+F11 شجرة كاملة لجميع الخلايا الخمس مع تحرير للقيم يراعي نوعها، وإنشاء وإعادة تسمية وحذف للمفاتيح والقيم، وبحث بـ Ctrl+F في الأسماء المحمّلة.
@@ -1801,7 +1801,7 @@ HTML 및 CSV 내보내기
 نسخ ونقل وإعادة تسمية وحذف، مع تقدم حقيقي. أوقف نسخًا طويلًا مؤقتًا، وتراجع عن أي من آخر 20 تغييرًا، وأعد تسمية عدة ملفات دفعة واحدة. ويتوقف KillerShell ليسأل قبل أن يستبدل أي شيء، مع حجم الملفين وتاريخهما أمامك. وتُفتح سلة المحذوفات في علامة تبويب، حيث يمكنك استعادة ما حذفته.
 
 اقرأ دون أن تفتح
-حدد ملف PDF أو Word أو Excel أو ملفًا نصيًا واقرأه في جزء التفاصيل. لا يلزم تثبيت Office. وتظهر الصور المصغّرة لمقاطع الفيديو وملفات PDF أيضًا.
+حدد ملف PDF أو Word أو Excel أو ملفًا نصيًا واقرأه في جزء المعاينة. لا يلزم تثبيت Office. وتظهر الصور المصغّرة لمقاطع الفيديو وملفات PDF أيضًا.
 
 شريط المهام وسطح المكتب
 شغّل شريط مهام KillerShell بمعاينات حية للنوافذ ومنطقة الإشعارات وقائمة بكل التطبيقات على الكمبيوتر، على كل شاشة تختارها. ويمكن لسطح مكتب KillerShell أن يحل محل سطح مكتب Windows أيضًا. كلاهما متوقف حتى تشغّله.
@@ -1837,7 +1837,7 @@ HTML 및 CSV 내보내기
 تُعالَج بيانات التطبيق محليًا دون أي تتبع أو رفع تلقائي. أما التحقق من التحديثات والتنزيلات وميزات الشبكة التي تختار استخدامها فتُجري اتصالات خارجية.
 
 السمات وألوان التمييز
-14 سمة و49 مظهرًا: داكن وفاتح وأسود و98SE وTrash Polka لكل منها 8 ألوان تمييز. أما السمات التسع الأخرى فلها ألوان ثابتة. بدّل مباشرة دون إعادة تشغيل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.
+15 سمة و57 مظهرًا: داكن وفاتح وأسود و98SE وTrash Polka وExposure لكل منها 8 ألوان تمييز. أما السمات التسع الأخرى فلها ألوان ثابتة. بدّل مباشرة دون إعادة تشغيل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.
 
 ثلاثون لغة
 الواجهة مترجمة إلى ثلاثين لغة (الإنجليزية والسلوفينية والإسبانية والألمانية والفرنسية والمجرية والإيطالية والتركية والفيتنامية والبولندية والتشيكية واليابانية والصينية التقليدية والمبسطة والبنغالية والروسية والكازاخية والكورية والأوكرانية والنرويجية (بوكمول) والسويدية والبرتغالية البرازيلية والعربية والعبرية والفارسية والأردية والهندية والإندونيسية والهولندية والتايلاندية)، ويمكن التبديل بينها مباشرة من شريط الأدوات. العربية والعبرية والفارسية والأردية تقلب الواجهة كلها من اليمين إلى اليسار.","מעטפת חינמית בקוד פתוח ל-Windows, למשתמשים מתקדמים ולמנהלי מערכת. אפשר להשתמש ב-KillerShell כמנהל קבצים עם מסופים, עורך טקסט, חיפוש וכלי ניהול בחלון אחד, או להפעיל גם את שורת המשימות ואת שולחן העבודה שלה.
@@ -1863,13 +1863,13 @@ PowerShell, CMD, WSL ופקודות מותאמות אישית חולקים רצ�
 גוררים כרטיסייה לקצה של חלונית כדי לפצל אותה לחצאים, לרבעים או לשלוש מעל אחת. לכל חלונית כרטיסיות משלה, אפשר לגרור קבצים ביניהן, והפריסה חוזרת בפעם הבאה.
 
 מנתח אחסון
-Shift+F4 מצייר מפת עץ של כל תיקייה או כונן: מלבן אחד לכל קובץ, בגודל לפי המקום שהוא תופס. אפשר להתקרב לתיקייה, לסנן לפי עומק או גודל מינימלי, ולשלוח את מה שמצאתם לסל המחזור.
+Shift+F3 מצייר מפת עץ של כל תיקייה או כונן: מלבן אחד לכל קובץ, בגודל לפי המקום שהוא תופס. אפשר להתקרב לתיקייה, לסנן לפי עומק או גודל מינימלי, ולשלוח את מה שמצאתם לסל המחזור.
 
 תהליכים ושירותים
 F9 פותח טבלה חיה של מעבד, זיכרון ובעלים שאפשר לסנן לפי שם, נתיב או משתמש. אפשר לסיים או להפעיל מחדש תהליך, או להפעיל, לעצור ולהפעיל מחדש שירות, וכל פעולה מוגנת בחלון אישור.
 
 מוניטור ביצועים
-Shift+F11 פותח לוח חומרה חי: רצועת סיכום, לוחות גדולים למעבד ולזיכרון, שורה לכל דיסק ולכל מתאם רשת, וכרטיס לכל GPU. כל גרף שומר דקה של היסטוריה, ולוח המעבד מציג ריבוע עומס לכל מעבד לוגי.
+Shift+F9 פותח לוח חומרה חי: רצועת סיכום, לוחות גדולים למעבד ולזיכרון, שורה לכל דיסק ולכל מתאם רשת, וכרטיס לכל GPU. כל גרף שומר דקה של היסטוריה, ולוח המעבד מציג ריבוע עומס לכל מעבד לוגי.
 
 עורך הרישום
 Ctrl+F11 פותח עץ מלא של חמש הכוורות עם עריכת ערכים לפי סוג, יצירה, שינוי שם ומחיקה של מפתחות וערכים, ו-Ctrl+F לחיפוש בשמות שנטענו.
@@ -1881,7 +1881,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 העתקה, העברה, שינוי שם ומחיקה, עם התקדמות אמיתית. אפשר להשהות העתקה ארוכה, לבטל כל אחד מ-20 השינויים האחרונים ולשנות שם של כמה קבצים בבת אחת. KillerShell עוצרת ושואלת לפני שהיא מחליפה משהו, כשהגודל והתאריך של שני הקבצים מונחים לפניכם. סל המחזור נפתח בלשונית, ושם אפשר לשחזר את מה שמחקתם.
 
 לקרוא בלי לפתוח
-בוחרים קובץ PDF, Word, Excel או טקסט וקוראים אותו בחלונית הפרטים. אין צורך ש-Office יהיה מותקן. גם לסרטונים ולקובצי PDF יש תמונות ממוזערות.
+בוחרים קובץ PDF, Word, Excel או טקסט וקוראים אותו בחלונית התצוגה המקדימה. אין צורך ש-Office יהיה מותקן. גם לסרטונים ולקובצי PDF יש תמונות ממוזערות.
 
 שורת המשימות ושולחן העבודה
 אפשר להפעיל שורת משימות של KillerShell עם תצוגות מקדימות חיות של חלונות, אזור ההודעות ותפריט של כל היישומים במחשב, בכל צג שתבחרו. שולחן עבודה של KillerShell יכול גם לתפוס את מקומו של שולחן העבודה של Windows. שניהם כבויים עד שמפעילים אותם.
@@ -1917,7 +1917,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 נתוני היישום מעובדים מקומית, בלי טלמטריה ובלי העלאות אוטומטיות. בדיקות עדכון, הורדות ותכונות רשת שבחרתם להשתמש בהן יוצרות חיבורים חיצוניים.
 
 ערכות נושא וצבעי הדגשה
-14 ערכות נושא, 49 מראות: לכל אחת מ-Dark, Light, Black, 98SE ו-Trash Polka יש 8 צבעי הדגשה. ל-9 האחרות יש פלטות קבועות. מחליפים בזמן אמת בלי להפעיל מחדש. מתפריט ערכת הנושא אפשר להפעיל או לכבות את גרגר הפילם.
+15 ערכות נושא, 57 מראות: לכל אחת מ-Dark, Light, Black, 98SE, Trash Polka ו-Exposure יש 8 צבעי הדגשה. ל-9 האחרות יש פלטות קבועות. מחליפים בזמן אמת בלי להפעיל מחדש. מתפריט ערכת הנושא אפשר להפעיל או לכבות את גרגר הפילם.
 
 שלושים שפות
 הממשק מותאם לשלושים שפות (אנגלית, סלובנית, ספרדית, גרמנית, צרפתית, הונגרית, איטלקית, טורקית, וייטנאמית, פולנית, צ'כית, יפנית, סינית מסורתית ומפושטת, בנגלית, רוסית, קזחית, קוריאנית, אוקראינית, נורווגית (בוקמול), שוודית, פורטוגזית ברזילאית, ערבית, עברית, פרסית, אורדו, הינדית, אינדונזית, הולנדית ותאית), עם החלפה חיה מסרגל הכלים. בערבית, בעברית, בפרסית ובאורדו כל הממשק הופך לימין לשמאל.","پوسته رایگان و متن‌باز برای Windows، ویژه کاربران حرفه‌ای و مدیران سیستم. از KillerShell به‌عنوان مدیر فایل با ترمینال، ویرایشگر متن، جستجو و ابزارهای مدیریتی در یک پنجره استفاده کنید، یا نوار وظیفه و میز کار آن را هم روشن کنید.
@@ -1943,13 +1943,13 @@ PowerShell، CMD، WSL و دستورهای سفارشی در یک نوار زب�
 زبانه‌ای را به لبه پنل بکشید تا آن را به دو نیمه، چهار قسمت یا سه تا بالای یکی تقسیم کنید. هر پنل زبانه‌های خودش را دارد، فایل‌ها میان آن‌ها کشیده می‌شوند و چیدمان دفعه بعد برمی‌گردد.
 
 تحلیلگر فضای ذخیره‌سازی
-Shift+F4 برای هر پوشه یا درایو یک نقشه درختی (treemap) می‌کشد: برای هر فایل یک مستطیل، به اندازه فضایی که اشغال می‌کند. روی یک پوشه زوم کنید، بر اساس عمق یا حداقل اندازه فیلتر کنید و آنچه پیدا کردید را به سطل بازیافت بفرستید.
+Shift+F3 برای هر پوشه یا درایو یک نقشه درختی (treemap) می‌کشد: برای هر فایل یک مستطیل، به اندازه فضایی که اشغال می‌کند. روی یک پوشه زوم کنید، بر اساس عمق یا حداقل اندازه فیلتر کنید و آنچه پیدا کردید را به سطل بازیافت بفرستید.
 
 فرایندها و سرویس‌ها
 F9 جدولی زنده از CPU، حافظه و مالک هر فرایند باز می‌کند که می‌توانید بر اساس نام، مسیر یا کاربر فیلترش کنید. فرایندها را پایان دهید یا راه‌اندازی مجدد کنید، و سرویس‌ها را شروع، متوقف یا راه‌اندازی مجدد کنید؛ همه با پنجره تأیید.
 
 پایشگر کارایی
-Shift+F11 داشبوردی زنده از سخت‌افزار باز می‌کند: نوار خلاصه، پنل‌های بزرگ CPU و RAM، یک ردیف برای هر دیسک و کارت شبکه و یک کارت برای هر GPU. هر نمودار یک دقیقه تاریخچه نگه می‌دارد و پنل CPU برای هر پردازنده منطقی یک مربع بار نشان می‌دهد.
+Shift+F9 داشبوردی زنده از سخت‌افزار باز می‌کند: نوار خلاصه، پنل‌های بزرگ CPU و RAM، یک ردیف برای هر دیسک و کارت شبکه و یک کارت برای هر GPU. هر نمودار یک دقیقه تاریخچه نگه می‌دارد و پنل CPU برای هر پردازنده منطقی یک مربع بار نشان می‌دهد.
 
 ویرایشگر رجیستری
 Ctrl+F11 درختی کامل از هر پنج شاخه (hive) را با ویرایش مقدار مبتنی بر نوع باز می‌کند، همراه با ایجاد، تغییر نام و حذف کلیدها و مقادیر، و Ctrl+F برای جست‌وجو میان نام‌های بارگذاری‌شده.
@@ -1961,7 +1961,7 @@ Ctrl+F12 گزارش‌های Application، System و Security را با فیلت
 کپی، انتقال، تغییر نام و حذف، با پیشرفت واقعی. یک کپی طولانی را مکث دهید، هر یک از 20 تغییر آخر را واگرد کنید و نام چند فایل را یک‌جا عوض کنید. KillerShell پیش از جایگزین کردن هر چیزی می‌ایستد و می‌پرسد، با اندازه و تاریخ هر دو فایل جلوی چشم شما. سطل بازیافت در یک زبانه باز می‌شود و می‌توانید آنچه را حذف کرده‌اید بازیابی کنید.
 
 بدون باز کردن بخوانید
-یک فایل PDF، Word، Excel یا متنی را انتخاب کنید و در نوار جزئیات بخوانید. لازم نیست Office نصب باشد. ویدیوها و PDFها تصویر بندانگشتی هم دارند.
+یک فایل PDF، Word، Excel یا متنی را انتخاب کنید و در قاب پیش‌نمایش بخوانید. لازم نیست Office نصب باشد. ویدیوها و PDFها تصویر بندانگشتی هم دارند.
 
 نوار وظیفه و میز کار
 یک نوار وظیفه KillerShell را با پیش‌نمایش زنده پنجره‌ها، سینی سیستم و منویی از همه برنامه‌های رایانه روی هر نمایشگری که انتخاب می‌کنید روشن کنید. یک میز کار KillerShell هم می‌تواند جای میز کار Windows را بگیرد. هر دو تا وقتی روشنشان نکنید خاموش‌اند.
@@ -1997,7 +1997,7 @@ Ctrl+K را بزنید و آنچه لازم دارید را تایپ کنید. �
 داده‌های برنامه به‌صورت محلی پردازش می‌شوند، بدون ارسال داده و بدون بارگذاری خودکار. بررسی به‌روزرسانی، دانلودها و قابلیت‌های شبکه‌ای که خودتان استفاده کنید، ارتباط بیرونی برقرار می‌کنند.
 
 زمینه‌ها و رنگ‌های تأکید
-14 زمینه، 49 ظاهر: Dark، Light، Black، 98SE و Trash Polka هرکدام 8 رنگ تأکید دارند. 9 زمینه دیگر پالت ثابت دارند. بدون راه‌اندازی مجدد و به‌صورت زنده عوض می‌شوند. از منوی زمینه می‌توانید Film Grain را روشن یا خاموش کنید.
+15 زمینه، 57 ظاهر: Dark، Light، Black، 98SE، Trash Polka و Exposure هرکدام 8 رنگ تأکید دارند. 9 زمینه دیگر پالت ثابت دارند. بدون راه‌اندازی مجدد و به‌صورت زنده عوض می‌شوند. از منوی زمینه می‌توانید Film Grain را روشن یا خاموش کنید.
 
 سی زبان
 رابط کاربری به سی زبان بومی‌سازی شده است (انگلیسی، اسلوونیایی، اسپانیایی، آلمانی، فرانسوی، مجاری، ایتالیایی، ترکی، ویتنامی، لهستانی، چکی، ژاپنی، چینی سنتی و ساده، بنگالی، روسی، قزاقی، کره‌ای، اوکراینی، نروژی (بوک‌مال)، سوئدی، پرتغالی برزیلی، عربی، عبری، فارسی، اردو، هندی، اندونزیایی، هلندی و تایلندی) و از نوار ابزار به‌صورت زنده قابل تغییر است. عربی، عبری، فارسی و اردو کل رابط را راست‌به‌چپ می‌کنند.","ماہر صارفین اور ایڈمنز کے لیے Windows کا مفت اور اوپن سورس شیل۔ KillerShell کو ایک ہی ونڈو میں ٹرمینل، ٹیکسٹ ایڈیٹر، تلاش اور ایڈمن ٹولز والے فائل مینیجر کے طور پر استعمال کریں، یا اس کا ٹاسک بار اور ڈیسک ٹاپ بھی آن کریں۔
@@ -2023,13 +2023,13 @@ F7 سے کوئی بھی فائل کھولیں۔ سنٹیکس ہائی لائٹن
 کسی ٹیب کو پین کے کنارے تک گھسیٹ کر اسے آدھے حصوں، چوتھائیوں یا ایک کے اوپر تین میں تقسیم کریں۔ ہر پین کے اپنے ٹیبز ہیں، فائلیں ایک سے دوسرے میں گھسیٹی جا سکتی ہیں، اور ترتیب اگلی بار واپس آ جاتی ہے۔
 
 اسٹوریج اینالائزر
-Shift+F4 کسی بھی فولڈر یا ڈرائیو کا ٹری میپ بناتا ہے: ہر فائل کے لیے ایک مستطیل، جس کا سائز اس کی گھیری ہوئی جگہ کے مطابق ہوتا ہے۔ فولڈر میں زوم کریں، گہرائی یا کم از کم سائز سے فلٹر کریں، اور جو ملے اسے ری سائیکل بن میں بھیجیں۔
+Shift+F3 کسی بھی فولڈر یا ڈرائیو کا ٹری میپ بناتا ہے: ہر فائل کے لیے ایک مستطیل، جس کا سائز اس کی گھیری ہوئی جگہ کے مطابق ہوتا ہے۔ فولڈر میں زوم کریں، گہرائی یا کم از کم سائز سے فلٹر کریں، اور جو ملے اسے ری سائیکل بن میں بھیجیں۔
 
 پروسیسز اور سروسز
 F9 CPU، میموری اور مالک کا لائیو گرڈ کھولتا ہے جسے آپ نام، راستے یا صارف سے فلٹر کر سکتے ہیں۔ پروسیس ختم یا ری اسٹارٹ کریں، یا سروس شروع، بند اور ری اسٹارٹ کریں، ہر بار تصدیقی ڈائیلاگ کے ساتھ۔
 
 پرفارمنس مانیٹر
-Shift+F11 لائیو ہارڈ ویئر ڈیش بورڈ کھولتا ہے: ایک خلاصہ پٹی، بڑے CPU اور RAM پینل، ہر ڈسک اور نیٹ ورک اڈاپٹر کی ایک قطار، اور ہر GPU کا ایک کارڈ۔ ہر گراف ایک منٹ کی ہسٹری رکھتا ہے اور CPU پینل ہر لاجیکل پروسیسر کے لیے ایک لوڈ چوکور دکھاتا ہے۔
+Shift+F9 لائیو ہارڈ ویئر ڈیش بورڈ کھولتا ہے: ایک خلاصہ پٹی، بڑے CPU اور RAM پینل، ہر ڈسک اور نیٹ ورک اڈاپٹر کی ایک قطار، اور ہر GPU کا ایک کارڈ۔ ہر گراف ایک منٹ کی ہسٹری رکھتا ہے اور CPU پینل ہر لاجیکل پروسیسر کے لیے ایک لوڈ چوکور دکھاتا ہے۔
 
 رجسٹری ایڈیٹر
 Ctrl+F11 پانچوں ہائیوز کا مکمل ٹری کھولتا ہے، جس میں قسم کے مطابق ویلیو ایڈیٹنگ، کیز اور ویلیوز بنانے، نام بدلنے اور حذف کرنے کی سہولت ہے، اور Ctrl+F سے لوڈ شدہ ناموں میں تلاش۔
@@ -2041,7 +2041,7 @@ Ctrl+F12 ایپلیکیشن، سسٹم اور سیکیورٹی لاگز کھول
 کاپی، منتقلی، نام بدلنا اور حذف کرنا، حقیقی پیش رفت کے ساتھ۔ لمبی کاپی کو روکیں، آخری 20 تبدیلیوں میں سے کسی کو بھی کالعدم کریں، اور کئی فائلوں کے نام ایک ساتھ بدلیں۔ کچھ بھی بدلنے سے پہلے KillerShell رک کر پوچھتا ہے، دونوں فائلوں کا سائز اور تاریخ آپ کے سامنے رکھ کر۔ ریسائیکل بن ٹیب میں کھلتا ہے، جہاں آپ حذف کی ہوئی چیزیں بحال کر سکتے ہیں۔
 
 کھولے بغیر پڑھیں
-کوئی PDF، Word، Excel یا ٹیکسٹ فائل منتخب کریں اور اسے تفصیلات کی پٹی میں پڑھیں۔ Office کا انسٹال ہونا ضروری نہیں۔ ویڈیوز اور PDF کے تھمب نیل بھی دکھائی دیتے ہیں۔
+کوئی PDF، Word، Excel یا ٹیکسٹ فائل منتخب کریں اور اسے پیش منظر پین میں پڑھیں۔ Office کا انسٹال ہونا ضروری نہیں۔ ویڈیوز اور PDF کے تھمب نیل بھی دکھائی دیتے ہیں۔
 
 ٹاسک بار اور ڈیسک ٹاپ
 اپنے چنے ہوئے ہر مانیٹر پر لائیو ونڈو پیش منظر، سسٹم ٹرے اور کمپیوٹر کی ہر ایپ کے مینو والا KillerShell ٹاسک بار آن کریں۔ KillerShell ڈیسک ٹاپ بھی Windows کے ڈیسک ٹاپ کی جگہ لے سکتا ہے۔ دونوں اس وقت تک بند رہتے ہیں جب تک آپ انہیں آن نہ کریں۔
@@ -2077,7 +2077,7 @@ HTML اور CSV برآمد
 ایپ کا ڈیٹا مقامی طور پر پراسیس ہوتا ہے، نہ کوئی ٹیلیمیٹری اور نہ خودکار اپ لوڈز۔ اپ ڈیٹ کی جانچ، ڈاؤن لوڈز اور نیٹ ورک فیچرز جو آپ خود استعمال کرنا چنیں، بیرونی کنکشن بناتے ہیں۔
 
 تھیمز اور نمایاں رنگ
-14 تھیمز، 49 انداز: Dark، Light، Black، 98SE اور Trash Polka میں سے ہر ایک کے 8 نمایاں رنگ ہیں۔ باقی 9 کے رنگ طے شدہ ہیں۔ ری اسٹارٹ کیے بغیر لائیو بدلیں۔ تھیم مینو سے فلم گرین آن یا آف کیا جا سکتا ہے۔
+15 تھیمز، 57 انداز: Dark، Light، Black، 98SE، Trash Polka اور Exposure میں سے ہر ایک کے 8 نمایاں رنگ ہیں۔ باقی 9 کے رنگ طے شدہ ہیں۔ ری اسٹارٹ کیے بغیر لائیو بدلیں۔ تھیم مینو سے فلم گرین آن یا آف کیا جا سکتا ہے۔
 
 تیس زبانیں
 انٹرفیس تیس زبانوں میں دستیاب ہے (انگریزی، سلووینی، ہسپانوی، جرمن، فرانسیسی، ہنگرین، اطالوی، ترکی، ویتنامی، پولش، چیک، جاپانی، روایتی اور سادہ چینی، بنگالی، روسی، قازق، کوریائی، یوکرینی، نارویجین (Bokmål)، سویڈش، برازیلی پرتگالی، عربی، عبرانی، فارسی، اردو، ہندی، انڈونیشیائی، ڈچ اور تھائی)، جو ٹول بار سے لائیو بدلی جا سکتی ہیں۔ عربی، عبرانی، فارسی اور اردو پورے انٹرفیس کو دائیں سے بائیں کر دیتی ہیں۔","पावर यूज़र और एडमिन के लिए Windows का मुफ़्त और ओपन-सोर्स शेल। KillerShell को एक ही विंडो में टर्मिनल, टेक्स्ट एडिटर, खोज और एडमिन टूल वाले फ़ाइल मैनेजर की तरह इस्तेमाल करें, या इसका टास्कबार और डेस्कटॉप भी चालू करें।
@@ -2103,13 +2103,13 @@ F7 से कोई भी फ़ाइल खोलें। सिंटैक
 किसी टैब को पैन के किनारे तक खींचकर उसे आधे, चौथाई या एक के ऊपर तीन हिस्सों में बाँटें। हर पैन के अपने टैब हैं, फ़ाइलें एक से दूसरे में खींची जा सकती हैं, और लेआउट अगली बार लौट आता है।
 
 स्टोरेज विश्लेषक
-Shift+F4 किसी भी फ़ोल्डर या ड्राइव का ट्रीमैप बनाता है: हर फ़ाइल के लिए एक आयत, जिसका आकार उसके घेरे गए स्थान के अनुसार होता है। किसी फ़ोल्डर में ज़ूम करें, गहराई या न्यूनतम आकार से फ़िल्टर करें, और जो मिले उसे रीसायकल बिन में भेजें।
+Shift+F3 किसी भी फ़ोल्डर या ड्राइव का ट्रीमैप बनाता है: हर फ़ाइल के लिए एक आयत, जिसका आकार उसके घेरे गए स्थान के अनुसार होता है। किसी फ़ोल्डर में ज़ूम करें, गहराई या न्यूनतम आकार से फ़िल्टर करें, और जो मिले उसे रीसायकल बिन में भेजें।
 
 प्रोसेस और सेवाएँ
 F9 लाइव CPU, मेमोरी और स्वामी वाला ग्रिड खोलता है, जिसे आप नाम, पाथ या उपयोगकर्ता से फ़िल्टर कर सकते हैं। प्रोसेस समाप्त या रीस्टार्ट करें, या सेवा शुरू, बंद और रीस्टार्ट करें, हर बार पुष्टि संवाद के साथ।
 
 परफ़ॉर्मेंस मॉनिटर
-Shift+F11 लाइव हार्डवेयर डैशबोर्ड खोलता है: एक सारांश पट्टी, बड़े CPU और RAM पैनल, हर डिस्क और नेटवर्क एडाप्टर के लिए एक पंक्ति, और हर GPU के लिए एक कार्ड। हर ग्राफ़ एक मिनट का इतिहास रखता है, और CPU पैनल हर लॉजिकल प्रोसेसर के लिए एक लोड वर्ग दिखाता है।
+Shift+F9 लाइव हार्डवेयर डैशबोर्ड खोलता है: एक सारांश पट्टी, बड़े CPU और RAM पैनल, हर डिस्क और नेटवर्क एडाप्टर के लिए एक पंक्ति, और हर GPU के लिए एक कार्ड। हर ग्राफ़ एक मिनट का इतिहास रखता है, और CPU पैनल हर लॉजिकल प्रोसेसर के लिए एक लोड वर्ग दिखाता है।
 
 रजिस्ट्री संपादक
 Ctrl+F11 पाँचों हाइव का पूरा ट्री खोलता है, जिसमें प्रकार के अनुसार मान संपादन, कुंजियों और मानों को बनाना, नाम बदलना और हटाना, और लोड किए गए नामों में खोजने के लिए Ctrl+F मिलता है।
@@ -2121,7 +2121,7 @@ Ctrl+F12 Application, System और Security लॉग खोलता है, �
 कॉपी, मूव, नाम बदलना और हटाना, असली प्रगति के साथ। लंबी कॉपी को रोकें, पिछले 20 बदलावों में से किसी को भी पूर्ववत करें, और कई फ़ाइलों के नाम एक साथ बदलें। कुछ भी बदलने से पहले KillerShell रुककर पूछता है, दोनों फ़ाइलों का आकार और तारीख़ आपके सामने रखकर। रीसायकल बिन टैब में खुलता है, जहाँ आप हटाई हुई चीज़ें वापस ला सकते हैं।
 
 बिना खोले पढ़ें
-कोई PDF, Word, Excel या टेक्स्ट फ़ाइल चुनें और उसे विवरण पट्टी में पढ़ें। Office का इंस्टॉल होना ज़रूरी नहीं है। वीडियो और PDF के थंबनेल भी दिखते हैं।
+कोई PDF, Word, Excel या टेक्स्ट फ़ाइल चुनें और उसे पूर्वावलोकन पैन में पढ़ें। Office का इंस्टॉल होना ज़रूरी नहीं है। वीडियो और PDF के थंबनेल भी दिखते हैं।
 
 टास्कबार और डेस्कटॉप
 अपने चुने हुए हर मॉनिटर पर लाइव विंडो पूर्वावलोकन, सिस्टम ट्रे और पीसी के हर ऐप के मेनू वाला KillerShell टास्कबार चालू करें। KillerShell डेस्कटॉप भी Windows के डेस्कटॉप की जगह ले सकता है। दोनों तब तक बंद रहते हैं जब तक आप उन्हें चालू न करें।
@@ -2157,7 +2157,7 @@ HTML और CSV निर्यात
 ऐप का डेटा स्थानीय रूप से प्रोसेस होता है, कोई टेलीमेट्री या स्वचालित अपलोड नहीं। अपडेट जाँच, डाउनलोड और आपके चुने हुए नेटवर्क फ़ीचर बाहरी कनेक्शन बनाते हैं।
 
 थीम और एक्सेंट
-14 थीम, 49 रूप: Dark, Light, Black, 98SE और Trash Polka में से हर एक के 8 एक्सेंट रंग हैं। बाकी 9 के पैलेट तय हैं। बिना रीस्टार्ट किए लाइव बदलें। थीम मेनू से फ़िल्म ग्रेन चालू या बंद किया जा सकता है।
+15 थीम, 57 रूप: Dark, Light, Black, 98SE, Trash Polka और Exposure में से हर एक के 8 एक्सेंट रंग हैं। बाकी 9 के पैलेट तय हैं। बिना रीस्टार्ट किए लाइव बदलें। थीम मेनू से फ़िल्म ग्रेन चालू या बंद किया जा सकता है।
 
 तीस भाषाएँ
 इंटरफ़ेस तीस भाषाओं में उपलब्ध है (अंग्रेज़ी, स्लोवेनियाई, स्पैनिश, जर्मन, फ़्रेंच, हंगेरियन, इतालवी, तुर्की, वियतनामी, पोलिश, चेक, जापानी, पारंपरिक और सरलीकृत चीनी, बांग्ला, रूसी, कज़ाख़, कोरियाई, यूक्रेनी, नॉर्वेजियन (बोकमाल), स्वीडिश, ब्राज़ीलियाई पुर्तगाली, अरबी, हिब्रू, फ़ारसी, उर्दू, हिंदी, इंडोनेशियाई, डच और थाई), जिन्हें टूलबार से लाइव बदला जा सकता है। अरबी, हिब्रू, फ़ारसी और उर्दू में पूरा इंटरफ़ेस दाएँ से बाएँ हो जाता है।","Shell gratis dan sumber terbuka untuk Windows, bagi pengguna mahir dan admin. Gunakan KillerShell sebagai pengelola file dengan terminal, editor teks, pencarian, dan alat administrasi dalam satu jendela, atau aktifkan juga bilah tugas dan desktopnya.
@@ -2183,13 +2183,13 @@ Panel berpetak
 Seret tab ke tepi panel untuk membaginya menjadi dua, empat, atau tiga di atas satu. Setiap panel punya tab sendiri, file bisa diseret antarpanel, dan tata letaknya kembali di lain waktu.
 
 Penganalisis penyimpanan
-Shift+F4 menggambar treemap dari folder atau drive mana pun: satu persegi panjang per file, ukurannya sesuai ruang yang dipakai. Zoom ke dalam folder, saring menurut kedalaman atau ukuran minimum, lalu kirim temuan Anda ke Recycle Bin.
+Shift+F3 menggambar treemap dari folder atau drive mana pun: satu persegi panjang per file, ukurannya sesuai ruang yang dipakai. Zoom ke dalam folder, saring menurut kedalaman atau ukuran minimum, lalu kirim temuan Anda ke Recycle Bin.
 
 Proses & layanan
 F9 membuka kisi langsung berisi CPU, memori, dan pemilik yang dapat disaring menurut nama, jalur, atau pengguna. Akhiri atau mulai ulang proses, atau mulai, hentikan, dan mulai ulang layanan, masing-masing dengan dialog konfirmasi.
 
 Monitor kinerja
-Shift+F11 membuka dasbor perangkat keras langsung: strip ringkasan, panel CPU dan RAM berukuran besar, satu baris untuk setiap disk dan adaptor jaringan, serta satu kartu untuk setiap GPU. Setiap grafik menyimpan riwayat satu menit, dan panel CPU menampilkan kotak beban untuk setiap prosesor logis.
+Shift+F9 membuka dasbor perangkat keras langsung: strip ringkasan, panel CPU dan RAM berukuran besar, satu baris untuk setiap disk dan adaptor jaringan, serta satu kartu untuk setiap GPU. Setiap grafik menyimpan riwayat satu menit, dan panel CPU menampilkan kotak beban untuk setiap prosesor logis.
 
 Registry Editor
 Ctrl+F11 membuka pohon lengkap di kelima hive dengan penyuntingan nilai sesuai tipe, buat/ganti nama/hapus untuk kunci dan nilai, serta Ctrl+F untuk mencari nama yang sudah dimuat.
@@ -2201,7 +2201,7 @@ Operasi file sungguhan
 Salin, pindahkan, ganti nama, dan hapus, dengan progres yang sebenarnya. Jeda salinan yang panjang, urungkan salah satu dari 20 perubahan terakhir, dan ganti nama beberapa file sekaligus. KillerShell berhenti untuk bertanya sebelum menimpa apa pun, dengan ukuran dan tanggal kedua file di depan Anda. Recycle Bin terbuka di tab, tempat Anda dapat memulihkan apa yang sudah dihapus.
 
 Baca tanpa membuka
-Pilih file PDF, Word, Excel, atau teks lalu bacalah di panel detail. Office tidak perlu terpasang. Video dan PDF juga menampilkan gambar mini.
+Pilih file PDF, Word, Excel, atau teks lalu bacalah di panel pratinjau. Office tidak perlu terpasang. Video dan PDF juga menampilkan gambar mini.
 
 Bilah tugas & desktop
 Aktifkan bilah tugas KillerShell dengan pratinjau jendela langsung, baki sistem, dan menu semua aplikasi di PC, di setiap monitor yang Anda pilih. Desktop KillerShell juga bisa menggantikan desktop Windows. Keduanya mati sampai Anda menyalakannya.
@@ -2237,7 +2237,7 @@ Privat sejak awal
 Data aplikasi diproses secara lokal, tanpa telemetri atau unggahan otomatis. Pemeriksaan pembaruan, unduhan, dan fitur jaringan yang Anda pilih untuk digunakan akan membuat koneksi eksternal.
 
 Tema & aksen
-14 tema, 49 tampilan: Dark, Light, Black, 98SE, dan Trash Polka masing-masing memiliki 8 warna aksen. 9 lainnya memiliki palet tetap. Beralih secara langsung tanpa memulai ulang. Menu tema dapat mengaktifkan atau menonaktifkan Film Grain.
+15 tema, 57 tampilan: Dark, Light, Black, 98SE, Trash Polka, dan Exposure masing-masing memiliki 8 warna aksen. 9 lainnya memiliki palet tetap. Beralih secara langsung tanpa memulai ulang. Menu tema dapat mengaktifkan atau menonaktifkan Film Grain.
 
 Tiga puluh bahasa
 Antarmuka dilokalkan dalam tiga puluh bahasa (Inggris, Slovenia, Spanyol, Jerman, Prancis, Hungaria, Italia, Turki, Vietnam, Polandia, Ceko, Jepang, Tionghoa Tradisional dan Sederhana, Bengali, Rusia, Kazakh, Korea, Ukraina, Norwegia (Bokmål), Swedia, Portugis Brasil, Arab, Ibrani, Persia, Urdu, Hindi, Indonesia, Belanda, dan Thai), dapat diganti langsung dari toolbar. Bahasa Arab, Ibrani, Persia, dan Urdu membalik seluruh antarmuka menjadi kanan ke kiri.","Gratis en opensource Windows-shell voor gevorderde gebruikers en beheerders. Gebruik KillerShell als bestandsbeheerder met terminals, een teksteditor, zoeken en beheerhulpmiddelen in één venster, of zet ook de taakbalk en het bureaublad ervan aan.
@@ -2263,13 +2263,13 @@ Deelvensters naast elkaar
 Sleep een tabblad naar de rand van een deelvenster om het te splitsen in helften, kwarten of drie boven één. Elk deelvenster heeft eigen tabbladen, je sleept bestanden van het ene naar het andere en de indeling komt de volgende keer terug.
 
 Opslaganalyse
-Shift+F4 tekent een treemap van een map of station: één rechthoek per bestand, zo groot als de ruimte die het inneemt. Zoom in op een map, filter op diepte of minimale grootte en stuur wat je vindt naar de Prullenbak.
+Shift+F3 tekent een treemap van een map of station: één rechthoek per bestand, zo groot als de ruimte die het inneemt. Zoom in op een map, filter op diepte of minimale grootte en stuur wat je vindt naar de Prullenbak.
 
 Processen en services
 F9 opent een live overzicht van CPU, geheugen en eigenaar dat je filtert op naam, pad of gebruiker. Beëindig of herstart een proces, of start, stop en herstart een service, telkens na een bevestiging.
 
 Prestatiemeter
-Shift+F11 opent een live hardwaredashboard: een samenvatting bovenaan, grote panelen voor CPU en RAM, een rij voor elke schijf en netwerkadapter en een kaart per GPU. Elke grafiek bewaart een minuut en het CPU-paneel toont een belastingsvakje voor elke logische processor.
+Shift+F9 opent een live hardwaredashboard: een samenvatting bovenaan, grote panelen voor CPU en RAM, een rij voor elke schijf en netwerkadapter en een kaart per GPU. Elke grafiek bewaart een minuut en het CPU-paneel toont een belastingsvakje voor elke logische processor.
 
 Register-editor
 Ctrl+F11 opent alle vijf componenten van het register in één structuur, met een editor per waardetype, maken, naam wijzigen en verwijderen van sleutels en waarden, en Ctrl+F om in geladen namen te zoeken.
@@ -2281,7 +2281,7 @@ Echte bestandsbewerkingen
 Kopiëren, verplaatsen, naam wijzigen en verwijderen, met echte voortgang. Pauzeer een lange kopie, maak de laatste 20 wijzigingen ongedaan en geef meerdere bestanden tegelijk een nieuwe naam. KillerShell vraagt het eerst voordat het iets vervangt, met grootte en datum van beide bestanden erbij. De Prullenbak opent in een tabblad, waar je terugzet wat je hebt verwijderd.
 
 Lezen zonder te openen
-Selecteer een PDF-, Word-, Excel- of tekstbestand en lees het in de detailstrook. Office hoeft niet geïnstalleerd te zijn. Ook video's en PDF's krijgen miniaturen.
+Selecteer een PDF-, Word-, Excel- of tekstbestand en lees het in het Voorbeeldvenster. Office hoeft niet geïnstalleerd te zijn. Ook video's en PDF's krijgen miniaturen.
 
 Taakbalk en bureaublad
 Zet een KillerShell-taakbalk aan met live venstervoorbeelden, het systeemvak en een menu met alle apps op de pc, op elk beeldscherm dat je kiest. Een KillerShell-bureaublad kan ook dat van Windows vervangen. Beide staan uit totdat jij ze aanzet.
@@ -2317,7 +2317,7 @@ Privé vanaf het begin
 De gegevens van de app worden op je pc verwerkt, zonder telemetrie of automatische uploads. Updatecontroles, downloads en netwerkfuncties die je zelf gebruikt, maken verbinding met internet.
 
 Thema's en accenten
-14 thema's, 49 uiterlijken: Donker, Licht, Zwart, 98SE en Trash Polka hebben elk 8 accentkleuren. De andere 9 hebben een vast palet. Wissel meteen, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.
+15 thema's, 57 uiterlijken: Donker, Licht, Zwart, 98SE, Trash Polka en Exposure hebben elk 8 accentkleuren. De andere 9 hebben een vast palet. Wissel meteen, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.
 
 Dertig talen
 De interface is vertaald in dertig talen (Engels, Sloveens, Spaans, Duits, Frans, Hongaars, Italiaans, Turks, Vietnamees, Pools, Tsjechisch, Japans, traditioneel en vereenvoudigd Chinees, Bengaals, Russisch, Kazachs, Koreaans, Oekraïens, Noors (Bokmål), Zweeds, Braziliaans-Portugees, Arabisch, Hebreeuws, Perzisch, Urdu, Hindi, Indonesisch, Nederlands en Thai), en je wisselt meteen vanaf de werkbalk. Arabisch, Hebreeuws, Perzisch en Urdu zetten de hele interface van rechts naar links.","เชลล์ Windows แบบโอเพนซอร์สที่ใช้ได้ฟรีสำหรับผู้ใช้ระดับสูงและผู้ดูแลระบบ ใช้ KillerShell เป็นตัวจัดการไฟล์ที่มีเทอร์มินัล ตัวแก้ไขข้อความ การค้นหา และเครื่องมือดูแลระบบในหน้าต่างเดียว หรือเปิดใช้แถบงานและเดสก์ท็อปของ KillerShell ด้วยก็ได้
@@ -2343,13 +2343,13 @@ PowerShell, CMD, WSL และคำสั่งที่กำหนดเอ�
 ลากแท็บไปที่ขอบของบานหน้าต่างเพื่อแบ่งเป็นครึ่ง เป็นสี่ส่วน หรือสามช่องเหนือหนึ่งช่อง แต่ละบานหน้าต่างมีแท็บของตัวเอง ลากไฟล์ข้ามกันได้ และเค้าโครงจะกลับมาในครั้งถัดไป
 
 ตัววิเคราะห์ที่เก็บข้อมูล
-Shift+F4 วาดทรีแมปของโฟลเดอร์หรือไดรฟ์ใดก็ได้ หนึ่งสี่เหลี่ยมต่อหนึ่งไฟล์ ขนาดตามพื้นที่ที่ไฟล์ใช้ ซูมเข้าไปในโฟลเดอร์ กรองตามความลึกหรือขนาดขั้นต่ำ แล้วส่งสิ่งที่พบไปยังถังรีไซเคิล
+Shift+F3 วาดทรีแมปของโฟลเดอร์หรือไดรฟ์ใดก็ได้ หนึ่งสี่เหลี่ยมต่อหนึ่งไฟล์ ขนาดตามพื้นที่ที่ไฟล์ใช้ ซูมเข้าไปในโฟลเดอร์ กรองตามความลึกหรือขนาดขั้นต่ำ แล้วส่งสิ่งที่พบไปยังถังรีไซเคิล
 
 กระบวนการและบริการ
 F9 เปิดตารางแบบสดที่แสดง CPU หน่วยความจำ และเจ้าของ ซึ่งกรองตามชื่อ เส้นทาง หรือผู้ใช้ได้ จบหรือเริ่มกระบวนการใหม่ หรือเริ่ม หยุด และเริ่มบริการใหม่ โดยมีกล่องยืนยันทุกครั้ง
 
 ตัวตรวจสอบประสิทธิภาพ
-Shift+F11 เปิดแดชบอร์ดฮาร์ดแวร์แบบสด มีแถบสรุป แผงขนาดใหญ่ของ CPU และ RAM หนึ่งแถวต่อดิสก์และอะแดปเตอร์เครือข่ายแต่ละตัว และหนึ่งการ์ดต่อ GPU ทุกกราฟเก็บประวัติหนึ่งนาที และแผง CPU แสดงช่องโหลดของตัวประมวลผลเชิงตรรกะแต่ละตัว
+Shift+F9 เปิดแดชบอร์ดฮาร์ดแวร์แบบสด มีแถบสรุป แผงขนาดใหญ่ของ CPU และ RAM หนึ่งแถวต่อดิสก์และอะแดปเตอร์เครือข่ายแต่ละตัว และหนึ่งการ์ดต่อ GPU ทุกกราฟเก็บประวัติหนึ่งนาที และแผง CPU แสดงช่องโหลดของตัวประมวลผลเชิงตรรกะแต่ละตัว
 
 ตัวแก้ไขรีจิสทรี
 Ctrl+F11 เปิดโครงสร้างเต็มของไฮฟ์ทั้งห้า แก้ไขค่าตามชนิด สร้าง เปลี่ยนชื่อ และลบคีย์กับค่า และใช้ Ctrl+F เพื่อค้นหาชื่อที่โหลดแล้ว
@@ -2361,7 +2361,7 @@ Ctrl+F12 เปิดบันทึกแอปพลิเคชัน ระ�
 คัดลอก ย้าย เปลี่ยนชื่อ และลบ พร้อมความคืบหน้าจริง หยุดการคัดลอกที่ใช้เวลานานไว้ชั่วคราว เลิกทำการเปลี่ยนแปลง 20 รายการล่าสุด และเปลี่ยนชื่อหลายไฟล์พร้อมกัน KillerShell จะถามก่อนแทนที่สิ่งใด โดยแสดงขนาดและวันที่ของทั้งสองไฟล์ ถังรีไซเคิลเปิดในแท็บ ซึ่งกู้คืนสิ่งที่ลบไปได้
 
 อ่านโดยไม่ต้องเปิด
-เลือกไฟล์ PDF, Word, Excel หรือไฟล์ข้อความ แล้วอ่านในแถบรายละเอียด ไม่จำเป็นต้องติดตั้ง Office วิดีโอและ PDF ก็แสดงภาพขนาดย่อด้วย
+เลือกไฟล์ PDF, Word, Excel หรือไฟล์ข้อความ แล้วอ่านในบานหน้าต่างตัวอย่าง ไม่จำเป็นต้องติดตั้ง Office วิดีโอและ PDF ก็แสดงภาพขนาดย่อด้วย
 
 แถบงานและเดสก์ท็อป
 เปิดใช้แถบงาน KillerShell ที่มีตัวอย่างหน้าต่างแบบสด พื้นที่แจ้งเตือน และเมนูของแอปทั้งหมดในพีซี บนจอภาพแต่ละจอที่เลือก เดสก์ท็อป KillerShell ใช้แทนเดสก์ท็อปของ Windows ได้ด้วย ทั้งสองอย่างปิดอยู่จนกว่าจะเปิดใช้เอง
@@ -2397,7 +2397,7 @@ Ctrl+F12 เปิดบันทึกแอปพลิเคชัน ระ�
 ข้อมูลของแอปประมวลผลในเครื่อง ไม่มีการส่งข้อมูลการใช้งานหรืออัปโหลดอัตโนมัติ การตรวจหาอัปเดต การดาวน์โหลด และคุณลักษณะเครือข่ายที่เลือกใช้จะเชื่อมต่อกับภายนอก
 
 ธีมและสีเน้น
-14 ธีม 49 รูปลักษณ์ มืด สว่าง ดำ 98SE และ Trash Polka มีสีเน้นธีมละ 8 สี อีก 9 ธีมมีชุดสีตายตัว สลับได้ทันทีโดยไม่ต้องเริ่มใหม่ เมนูธีมเปิดหรือปิดเม็ดฟิล์มได้
+15 ธีม 57 รูปลักษณ์ มืด สว่าง ดำ 98SE Trash Polka และ Exposure มีสีเน้นธีมละ 8 สี อีก 9 ธีมมีชุดสีตายตัว สลับได้ทันทีโดยไม่ต้องเริ่มใหม่ เมนูธีมเปิดหรือปิดเม็ดฟิล์มได้
 
 สามสิบภาษา
 อินเทอร์เฟซแปลเป็นสามสิบภาษา (อังกฤษ สโลวีเนีย สเปน เยอรมัน ฝรั่งเศส ฮังการี อิตาลี ตุรกี เวียดนาม โปแลนด์ เช็ก ญี่ปุ่น จีนตัวเต็มและตัวย่อ เบงกาลี รัสเซีย คาซัค เกาหลี ยูเครน นอร์เวย์ (บุ๊กมอล) สวีเดน โปรตุเกสแบบบราซิล อาหรับ ฮีบรู เปอร์เซีย อูรดู ฮินดี อินโดนีเซีย ดัตช์ และไทย) สลับได้ทันทีจากแถบเครื่องมือ ภาษาอาหรับ ฮีบรู เปอร์เซีย และอูรดูจะเปลี่ยนทั้งอินเทอร์เฟซให้เรียงจากขวาไปซ้าย"
@@ -2411,14 +2411,14 @@ ProductFeatures6,Text,"Tabs and tiled panes: folders, searches, shells and files
 ProductFeatures7,Text,Export: HTML report or CSV,এক্সপোর্ট: HTML রিপোর্ট বা CSV,Export: HTML report nebo CSV,Export: HTML-Bericht oder CSV,Exportar: informe HTML o CSV,Export : rapport HTML ou CSV,Exportálás: HTML-jelentés vagy CSV,Esporta: report HTML o CSV,エクスポート：HTML レポートまたは CSV,Экспорт: HTML есебі немесе CSV,Eksport: HTML-rapport eller CSV,Eksport: raport HTML lub CSV,Exportar: relatório HTML ou CSV,Экспорт: HTML-отчёт или CSV,Dışa aktarma: HTML raporu veya CSV,Експорт: звіт HTML або CSV,Xuất: báo cáo HTML hoặc CSV,导出：HTML 报告或 CSV,匯出：HTML 報告或 CSV,Izvoz: poročilo HTML ali CSV,Export: HTML-rapport eller CSV,내보내기: HTML 보고서 또는 CSV,تصدير: تقرير HTML أو CSV,ייצוא: דוח HTML או CSV,برون‌بری: گزارش HTML یا CSV,برآمد: HTML رپورٹ یا CSV,निर्यात: HTML रिपोर्ट या CSV,Ekspor: laporan HTML atau CSV,Exporteren: HTML-rapport of CSV,ส่งออก: รายงาน HTML หรือ CSV
 ProductFeatures8,Text,"Processes: F9, with services and live CPU/RAM","প্রসেস: F9, সার্ভিস ও লাইভ CPU/RAM সহ","Procesy: F9, se službami a živým CPU/RAM","Prozesse: F9, mit Diensten und Live-CPU/RAM","Procesos: F9, con servicios y CPU/RAM en vivo","Processus : F9, avec services et CPU/RAM en direct","Folyamatok: F9, szolgáltatásokkal és élő CPU/RAM-mal","Processi: F9, con servizi e CPU/RAM in tempo reale",プロセス：F9 で、サービスとライブな CPU/RAM 付き,"Процестер: F9, қызметтермен және тірі CPU/RAM көрсеткішімен","Prosesser: F9, med tjenester og levende CPU/RAM","Procesy: F9, z usługami i CPU/RAM na żywo","Processos: F9, com serviços e CPU/RAM ao vivo","Процессы: F9, со службами и живыми CPU/RAM","İşlemler: F9, hizmetler ve canlı CPU/RAM ile","Процеси: F9, зі службами та живим CPU/RAM","Tiến trình: F9, kèm dịch vụ và CPU/RAM trực tiếp",进程：按 F9，含服务和实时 CPU/RAM,處理程序：按 F9，含服務和即時 CPU/RAM,"Procesi: F9, s storitvami in sprotnimi podatki CPU/RAM","Processer: F9, med tjänster och live-CPU/RAM","프로세스: F9, 서비스와 실시간 CPU/RAM",العمليات: F9، مع الخدمات واستخدام المعالج والذاكرة مباشرة,"תהליכים: F9, עם שירותים ומעבד וזיכרון בזמן אמת",فرایندها: F9، همراه با سرویس‌ها و CPU/RAM زنده,پروسیسز: F9، سروسز اور لائیو CPU/RAM کے ساتھ,"प्रोसेस: F9, सेवाओं और लाइव CPU/RAM के साथ","Proses: F9, dengan layanan dan CPU/RAM langsung","Processen: F9, met services en live CPU en RAM",กระบวนการ: F9 พร้อมบริการและ CPU/RAM แบบสด
 ProductFeatures9,Text,"Registry: Ctrl+F11, lazy-loaded tree with search","রেজিস্ট্রি: Ctrl+F11, সার্চসহ প্রয়োজনমতো লোড হওয়া ট্রি","Registr: Ctrl+F11, líně načítaný strom s hledáním","Registry: Ctrl+F11, verzögert geladener Baum mit Suche","Registro: Ctrl+F11, árbol de carga diferida con búsqueda","Registre : Ctrl+F11, arborescence chargée à la demande avec recherche","Rendszerleíró adatbázis: Ctrl+F11, lustán betöltött fa kereséssel","Registro: Ctrl+F11, albero a caricamento pigro con ricerca",レジストリ：Ctrl+F11 で、検索付きの遅延読み込みツリー,"Тізілім: Ctrl+F11, іздеуі бар кешіктіріп жүктелетін ағаш","Register: Ctrl+F11, tre med lat innlasting og søk","Rejestr: Ctrl+F11, leniwie ładowane drzewo z wyszukiwaniem","Registro: Ctrl+F11, árvore com carregamento sob demanda e pesquisa","Реестр: Ctrl+F11, лениво загружаемое дерево с поиском","Kayıt defteri: Ctrl+F11, aramalı ve gerektikçe yüklenen ağaç","Реєстр: Ctrl+F11, дерево з поступовим завантаженням і пошуком","Registry: Ctrl+F11, cây tải theo nhu cầu có chức năng tìm kiếm",注册表：按 Ctrl+F11，按需加载的树，带搜索,登錄檔：按 Ctrl+F11，依需載入的樹，附搜尋,"Register: Ctrl+F11, sproti naloženo drevo z iskanjem","Register: Ctrl+F11, trädvy som läses in vid behov, med sökning","레지스트리: Ctrl+F11, 검색이 있는 지연 로드 트리",السجل: Ctrl+F11، شجرة تُحمَّل عند الطلب مع بحث,"רישום: Ctrl+F11, עץ נטען לפי דרישה עם חיפוש",رجیستری: Ctrl+F11، درخت بارگذاری تنبل با جست‌وجو,رجسٹری: Ctrl+F11، تلاش کے ساتھ ضرورت پر لوڈ ہونے والا ٹری,"रजिस्ट्री: Ctrl+F11, खोज वाला लेज़ी-लोडेड ट्री","Registry: Ctrl+F11, pohon dimuat bertahap dengan pencarian","Register: Ctrl+F11, structuur die per tak laadt, met zoeken",รีจิสทรี: Ctrl+F11 โครงสร้างที่โหลดเมื่อเปิดดู พร้อมการค้นหา
-ProductFeatures10,Text,"Storage: Shift+F4, a treemap of where the space went","স্টোরেজ: Shift+F4, জায়গা কোথায় গেল তার ট্রিম্যাপ","Úložiště: Shift+F4, stromová mapa toho, kam zmizelo místo","Speicher: Shift+F4, eine Treemap, die zeigt, wo der Platz geblieben ist","Almacenamiento: Shift+F4, un treemap de dónde se fue el espacio","Stockage : Shift+F4, un treemap de l'endroit où est passé l'espace","Tárhely: Shift+F4, fatérkép arról, hová került a hely","Spazio: Shift+F4, una treemap di dove è finito lo spazio",ストレージ：Shift+F4 で、容量の行き先をツリーマップ表示,"Жинақтауыш: Shift+F4, орынның қайда кеткенін көрсететін карта","Lagring: Shift+F4, et trekart over hvor plassen gikk","Pamięć masowa: Shift+F4, mapa drzewa pokazująca, gdzie zniknęło miejsce","Armazenamento: Shift+F4, um treemap de onde o espaço foi parar","Хранилище: Shift+F4, карта того, куда ушло место","Depolama: Shift+F4, alanın nereye gittiğini gösteren ağaç haritası","Сховище: Shift+F4, карта того, куди поділося місце","Lưu trữ: Shift+F4, sơ đồ cây thể hiện dung lượng đã được dùng ở đâu",存储：按 Shift+F4，用树状图看空间去哪了,儲存空間：按 Shift+F4，用樹狀圖看空間去哪了,"Shramba: Shift+F4, drevesni zemljevid porabe prostora","Lagring: Shift+F4, en trädkarta över vart utrymmet tog vägen","저장 공간: Shift+F4, 공간이 어디로 갔는지 보여 주는 트리맵",التخزين: Shift+F4، خريطة شجرية لأين ذهبت المساحة,"אחסון: Shift+F4, מפת עץ של לאן נעלם המקום",ذخیره‌سازی: Shift+F4، نقشه درختی از جایی که فضا رفته است,اسٹوریج: Shift+F4، جگہ کہاں گئی اس کا ٹری میپ,"स्टोरेज: Shift+F4, ट्रीमैप में देखें जगह कहाँ गई","Penyimpanan: Shift+F4, treemap ke mana ruang terpakai","Opslag: Shift+F4, een treemap van waar de ruimte is gebleven",ที่เก็บข้อมูล: Shift+F4 ทรีแมปที่แสดงว่าพื้นที่หายไปไหน
-ProductFeatures11,Text,"Themes: 14 themes, 8 accents on five themes (49 looks)","থিম: 14টি থিম, পাঁচটি থিমে 8টি অ্যাকসেন্ট (49টি রূপ)","Motivy: 14 motivů, 8 akcentů u pěti motivů (49 vzhledů)","Themes: 14 Themes, 8 Akzente bei fünf Themes (49 Varianten)","Temas: 14 temas, 8 acentos en cinco temas (49 apariencias)","Thèmes : 14 thèmes, 8 accents sur cinq thèmes (49 apparences)","Témák: 14 téma, 8 kiemelőszín öt témán (49 megjelenés)","Temi: 14 temi, 8 accenti su cinque temi (49 aspetti)",テーマ：14 種、5 つのテーマに 8 色のアクセント (49 通りの外観),"Тақырыптар: 14 тақырып, бес тақырыпта 8 екпін (49 көрініс)","Temaer: 14 temaer, 8 aksenter på fem temaer (49 uttrykk)","Motywy: 14 motywów, 8 akcentów w pięciu motywach (49 wyglądów)","Temas: 14 temas, 8 destaques em cinco temas (49 visuais)","Темы: 14 тем, 8 акцентов у пяти тем (49 вариантов)","Temalar: 14 tema, beş temada 8 vurgu rengi (49 görünüm)","Теми: 14 тем, 8 акцентів у п'яти тем (49 виглядів)","Giao diện: 14 giao diện, 8 màu nhấn trên năm giao diện (49 kiểu)",主题：14 套主题，其中五套有 8 种强调色（49 种外观）,主題：14 套主題，其中五套有 8 種強調色（49 種外觀）,"Teme: 14 tem, 8 poudarkov pri petih temah (49 videzov)","Teman: 14 teman, 8 accenter på fem teman (49 utseenden)","테마: 14가지 테마, 다섯 가지 테마에 강조 색 8가지 (49가지 모습)",السمات: 14 سمة، و8 ألوان تمييز لخمس سمات (49 مظهرًا),"ערכות נושא: 14 ערכות, 8 צבעי הדגשה בחמש מהן (49 מראות)",زمینه‌ها: 14 زمینه، 8 رنگ تأکید روی پنج زمینه (49 ظاهر),تھیمز: 14 تھیمز، پانچ تھیمز پر 8 نمایاں رنگ (49 انداز),"थीम: 14 थीम, पाँच पर 8 एक्सेंट (49 रूप)","Tema: 14 tema, 8 aksen pada lima tema (49 tampilan)","Thema's: 14 thema's, 8 accenten op vijf thema's (49 uiterlijken)",ธีม: 14 ธีม สีเน้น 8 สีในห้าธีม (49 รูปลักษณ์)
+ProductFeatures10,Text,"Storage: Shift+F3, a treemap of where the space went","স্টোরেজ: Shift+F3, জায়গা কোথায় গেল তার ট্রিম্যাপ","Úložiště: Shift+F3, stromová mapa toho, kam zmizelo místo","Speicher: Shift+F3, eine Treemap, die zeigt, wo der Platz geblieben ist","Almacenamiento: Shift+F3, un treemap de dónde se fue el espacio","Stockage : Shift+F3, un treemap de l'endroit où est passé l'espace","Tárhely: Shift+F3, fatérkép arról, hová került a hely","Spazio: Shift+F3, una treemap di dove è finito lo spazio",ストレージ：Shift+F3 で、容量の行き先をツリーマップ表示,"Жинақтауыш: Shift+F3, орынның қайда кеткенін көрсететін карта","Lagring: Shift+F3, et trekart over hvor plassen gikk","Pamięć masowa: Shift+F3, mapa drzewa pokazująca, gdzie zniknęło miejsce","Armazenamento: Shift+F3, um treemap de onde o espaço foi parar","Хранилище: Shift+F3, карта того, куда ушло место","Depolama: Shift+F3, alanın nereye gittiğini gösteren ağaç haritası","Сховище: Shift+F3, карта того, куди поділося місце","Lưu trữ: Shift+F3, sơ đồ cây thể hiện dung lượng đã được dùng ở đâu",存储：按 Shift+F3，用树状图看空间去哪了,儲存空間：按 Shift+F3，用樹狀圖看空間去哪了,"Shramba: Shift+F3, drevesni zemljevid porabe prostora","Lagring: Shift+F3, en trädkarta över vart utrymmet tog vägen","저장 공간: Shift+F3, 공간이 어디로 갔는지 보여 주는 트리맵",التخزين: Shift+F3، خريطة شجرية لأين ذهبت المساحة,"אחסון: Shift+F3, מפת עץ של לאן נעלם המקום",ذخیره‌سازی: Shift+F3، نقشه درختی از جایی که فضا رفته است,اسٹوریج: Shift+F3، جگہ کہاں گئی اس کا ٹری میپ,"स्टोरेज: Shift+F3, ट्रीमैप में देखें जगह कहाँ गई","Penyimpanan: Shift+F3, treemap ke mana ruang terpakai","Opslag: Shift+F3, een treemap van waar de ruimte is gebleven",ที่เก็บข้อมูล: Shift+F3 ทรีแมปที่แสดงว่าพื้นที่หายไปไหน
+ProductFeatures11,Text,"Themes: 15 themes, 8 accents on six themes (57 looks)","থিম: 15টি থিম, ছয়টি থিমে 8টি অ্যাকসেন্ট (57টি রূপ)","Motivy: 15 motivů, 8 akcentů u šesti motivů (57 vzhledů)","Themes: 15 Themes, 8 Akzente bei sechs Themes (57 Varianten)","Temas: 15 temas, 8 acentos en seis temas (57 apariencias)","Thèmes : 15 thèmes, 8 accents sur six thèmes (57 apparences)","Témák: 15 téma, 8 kiemelőszín hat témán (57 megjelenés)","Temi: 15 temi, 8 accenti su sei temi (57 aspetti)",テーマ：15 種、6 つのテーマに 8 色のアクセント (57 通りの外観),"Тақырыптар: 15 тақырып, алты тақырыпта 8 екпін (57 көрініс)","Temaer: 15 temaer, 8 aksenter på seks temaer (57 uttrykk)","Motywy: 15 motywów, 8 akcentów w sześciu motywach (57 wyglądów)","Temas: 15 temas, 8 destaques em seis temas (57 visuais)","Темы: 15 тем, 8 акцентов у шести тем (57 вариантов)","Temalar: 15 tema, altı temada 8 vurgu rengi (57 görünüm)","Теми: 15 тем, 8 акцентів у шести тем (57 виглядів)","Giao diện: 15 giao diện, 8 màu nhấn trên sáu giao diện (57 kiểu)",主题：15 套主题，其中六套有 8 种强调色（57 种外观）,主題：15 套主題，其中六套有 8 種強調色（57 種外觀）,"Teme: 15 tem, 8 poudarkov pri šestih temah (57 videzov)","Teman: 15 teman, 8 accenter på sex teman (57 utseenden)","테마: 15가지 테마, 여섯 가지 테마에 강조 색 8가지 (57가지 모습)",السمات: 15 سمة، و8 ألوان تمييز لست سمات (57 مظهرًا),"ערכות נושא: 15 ערכות, 8 צבעי הדגשה בשש מהן (57 מראות)",زمینه‌ها: 15 زمینه، 8 رنگ تأکید روی شش زمینه (57 ظاهر),تھیمز: 15 تھیمز، چھ تھیمز پر 8 نمایاں رنگ (57 انداز),"थीम: 15 थीम, छह पर 8 एक्सेंट (57 रूप)","Tema: 15 tema, 8 aksen pada enam tema (57 tampilan)","Thema's: 15 thema's, 8 accenten op zes thema's (57 uiterlijken)",ธีม: 15 ธีม สีเน้น 8 สีในหกธีม (57 รูปลักษณ์)
 ProductFeatures12,Text,"Taskbar and desktop: optional, with a menu of every app on the PC","টাস্কবার ও ডেস্কটপ: ঐচ্ছিক, পিসির সব অ্যাপের মেনুসহ","Hlavní panel a plocha: volitelné, s nabídkou všech aplikací v počítači","Taskleiste und Desktop: optional, mit einem Menü aller Apps auf dem PC","Barra de tareas y escritorio: opcionales, con un menú de todas las aplicaciones del PC","Barre des tâches et bureau : facultatifs, avec un menu de toutes les applications du PC","Tálca és asztal: opcionális, a számítógép összes alkalmazását tartalmazó menüvel","Barra delle applicazioni e desktop: facoltativi, con un menu di tutte le app del PC","タスク バーとデスクトップ：オプションで、PC のすべてのアプリのメニュー付き","Тапсырмалар тақтасы және жұмыс үстелі: қосымша, компьютердегі барлық қолданбаның мәзірімен","Oppgavelinje og skrivebord: valgfritt, med en meny med alle appene på PC-en","Pasek zadań i pulpit: opcjonalne, z menu wszystkich aplikacji na komputerze","Barra de tarefas e área de trabalho: opcionais, com um menu de todos os aplicativos do PC","Панель задач и рабочий стол: по желанию, с меню всех приложений компьютера","Görev çubuğu ve masaüstü: isteğe bağlı, bilgisayardaki tüm uygulamaların menüsüyle","Панель завдань і робочий стіл: за бажанням, з меню всіх програм комп'ютера","Thanh tác vụ và màn hình nền: tùy chọn, kèm menu gồm mọi ứng dụng trên PC","任务栏与桌面：可选，带有列出电脑上所有应用的菜单","工作列與桌面：選用，附有列出電腦上所有應用程式的選單","Opravilna vrstica in namizje: izbirno, z menijem vseh programov v računalniku","Aktivitetsfält och skrivbord: valfritt, med en meny med alla appar på datorn","작업 표시줄과 바탕 화면: 선택 사항, PC의 모든 앱이 있는 메뉴 포함","شريط المهام وسطح المكتب: اختياريان، مع قائمة بكل التطبيقات على الكمبيوتر","שורת המשימות ושולחן העבודה: אופציונליים, עם תפריט של כל היישומים במחשב","نوار وظیفه و میز کار: اختیاری، همراه با منویی از همه برنامه‌های رایانه","ٹاسک بار اور ڈیسک ٹاپ: اختیاری، کمپیوٹر کی ہر ایپ کے مینو کے ساتھ","टास्कबार और डेस्कटॉप: वैकल्पिक, पीसी के हर ऐप के मेनू के साथ","Bilah tugas dan desktop: opsional, dengan menu semua aplikasi di PC","Taakbalk en bureaublad: optioneel, met een menu van alle apps op de pc",แถบงานและเดสก์ท็อป: เลือกเปิดได้ พร้อมเมนูของแอปทั้งหมดในพีซี
 ProductFeatures13,Text,"Previews: read PDF, Word, Excel and text files without opening them","প্রিভিউ: PDF, Word, Excel ও টেক্সট ফাইল না খুলেই পড়ুন","Náhledy: čtení souborů PDF, Word, Excel a textových bez otevření","Vorschau: PDF-, Word-, Excel- und Textdateien lesen, ohne sie zu öffnen","Vistas previas: lee archivos PDF, Word, Excel y de texto sin abrirlos","Aperçus : lisez les fichiers PDF, Word, Excel et texte sans les ouvrir","Előnézetek: PDF-, Word-, Excel- és szövegfájlok olvasása megnyitás nélkül","Anteprime: leggi file PDF, Word, Excel e di testo senza aprirli","プレビュー：PDF、Word、Excel、テキスト ファイルを開かずに読める","Алдын ала қарау: PDF, Word, Excel және мәтін файлдарын ашпай оқу","Forhåndsvisning: les PDF-, Word-, Excel- og tekstfiler uten å åpne dem","Podglądy: czytaj pliki PDF, Word, Excel i tekstowe bez otwierania","Visualizações: leia arquivos PDF, Word, Excel e de texto sem abri-los","Просмотр: чтение файлов PDF, Word, Excel и текстовых без открытия","Önizlemeler: PDF, Word, Excel ve metin dosyalarını açmadan okuyun","Перегляд: читання файлів PDF, Word, Excel і текстових без відкриття","Xem trước: đọc tệp PDF, Word, Excel và văn bản mà không cần mở","预览：无需打开即可阅读 PDF、Word、Excel 和文本文件","預覽：不必開啟即可閱讀 PDF、Word、Excel 和文字檔","Predogledi: branje datotek PDF, Word, Excel in besedilnih datotek brez odpiranja","Förhandsvisningar: läs PDF-, Word-, Excel- och textfiler utan att öppna dem","미리 보기: PDF, Word, Excel, 텍스트 파일을 열지 않고 읽기","المعاينات: اقرأ ملفات PDF وWord وExcel والملفات النصية دون فتحها","תצוגות מקדימות: קריאת קובצי PDF, Word, Excel וטקסט בלי לפתוח אותם","پیش‌نمایش‌ها: خواندن فایل‌های PDF، Word، Excel و متنی بدون باز کردن آن‌ها","پیش منظر: PDF، Word، Excel اور ٹیکسٹ فائلیں کھولے بغیر پڑھیں","पूर्वावलोकन: PDF, Word, Excel और टेक्स्ट फ़ाइलें बिना खोले पढ़ें","Pratinjau: baca file PDF, Word, Excel, dan teks tanpa membukanya","Voorbeelden: lees PDF-, Word-, Excel- en tekstbestanden zonder ze te openen","ตัวอย่าง: อ่านไฟล์ PDF, Word, Excel และไฟล์ข้อความโดยไม่ต้องเปิด"
 ProductFeatures14,Text,"PC Settings: monitors, sound, power, background and time zone","পিসি সেটিংস: মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল","Nastavení počítače: monitory, zvuk, napájení, pozadí a časové pásmo","PC-Einstellungen: Monitore, Ton, Energie, Hintergrund und Zeitzone","Configuración del PC: monitores, sonido, energía, fondo y zona horaria","Paramètres du PC : écrans, son, alimentation, fond d'écran et fuseau horaire","Számítógép beállításai: monitorok, hang, energiaellátás, háttér és időzóna","Impostazioni PC: monitor, audio, alimentazione, sfondo e fuso orario","PC の設定：モニター、サウンド、電源、背景、タイム ゾーン","Компьютер параметрлері: мониторлар, дыбыс, қуат, фон және уақыт белдеуі","PC-innstillinger: skjermer, lyd, strøm, bakgrunn og tidssone","Ustawienia komputera: monitory, dźwięk, zasilanie, tło i strefa czasowa","Configurações do PC: monitores, som, energia, plano de fundo e fuso horário","Параметры компьютера: мониторы, звук, питание, фон и часовой пояс","Bilgisayar Ayarları: monitörler, ses, güç, arka plan ve saat dilimi","Налаштування комп'ютера: монітори, звук, живлення, тло та часовий пояс","Cài đặt PC: màn hình, âm thanh, nguồn, hình nền và múi giờ","电脑设置：显示器、声音、电源、背景和时区","電腦設定：顯示器、音效、電源、背景和時區","Nastavitve računalnika: zasloni, zvok, napajanje, ozadje in časovni pas","Datorinställningar: skärmar, ljud, ström, bakgrund och tidszon","PC 설정: 모니터, 소리, 전원, 배경, 표준 시간대","إعدادات الكمبيوتر: الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية","הגדרות המחשב: צגים, קול, חשמל, רקע ואזור זמן","تنظیمات رایانه: نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی","کمپیوٹر کی ترتیبات: مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون","पीसी सेटिंग्स: मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र","Pengaturan PC: monitor, suara, daya, latar belakang, dan zona waktu","Pc-instellingen: beeldschermen, geluid, energie, achtergrond en tijdzone",การตั้งค่าพีซี: จอภาพ เสียง พลังงาน พื้นหลัง และเขตเวลา
-ProductFeatures15,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,
-ProductFeatures16,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,
-ProductFeatures17,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,
+ProductFeatures15,Text,"Remote connections: your PCs and servers in one list, by Remote Desktop or SSH","রিমোট সংযোগ: আপনার পিসি ও সার্ভার এক তালিকায়, রিমোট ডেস্কটপ বা SSH দিয়ে","Vzdálená připojení: vaše počítače a servery v jednom seznamu, přes Vzdálenou plochu nebo SSH","Remoteverbindungen: deine PCs und Server in einer Liste, per Remotedesktop oder SSH","Conexiones remotas: tus PC y servidores en una sola lista, por Escritorio remoto o SSH","Connexions à distance : vos PC et serveurs dans une seule liste, par Bureau à distance ou SSH","Távoli kapcsolatok: számítógépei és kiszolgálói egy listában, távoli asztallal vagy SSH-val","Connessioni remote: i tuoi PC e server in un unico elenco, con Desktop remoto o SSH","リモート接続：PC とサーバーを 1 つの一覧にまとめ、リモート デスクトップか SSH で接続","Қашықтағы қосылымдар: компьютерлеріңіз бен серверлеріңіз бір тізімде, Қашықтағы жұмыс үстелі немесе SSH арқылы","Eksterne tilkoblinger: PC-ene og serverne dine i én liste, med Eksternt skrivebord eller SSH","Połączenia zdalne: komputery i serwery na jednej liście, przez Pulpit zdalny lub SSH","Conexões remotas: seus PCs e servidores em uma única lista, por Área de Trabalho Remota ou SSH","Удалённые подключения: ваши компьютеры и серверы в одном списке, через удалённый рабочий стол или SSH","Uzak bağlantılar: bilgisayarlarınız ve sunucularınız tek listede, Uzak Masaüstü veya SSH ile","Віддалені підключення: ваші комп'ютери та сервери в одному списку, через віддалений робочий стіл або SSH","Kết nối từ xa: PC và máy chủ của bạn trong một danh sách, qua Remote Desktop hoặc SSH","远程连接：电脑和服务器都在一个列表中，通过远程桌面或 SSH 连接","遠端連線：電腦和伺服器都在一份清單中，透過遠端桌面或 SSH 連線","Oddaljene povezave: vaši računalniki in strežniki na enem seznamu, prek oddaljenega namizja ali SSH","Fjärranslutningar: dina datorer och servrar i en lista, via Fjärrskrivbord eller SSH","원격 연결: PC와 서버를 한 목록에 모아 원격 데스크톱이나 SSH로 연결","الاتصالات البعيدة: أجهزتك وخوادمك في قائمة واحدة، عبر سطح المكتب البعيد أو SSH","חיבורים מרוחקים: המחשבים והשרתים שלך ברשימה אחת, בשולחן עבודה מרוחק או ב-SSH","اتصال‌های راه دور: رایانه‌ها و سرورهای شما در یک فهرست، با Remote Desktop یا SSH","ریموٹ کنکشنز: آپ کے کمپیوٹر اور سرورز ایک فہرست میں، ریموٹ ڈیسک ٹاپ یا SSH سے","रिमोट कनेक्शन: आपके पीसी और सर्वर एक सूची में, रिमोट डेस्कटॉप या SSH से","Koneksi jarak jauh: PC dan server Anda dalam satu daftar, lewat Remote Desktop atau SSH","Externe verbindingen: je pc's en servers in één lijst, via Extern bureaublad of SSH","การเชื่อมต่อระยะไกล: พีซีและเซิร์ฟเวอร์ของคุณในรายการเดียว ผ่านเดสก์ท็อประยะไกลหรือ SSH"
+ProductFeatures16,Text,"Clipboard history: copied text, pictures and files, searchable and encrypted","ক্লিপবোর্ডের ইতিহাস: কপি করা টেক্সট, ছবি ও ফাইল, খোঁজা যায় এবং এনক্রিপ্ট করা","Historie schránky: zkopírovaný text, obrázky a soubory, s hledáním a šifrováním","Zwischenablageverlauf: kopierte Texte, Bilder und Dateien, durchsuchbar und verschlüsselt","Historial del portapapeles: textos, imágenes y archivos copiados, con búsqueda y cifrado","Historique du presse-papiers : textes, images et fichiers copiés, avec recherche et chiffrement","Vágólapelőzmények: a másolt szövegek, képek és fájlok, kereshetően és titkosítva","Cronologia degli appunti: testi, immagini e file copiati, con ricerca e crittografia","クリップボードの履歴：コピーしたテキスト、画像、ファイルを暗号化して保存し、検索可能","Алмасу буферінің журналы: көшірілген мәтін, суреттер және файлдар, іздеуі бар және шифрланған","Utklippslogg: kopiert tekst, bilder og filer, søkbart og kryptert","Historia schowka: skopiowane teksty, obrazy i pliki, z wyszukiwaniem i szyfrowaniem","Histórico da área de transferência: textos, imagens e arquivos copiados, com pesquisa e criptografia","Журнал буфера обмена: скопированные тексты, изображения и файлы, с поиском и шифрованием","Pano geçmişi: kopyalanan metinler, resimler ve dosyalar, aranabilir ve şifreli","Журнал буфера обміну: скопійовані тексти, зображення та файли, з пошуком і шифруванням","Lịch sử bảng tạm: văn bản, hình ảnh và tệp đã sao chép, tìm kiếm được và được mã hóa","剪贴板历史记录：复制过的文本、图片和文件，可搜索并加密保存","剪貼簿歷程記錄：複製過的文字、圖片和檔案，可搜尋並加密儲存","Zgodovina odložišča: kopirano besedilo, slike in datoteke, z iskanjem in šifriranjem","Urklippshistorik: kopierad text, bilder och filer, sökbart och krypterat","클립보드 기록: 복사한 텍스트, 사진, 파일을 암호화해 보관하고 검색","سجل الحافظة: النصوص والصور والملفات المنسوخة، مع البحث والتشفير","היסטוריית הלוח: טקסט, תמונות וקבצים שהועתקו, עם חיפוש והצפנה","تاریخچه کلیپ‌بورد: متن‌ها، تصویرها و فایل‌های کپی‌شده، با جست‌وجو و رمزگذاری","کلپ بورڈ کی سرگزشت: کاپی کیا گیا متن، تصاویر اور فائلیں، تلاش کے ساتھ اور انکرپٹڈ","क्लिपबोर्ड इतिहास: कॉपी किया गया टेक्स्ट, चित्र और फ़ाइलें, खोज के साथ और एन्क्रिप्टेड","Riwayat papan klip: teks, gambar, dan file yang disalin, dapat dicari dan terenkripsi","Klembordgeschiedenis: gekopieerde tekst, afbeeldingen en bestanden, doorzoekbaar en versleuteld","ประวัติคลิปบอร์ด: ข้อความ รูปภาพ และไฟล์ที่คัดลอก ค้นหาได้และเข้ารหัสไว้"
+ProductFeatures17,Text,"Folder sizes: in the file list and the preview pane","ফোল্ডারের আকার: ফাইলের তালিকায় ও প্রিভিউ প্যানে","Velikosti složek: v seznamu souborů a v panelu náhledu","Ordnergrößen: in der Dateiliste und im Vorschaubereich","Tamaño de las carpetas: en la lista de archivos y en el panel de vista previa","Taille des dossiers : dans la liste des fichiers et dans le volet d'aperçu","Mappaméretek: a fájllistában és az előnézeti panelen","Dimensioni delle cartelle: nell'elenco dei file e nel riquadro di anteprima","フォルダーのサイズ：ファイル一覧とプレビュー ペインに表示","Қалта өлшемдері: файлдар тізімінде және алдын ала қарау тақтасында","Mappestørrelser: i fillisten og i forhåndsvisningsruten","Rozmiary folderów: na liście plików i w panelu podglądu","Tamanho das pastas: na lista de arquivos e no painel de visualização","Размеры папок: в списке файлов и в панели предпросмотра","Klasör boyutları: dosya listesinde ve önizleme bölmesinde","Розміри папок: у списку файлів і в панелі попереднього перегляду","Kích thước thư mục: trong danh sách tệp và ngăn xem trước","文件夹大小：显示在文件列表和预览窗格中","資料夾大小：顯示在檔案清單和預覽窗格中","Velikosti map: na seznamu datotek in v podoknu za predogled","Mappstorlekar: i fillistan och i förhandsgranskningspanelen","폴더 크기: 파일 목록과 미리 보기 창에 표시","أحجام المجلدات: في قائمة الملفات وفي جزء المعاينة","גודלי תיקיות: ברשימת הקבצים ובחלונית התצוגה המקדימה","اندازهٔ پوشه‌ها: در فهرست فایل‌ها و در قاب پیش‌نمایش","فولڈر کے سائز: فائلوں کی فہرست اور پیش منظر پین میں","फ़ोल्डर के आकार: फ़ाइलों की सूची और पूर्वावलोकन पैन में","Ukuran folder: di daftar file dan di panel pratinjau","Mapgroottes: in de bestandslijst en in het Voorbeeldvenster","ขนาดโฟลเดอร์: ในรายการไฟล์และในบานหน้าต่างตัวอย่าง"
 ProductFeatures18,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,
 ProductFeatures19,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,
 ProductFeatures20,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,,,

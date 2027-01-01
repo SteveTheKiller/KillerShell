@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.0] - Unreleased
 
-1.9.0 gives KillerShell a new look with new icons, shows folder sizes, and reworks the keyboard shortcuts and the storage map.
+1.9.0 gives KillerShell a new look with new icons, adds folder sizes and the Exposure theme, and reworks the keyboard shortcuts.
 
 ### Fixed
 - Renaming a file to a name that's taken asks whether to replace the other file.
@@ -14,30 +14,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
 - The command line lists the event log even when an entry's program is no longer installed.
-- A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
 - The language and theme menus scroll in a low window, so the last ones can be reached.
+- A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - A window that opens maximized shows the Restore button right away.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it.
 - Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer.
 
 ### Changed
-- KillerShell has a new look with new icons in every theme but 98SE. Buttons, tabs, menus and icons look cut from paper, corners are square, and headings and the open tab stand on a marker stroke.
-- The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list, or for a keyboard whose keys say what they do in a word or two.
-- Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and F3 with nothing selected searches the open folder.
+- KillerShell has a new look with new icons in every theme but 98SE. Buttons, tabs, menus and icons look cut from paper, corners are square, lists have striped rows, and headings and the open tab stand on a marker stroke.
+- The keyboard shortcuts were reworked so each key has one job. Esc no longer closes the window, Ctrl+S saves results, Performance is Shift+F9 and the Storage Analyzer Shift+F3. F1 shows them all, as a list or on a keyboard with a name on each key.
 - The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
 - The icons beside the folder tree and the taskbar's clock are larger and easier to press. A click in the free space above the folder tree's icons opens or closes the tree, and a right-click there has three sizes.
 - Taskbar previews show only the windows' pictures and fade in and out. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size again, the sections at their side fold, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
-- The preview pane has that name everywhere.
+- The details pane is called the preview pane everywhere.
 
 ### Added
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
-- Exposure, a new theme that looks like a damaged strip of film.
-- Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
-- Ctrl+Shift+T reopens the last closed tab, and Ctrl+Alt with an arrow key goes to the pane on that side.
-- Keys shared with the other Killer apps: Alt+Shift+K for the theme, Alt+Shift+J for the language, Shift+F12 for the release notes, Ctrl+Shift+Z for redo, and Ctrl+Q to exit unless you're in a terminal.
+- Exposure, a new theme that looks like a damaged strip of film, has eight accent colors that tint the whole window.
+- New keys undo and redo file changes (Ctrl+Z and Ctrl+Y), reopen the last closed tab (Ctrl+Shift+T), and go to the pane on that side (Ctrl+Alt with an arrow key).
+- Keys shared with the other Killer apps open the theme (Alt+Shift+K), the language (Alt+Shift+J) and the release notes (Shift+F12). Ctrl+Q exits unless you're in a terminal.
 - Dutch and Thai, which makes thirty languages.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 
