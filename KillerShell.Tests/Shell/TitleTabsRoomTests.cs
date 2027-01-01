@@ -43,7 +43,8 @@ public static class TitleTabsRoomScenario
             window.ApplyAppScale(zoom);
             PaneTiling.Settle(window);
             Assert.Equal(zoom < 1.5, window.TabsInTitleBar);
-            Rect title = Place((FrameworkElement)window.CaptionPanel.Parent), buttons = Place(window.CaptionPanel);
+            // The window buttons fill the title bar, and the rest of its row can be lower.
+            Rect title = Rect.Union(Place((FrameworkElement)window.CaptionPanel.Parent), Place(window.CaptionPanel)), buttons = Place(window.CaptionPanel);
             foreach (var pane in new[] { first, second, third })
             {
                 Rect strip = Place(pane.TabBar), page = Place(pane.ResultsPane);

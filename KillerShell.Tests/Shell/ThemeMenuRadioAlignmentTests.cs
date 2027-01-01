@@ -56,6 +56,7 @@ public static class ThemeMenuRadioAlignmentScenario
         menu.Resources["DimTextBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
         menu.Resources["PaneBevelDarkBrush"] = menu.Resources["DimTextBrush"];
         menu.Resources["PaneBevelLightBrush"] = menu.Resources["DimTextBrush"];
+        menu.Resources["EmptyBoxEdgeBrush"] = menu.Resources["DimTextBrush"];   // the ring beside cut paper
         menu.Resources["TextBrush"] = new SolidColorBrush(Color.FromRgb(0, 0, 255));
         menu.Resources["RadioWellBrush"] = Brushes.Transparent;
         menu.Resources["MenuBackgroundBrush"] = Brushes.White;
@@ -88,7 +89,7 @@ public static class ThemeMenuRadioAlignmentScenario
         {
             row.Content = content;
             if (row.IsChecked == true) continue;   // the checked ring and label share PrimaryBrush
-            var ring = (FrameworkElement)row.Template.FindName("ring", row);
+            var ring = row.Template.FindName("edge", row) is FrameworkElement { IsVisible: true } cut ? cut : (FrameworkElement)row.Template.FindName("ring", row);
             Rect ringBox = Shown(ring);
             Rect rowBox = Shown(row);
             var ringRows = Rows(px, w, h, ringBox.Left, ringBox.Right, rowBox.Top, rowBox.Bottom, red: true);
@@ -109,6 +110,7 @@ public static class ThemeMenuRadioAlignmentScenario
         menu.Resources.Remove("DimTextBrush");
         menu.Resources.Remove("PaneBevelDarkBrush");
         menu.Resources.Remove("PaneBevelLightBrush");
+        menu.Resources.Remove("EmptyBoxEdgeBrush");
         menu.Resources.Remove("TextBrush");
         menu.Resources.Remove("RadioWellBrush");
         menu.Resources.Remove("MenuBackgroundBrush");

@@ -110,9 +110,8 @@ public static class PaneLocalizationScenario
         ShellWindowFixture.Click(window, "LangButton");
         var menu = (ContextMenu)window.FindName("LangMenu");
         // The columns sit in the language menu's gutter-free PanelMenuItem (Language.cs).
-        var columns = (StackPanel)((MenuItem)menu.Items[0]).Header;
-        var radio = columns.Children.OfType<StackPanel>().SelectMany(column => column.Children.OfType<RadioButton>())
-            .Single(button => Equals(button.Tag, locale.ToString()));
+        var columns = (Panel)((MenuItem)menu.Items[0]).Header;
+        var radio = columns.Children.OfType<RadioButton>().Single(button => Equals(button.Tag, locale.ToString()));
         radio.IsChecked = true;
         menu.IsOpen = false;
     }

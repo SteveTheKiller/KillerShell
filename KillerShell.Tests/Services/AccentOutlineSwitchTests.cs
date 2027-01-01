@@ -11,7 +11,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>
 /// Accent text already on screen turns dark, without an outline, when the theme changes to Light, and a heading gets its
-/// marker stroke (Controls/Marker.cs) and loses it when the theme changes away. The text sits in a real window, because
+/// marker stroke (Controls/Marker.cs) and loses it when the theme changes to 98SE, the one without strokes. The text sits in a real window, because
 /// a theme change only reaches the elements of the application's windows.
 /// </summary>
 [Trait("Category", "Window")]
@@ -29,7 +29,7 @@ public static class AccentOutlineSwitchScenario
         AccentShadow.Initialize();
         foreach (var accent in new[] { Accent.Yellow, Accent.Orange })
         {
-            Switch(app, Theme.Dark, Accent.Green);
+            Switch(app, Theme.SE98, Accent.Green);
             var panel = new StackPanel();
             var window = new Window { Width = 200, Height = 100, Left = -24000, Top = -24000, ShowActivated = false, ShowInTaskbar = false, Content = panel };
             var before = Add(panel);
@@ -38,15 +38,15 @@ public static class AccentOutlineSwitchScenario
             Assert.Null(before.Background);
 
             Switch(app, Theme.Light, accent);
-            Assert.Equal(Color.FromRgb(0x24, 0x23, 0x1C), ((SolidColorBrush)before.Foreground).Color);
+            Assert.Equal(Color.FromRgb(0x1A, 0x1A, 0x1A), ((SolidColorBrush)before.Foreground).Color);   // a stroke's letters have Light's text color
             var after = Add(panel);
             Settle(app);
             Assert.Null(before.Effect);
             Assert.True(after.Background != null, $"Light {accent}: a heading created after the switch has no stroke");
             Assert.True(before.Background != null, $"Light {accent}: a heading already on screen has no stroke");
 
-            Switch(app, Theme.Dark, Accent.Green);
-            Assert.True(before.Background == null, $"Light {accent}: the stroke stayed after switching back to Dark");
+            Switch(app, Theme.SE98, Accent.Green);
+            Assert.True(before.Background == null, $"Light {accent}: the stroke stayed after switching back to 98SE");
             window.Close();
         }
     }

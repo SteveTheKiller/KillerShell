@@ -54,9 +54,9 @@ public static class ShortWindowMenuScenario
                 Assert.True(card.ActualHeight < 500, $"{where}: the window has room for the whole menu.");
                 InSight(used, "the one in use");
 
-                // The bar is on the side the language ends on. 98SE's languages have lower rows and fit as they are.
+                // The bar is on the side the language ends on. The languages are in columns, and three of them fit as they are.
                 var view = MenuBarTabBlendScenario.Descendants<ScrollViewer>(menu).First();
-                Assert.True(view.ScrollableHeight > 0 || theme == Theme.SE98, where + ": nothing scrolls.");
+                Assert.True(view.ScrollableHeight > 0 || menu == window.LangMenu, where + ": nothing scrolls.");
                 if (view.ScrollableHeight > 0)
                 {
                     var bar = MenuBarTabBlendScenario.Descendants<ScrollBar>(menu).Single(one => one.Orientation == Orientation.Vertical && one.IsVisible);
