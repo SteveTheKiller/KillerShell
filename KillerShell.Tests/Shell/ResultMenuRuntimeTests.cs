@@ -52,13 +52,13 @@ public static class ResultMenuScenario
             Assert.Single(KillerShell.Controls.CardMenus.Buttons(menu), b => (string?)b.Tag == KillerShell.Controls.CardMenus.HeaderDeleteTag);
             Assert.True(Offers(menu, "path") && Offers(menu, "name") && Offers(menu, "folder"));
             Assert.False(Offers(menu, "lines") || Offers(menu, "hash"));
-            // A screen reader hears the whole command on a row, not just "Path".
-            Assert.Equal(fixture.Window.FindResource("Str_Menu_CopyPath"), ((MenuItem)Command(menu, "path")).Header);
+            // A screen reader hears the whole command on a tile, not just "Path".
+            Assert.Equal(fixture.Window.FindResource("Str_Menu_CopyPath"), Flyout(menu, "path").Caption);
             // Clicking the card's header or the space around its tiles leaves it open.
             foreach (var slot in new[] { "cardhead", "cardtiles" })
                 Assert.True(Tagged(menu.Items, slot).StaysOpenOnClick, slot + " closes the card on a click that does nothing");
-            Assert.Contains("Runbooks.zip", ((MenuItem)Command(menu, "zip")).Header.ToString());
-            Assert.Contains("Runbooks.tar.gz", ((MenuItem)Command(menu, "targz")).Header.ToString());
+            Assert.Contains("Runbooks.zip", Flyout(menu, "zip").Caption);
+            Assert.Contains("Runbooks.tar.gz", Flyout(menu, "targz").Caption);
             // Every tile shows its shortcut.
             Assert.All(KillerShell.Controls.CardMenus.Commands(menu).OfType<Button>().Where(b => (string)b.CommandParameter is not ("copyas" or "archive")),
                 b => Assert.False(string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(b)), (string)b.CommandParameter + " has no shortcut"));
@@ -87,7 +87,7 @@ public static class ResultMenuScenario
             pane.ResultsList.SelectedItems.Clear();
             pane.ResultsList.SelectedItem = folder;
             OpenMenu(pane, true);
-            Command(menu, "targz").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Flyout(menu, "targz").Run!();
             ShellWindowFixture.PumpUntil(() => DemoArchives.Contains(parent + @"\Runbooks.tar.gz"));
             Assert.NotEmpty(DemoArchives.List(parent + @"\Runbooks.tar.gz", "Runbooks"));
             ShellWindowFixture.PumpUntil(() => pane.Active.Results.Any(row => row.FileName == "Runbooks.tar.gz"));
@@ -110,7 +110,11 @@ public static class ResultMenuScenario
 
     private static bool Offers(ContextMenu menu, string command)
         => KillerShell.Controls.CardMenus.Commands(menu)
-            .Any(element => (element is Button button ? button.CommandParameter : element.Tag) as string == command);
+            .Any(element => (element is Button button ? button.CommandParameter : element.Tag) as string == command)
+           || KillerShell.Controls.CardMenus.FlyoutTiles(menu).Any(tile => tile.Id == command);
+
+    private static KillerFamily.Controls.CardTile Flyout(ContextMenu menu, string command)
+        => Assert.Single(KillerShell.Controls.CardMenus.FlyoutTiles(menu), tile => tile.Id == command);
 
     // The name UI Automation reads: the slot MenuItem's own, since a panel header has no peer.
     private static string HeaderTitle(ContextMenu menu)

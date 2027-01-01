@@ -172,36 +172,31 @@ namespace KillerShell.Shell
                 return;
             }
 
-            var copyRows = new List<object>
+            var copyTiles = new List<KillerFamily.Controls.CardTile>
             {
-                Controls.CardMenus.FlyoutRow(Loc("Str_Menu_CopyPath"), "Ctrl+Shift+C", "\uE8C8", MenuCopyPath_Click, "path"),
-                Controls.CardMenus.FlyoutRow(Loc("Str_Menu_CopyName"), "Ctrl+Shift+M", "\uE8C8", MenuCopyName_Click, "name"),
-                Controls.CardMenus.FlyoutRow(Loc("Str_Menu_CopyFolder"), "Ctrl+Shift+D", "\uE8C8", MenuCopyFolder_Click, "folder"),
+                Tile("path", "\uE71B", "Str_Menu_CopyPath", "Str_Card_Path", "Ctrl+Shift+C", MenuCopyPath_Click),
+                Tile("name", "\uE8D2", "Str_Menu_CopyName", "Str_Card_Name", "Ctrl+Shift+M", MenuCopyName_Click),
+                Tile("folder", "\uE8B7", "Str_Menu_CopyFolder", "Str_Card_Folder", "Ctrl+Shift+D", MenuCopyFolder_Click),
             };
-            if (lines) copyRows.Add(Controls.CardMenus.FlyoutRow(Loc("Str_Menu_CopyLines"), "Ctrl+Shift+Y", "\uE8C8", MenuCopyLines_Click, "lines"));
-            if (filesOnly) copyRows.Add(Controls.CardMenus.FlyoutRow(Loc("Str_Menu_CopyHash"), "Ctrl+Shift+H", "\uE8C8", MenuCopyHash_Click, "hash"));
+            if (lines) copyTiles.Add(Tile("lines", "\uE8FD", "Str_Menu_CopyLines", "Str_Card_Lines", "Ctrl+Shift+Y", MenuCopyLines_Click));
+            if (filesOnly) copyTiles.Add(Tile("hash", "\uE8C8", "Str_Menu_CopyHash", null, "Ctrl+Shift+H", MenuCopyHash_Click) with { Shown = "SHA-256", Icon = "hash" });
 
             // Archive verbs (ArchiveEdit.cs) where they do something: Compress for real files and
-            // folders, Extract when every selected row is a readable archive. The rows name the
-            // archive or folder they will create, so each says where things land.
-            var archiveRows = new List<object>();
+            // folders, Extract when every selected row is a readable archive. A tile's tooltip names the
+            // archive or folder it will create, so each says where things land.
+            var archiveTiles = new List<KillerFamily.Controls.CardTile>();
             var archives = MenuArchives();
             var diskItems = MenuDiskItems();
             if (diskItems.Count > 0)
-                foreach (var (tag, extension, keys) in new[] { ("zip", ".zip", "Alt+Z"), ("tar", ".tar", (string?)null), ("targz", ".tar.gz", null) })
-                {
-                    var row = Controls.CardMenus.FlyoutRow(string.Format(Loc("Str_Menu_AddToArchive"), ArchiveOutputName(diskItems[0], extension)),
-                        keys, null, MenuCompress_Click, tag);
-                    row.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.ZippedFolder, 12);   // as large as the glyphs of the other rows
-                    archiveRows.Add(row);
-                }
+                foreach (var (id, shown, extension, keys) in new[] { ("zip", "ZIP", ".zip", "Alt+Z"), ("tar", "TAR", ".tar", (string?)null), ("targz", "TAR.GZ", ".tar.gz", null) })
+                    archiveTiles.Add(new("\uF012", string.Format(Loc("Str_Menu_AddToArchive"), ArchiveOutputName(diskItems[0], extension)), keys, () => Compress(extension))
+                        { Id = id, Shown = shown, Drawing = KillerFamily.Controls.IconDrawing.ZippedFolder });
             if (archives.Count > 0 && archives.Count == MenuFiles().Count)
             {
-                var here = Controls.CardMenus.FlyoutRow(Loc("Str_Menu_ExtractHere"), "Alt+X", "\uE8B7", MenuExtractHere_Click, "unziphere");
-                KillerFamily.Controls.CutIcon.SetNamed(here, "folder-out");
-                archiveRows.Add(here);
+                archiveTiles.Add(Tile("unziphere", "\uE8B7", "Str_Menu_ExtractHere", null, "Alt+X", MenuExtractHere_Click) with { Icon = "folder-out" });
                 string name = archives.Count == 1 ? ArchiveStem(archives[0]) + "\\" : "*\\";
-                archiveRows.Add(Controls.CardMenus.FlyoutRow(string.Format(Loc("Str_Menu_ExtractTo"), name), "Alt+Shift+X", "\uE8DA", MenuExtractTo_Click, "unzipto"));
+                archiveTiles.Add(Tile("unzipto", "\uE8DA", "Str_Menu_ExtractTo", "Str_Cap_ExtractToFolder", "Alt+Shift+X", MenuExtractTo_Click)
+                    with { Caption = string.Format(Loc("Str_Menu_ExtractTo"), name) });
             }
 
             // A nickname belongs to the one item under the pointer (NicknameCommands.cs).
@@ -217,13 +212,15 @@ namespace KillerShell.Shell
             string signature = string.Join("|", whole, drive, mapped, mappable, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
                 string.IsNullOrEmpty(seedPath), DemoMode, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Results.Hidden"),
-                string.Join(";", copyRows.OfType<MenuItem>().Select(row => row.Tag)),
-                string.Join(";", archiveRows.OfType<MenuItem>().Select(row => row.Tag)));
-            if (_resultTiles.TryGetValue(card, out var kept) && kept.Signature == signature)
+                string.Join(";", copyTiles.Select(tile => tile.Id)),
+                string.Join(";", archiveTiles.Select(tile => tile.Id)));
+            // The archive tiles name the archive they make. Their small card is built at its first opening and stays as it is
+            // from then on, so once it has been open, other names need a new grid. Before that the kept tiles just take them.
+            if (_resultTiles.TryGetValue(card, out var kept) && kept.Signature == signature
+                && (!kept.ArchiveOpened || kept.ArchiveTiles.Select(tile => tile.Caption).SequenceEqual(archiveTiles.Select(tile => tile.Caption))))
             {
-                // The archive rows name the archive they make, so the kept rows take the new names.
-                foreach (var (old, fresh) in kept.ArchiveRows.Zip(archiveRows.OfType<MenuItem>(), (a, b) => (a, b)))
-                    old.Header = fresh.Header;
+                kept.ArchiveTiles.Clear();
+                kept.ArchiveTiles.AddRange(archiveTiles);
                 card.Items.Add(kept.Slot);
                 return;
             }
@@ -245,7 +242,7 @@ namespace KillerShell.Shell
                 [
                     Tile("cut", "\uE8C6", "Str_Menu_Cut", "Str_Card_Cut", "Ctrl+X", MenuCut_Click, !whole),
                     Tile("copy", "\uE8C8", "Str_Menu_Copy", "Str_Card_Copy", "Ctrl+C", MenuCopy_Click),
-                    Controls.CardMenus.Flyout("copyas", "\uE8C8", Loc("Str_Card_CopyAs"), null, copyRows),
+                    Controls.CardMenus.TileFlyout("copyas", "\uE8C8", Loc("Str_Card_CopyAs"), copyTiles),
                     Tile("rename", "\uE8AC", "Str_Menu_Rename", "Str_Card_Rename", "F2", MenuRename_Click, !whole),
                 ],
                 create,
@@ -255,7 +252,7 @@ namespace KillerShell.Shell
                     Tile("nick", "\uE8EC", nicknamed ? "Str_Menu_ChangeNickname" : "Str_Menu_AddNickname", null, "Alt+N",
                         MenuNickname_Click, !string.IsNullOrEmpty(seedPath)),
                     Tile("nickdel", "\uE738", "Str_Menu_RemoveNickname", null, "Alt+Shift+N", MenuNicknameRemove_Click, nicknamed),
-                    Controls.CardMenus.Flyout("archive", "\uF012", Loc("Str_Menu_ArchiveOptions"), null, archiveRows)
+                    Controls.CardMenus.TileFlyout("archive", "\uF012", Loc("Str_Menu_ArchiveOptions"), archiveTiles)
                         with { Drawing = KillerFamily.Controls.IconDrawing.ZippedFolder },
                 ],
                 [
@@ -264,11 +261,20 @@ namespace KillerShell.Shell
                     Tile("shellmenu", "\uE712", "Str_Menu_ShellMenu", null, "Shift+F10", MenuShell_Click, !DemoMode),
                 ]);
             _resultTiles.Remove(card);
-            _resultTiles.Add(card, new ResultTiles(signature, tiles, archiveRows.OfType<MenuItem>().ToList()));
+            var built = new ResultTiles(signature, tiles, archiveTiles);
+            string archiveName = Loc("Str_Menu_ArchiveOptions");
+            tiles.AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler((_, e) =>
+            {
+                if (e.OriginalSource is Button button && System.Windows.Automation.AutomationProperties.GetName(button) == archiveName) built.ArchiveOpened = true;
+            }), handledEventsToo: true);
+            _resultTiles.Add(card, built);
             card.Items.Add(tiles);
         }
 
-        private sealed record ResultTiles(string Signature, MenuItem Slot, List<MenuItem> ArchiveRows);
+        private sealed record ResultTiles(string Signature, MenuItem Slot, List<KillerFamily.Controls.CardTile> ArchiveTiles)
+        {
+            public bool ArchiveOpened { get; set; }
+        }
 
         // One kept tile grid per pane's card (FillResultCard).
         private readonly System.Runtime.CompilerServices.ConditionalWeakTable<ContextMenu, ResultTiles> _resultTiles = new();

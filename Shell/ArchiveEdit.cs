@@ -321,7 +321,10 @@ namespace KillerShell.Shell
             return (stem.Length == 0 ? "Archive" : stem) + extension;
         }
 
-        internal void MenuCompress_Click(object sender, RoutedEventArgs e)
+        internal void MenuCompress_Click(object sender, RoutedEventArgs e) => Compress(".zip");
+
+        /// <summary>Packs the selection into a new archive beside it: .zip, .tar or .tar.gz.</summary>
+        private void Compress(string extension)
         {
             var sources = MenuDiskItems();
             if (sources.Count == 0) return;
@@ -330,10 +333,6 @@ namespace KillerShell.Shell
             string? folder = System.IO.Path.GetDirectoryName(first);
             if (string.IsNullOrEmpty(folder)) return;   // a drive root has nowhere beside it
 
-            string extension = ((sender as System.Windows.Controls.MenuItem)?.Tag as string) switch
-            {
-                "tar" => ".tar", "targz" => ".tar.gz", _ => ".zip",
-            };
             string proposed = System.IO.Path.Combine(folder, ArchiveOutputName(first, extension));
             var tab = _active;
             if (DemoMode)

@@ -156,16 +156,7 @@ public static class MenuIconScenario
         Card("file-card", item);
         found.Add("file exclude drawing " + Drawn(CardMenus.TileButton(item, "exclude")));
         found.Add("file archive drawing " + Drawn(CardMenus.TileButton(item, "archive")));
-        object?[] kept = [item, null];
-        object tiles = it.Window.GetType().GetField("_resultTiles", Hidden)!.GetValue(it.Window)!;
-        Assert.True((bool)tiles.GetType().GetMethod("TryGetValue")!.Invoke(tiles, kept)!);
-        var lines = (List<MenuItem>)kept[1]!.GetType().GetProperty("ArchiveRows", Hidden | BindingFlags.Public)!.GetValue(kept[1])!;
-        found.Add("file archive rows " + string.Join(" ", lines.Select(line => line.Icon is DrawnIcon mark ? Drawing(mark) : "glyph")));
-
-        var flyout = new ContextMenu();
-        foreach (var line in lines) flyout.Items.Add(line);
-        flyout.Items.Add(CardMenus.FlyoutRow("Extract here", "Alt+X", "\uE8B7", (_, _) => { }));   // a glyph under them, to compare
-        Card("archive-rows", flyout);
+        found.Add("file archive tiles " + string.Join(" ", CardMenus.FlyoutTiles(item).Where(tile => tile.Id is "zip" or "tar" or "targz").Select(tile => tile.Drawing)));
 
         var bars = new SettingsLook("taskbar");
         bars.Settle(600);
@@ -256,7 +247,7 @@ public static class MenuIconScenario
             "bell Do not disturb E7ED, Notification settings EA8F",
             "battery left-click drawing Plug", "battery right-click drawing Plug",
             "taskbar auto-hide drawing EyeOff", "window move drawing MoveArrows",
-            "file exclude drawing EyeOff", "file archive drawing ZippedFolder", "file archive rows ZippedFolder ZippedFolder ZippedFolder",
+            "file exclude drawing EyeOff", "file archive drawing ZippedFolder", "file archive tiles ZippedFolder ZippedFolder ZippedFolder",
             "settings hide taskbar EyeOff", "settings taskbar edge MoveArrows", "settings auto-hide EyeOff",
             "start pcsettings F259", "start newdoc E7C3",
             "export-card csv E9F9", "rail newdoc E7C3", "newdoc-card newdoc E7C3",

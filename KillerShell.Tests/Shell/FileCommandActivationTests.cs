@@ -207,11 +207,21 @@ internal static class FileCommandCard
     /// <summary>Whether the file card offers the command at all.</summary>
     internal static bool Offers(FilePane pane, string command)
         => KillerShell.Controls.CardMenus.Commands(pane.ResultsList.ContextMenu)
-            .Any(element => (element is Button button ? button.CommandParameter : element.Tag) as string == command);
+            .Any(element => (element is Button button ? button.CommandParameter : element.Tag) as string == command)
+           || FlyoutTile(pane, command) != null;
 
-    /// <summary>Runs a file card command the way a click does.</summary>
+    private static KillerFamily.Controls.CardTile? FlyoutTile(FilePane pane, string command)
+        => KillerShell.Controls.CardMenus.FlyoutTiles(pane.ResultsList.ContextMenu).SingleOrDefault(tile => tile.Id == command);
+
+    /// <summary>Runs a file card command the way a click does, on the card or on a small card one of its tiles opens.</summary>
     internal static void Click(FilePane pane, string command)
     {
+        if (FlyoutTile(pane, command) is { } tile)
+        {
+            pane.ResultsList.ContextMenu.IsOpen = false;
+            tile.Run!();
+            return;
+        }
         var element = Command(pane, command);
         element.RaiseEvent(new RoutedEventArgs(element is MenuItem ? MenuItem.ClickEvent : ButtonBase.ClickEvent));
     }

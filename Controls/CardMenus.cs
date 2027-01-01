@@ -325,6 +325,14 @@ namespace KillerShell.Controls
             return new CardTile(glyph, caption, null, null, false, enabled && list.Count > 0) { Flyout = list, Id = id, Shown = shown };
         }
 
+        /// <summary>A tile that opens a small card of tiles beside itself. The list is kept, so what it holds can change until the card is built.</summary>
+        internal static CardTile TileFlyout(string id, string glyph, string caption, List<CardTile> tiles)
+            => new(glyph, caption, null, null, false, tiles.Count > 0) { FlyoutTiles = [tiles], Id = id };
+
+        /// <summary>The tiles on the small cards that a card's tiles open, found while those are shut.</summary>
+        internal static IEnumerable<CardTile> FlyoutTiles(ItemsControl card) =>
+            card.GetValue(TileListProperty) is List<CardTile> tiles ? tiles.SelectMany(tile => tile.FlyoutTiles ?? []).SelectMany(group => group) : [];
+
         /// <summary>
         /// A flyout tile whose rows are made fresh each time its card opens, for a list that changes (installed
         /// shells, profiles). The kit builds a tile's flyout once from the list it was given, so the rows are swapped
