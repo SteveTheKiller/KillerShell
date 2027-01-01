@@ -53,19 +53,23 @@ namespace KillerShell.Tests
             root.Arrange(new Rect(root.DesiredSize));
             root.UpdateLayout();
 
-            var ring = (FrameworkElement)radio.Template.FindName("ring", radio);
             var dot = (FrameworkElement)radio.Template.FindName("dot", radio);
-            Assert.NotNull(ring);
             Assert.NotNull(dot);
             Assert.Equal(Visibility.Visible, dot.Visibility);
-
-            Rect r = ring.TransformToAncestor(root).TransformBounds(new Rect(ring.RenderSize));
             Rect d = dot.TransformToAncestor(root).TransformBounds(new Rect(dot.RenderSize));
-            double dx = (d.X + d.Width / 2) - (r.X + r.Width / 2);
-            double dy = (d.Y + d.Height / 2) - (r.Y + r.Height / 2);
-            Assert.True(Math.Abs(dx) < 0.01 && Math.Abs(dy) < 0.01,
-                $"Radio dot is off the ring's center by x={dx:0.##}px y={dy:0.##}px at {scale * 100}% (dot {dot.Width}px). " +
-                "Keep the dot an even size so it shares the ring's center.");
+
+            // 98SE and the contrast themes show the ring, the cut paper themes the one pixel edge.
+            foreach (string name in new[] { "ring", "edge" })
+            {
+                var ring = (FrameworkElement)radio.Template.FindName(name, radio);
+                Assert.NotNull(ring);
+                Rect r = ring.TransformToAncestor(root).TransformBounds(new Rect(ring.RenderSize));
+                double dx = (d.X + d.Width / 2) - (r.X + r.Width / 2);
+                double dy = (d.Y + d.Height / 2) - (r.Y + r.Height / 2);
+                Assert.True(r.Width > 0 && Math.Abs(dx) < 0.01 && Math.Abs(dy) < 0.01,
+                    $"Radio dot is off the {name}'s center by x={dx:0.##}px y={dy:0.##}px at {scale * 100}% (dot {dot.Width}px). " +
+                    "Keep the dot an even size so it shares the ring's center.");
+            }
         }
 
         /// <summary>The ThemeRadio style exactly as written in the app's XAML, minus the app's own
@@ -81,8 +85,12 @@ namespace KillerShell.Tests
                 margin.Remove();
             foreach (var attr in style.DescendantsAndSelf().SelectMany(e => e.Attributes()).Where(a => a.IsNamespaceDeclaration).ToList())
                 attr.Remove();
-            style.SetAttributeValue(XNamespace.Xmlns + "x", x.NamespaceName);
-            return (Style)XamlReader.Parse(style.ToString());
+            // With their prefixes, or a part without one would take the default namespace from everything inside it.
+            foreach (var named in doc.Root!.Attributes().Where(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns"))
+                style.SetAttributeValue(named.Name, named.Value);
+            // The app's own parts, such as the cut face, are named without their assembly there.
+            return (Style)XamlReader.Parse(System.Text.RegularExpressions.Regex.Replace(
+                style.ToString(), "\"(clr-namespace:[^\";]+)\"", "\"$1;assembly=KillerShell\""));
         }
 
         private static string FindRepoRoot()

@@ -72,7 +72,7 @@ namespace KillerShell.Tests
             var root = new System.Windows.Controls.Border { Background = Brushes.White, Width = 200, UseLayoutRounding = true };
             // Only the indicator outline is colored, so the measurement sees ring and label alone.
             root.Resources.MergedDictionaries.Add(controls);
-            root.Resources["DimTextBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
+            root.Resources["DimTextBrush"] = root.Resources["EmptyBoxEdgeBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
             root.Resources["TextBrush"] = new SolidColorBrush(Color.FromRgb(0, 0, 255));
             root.Resources["RadioWellBrush"] = Brushes.Transparent;
             root.Resources["RowHoverBrush"] = Brushes.Transparent;

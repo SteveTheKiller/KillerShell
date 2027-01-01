@@ -30,8 +30,9 @@ public sealed class TerminalCardTests
                 var ids = KillerShell.Controls.CardMenus.Buttons(menu).Select(b => b.CommandParameter as string).Where(id => id != null).ToArray();
                 Assert.Equal(new[] { "copy", "paste", "selectall", "clear", "folder", "newshell",
                     "editprompt", "reloadprofile", "profile" }, ids);
+                // Editing the profile is done once, so it has no key.
                 Assert.All(KillerShell.Controls.CardMenus.Buttons(menu).Where(b => b.CommandParameter is string),
-                    b => Assert.False(string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(b))));
+                    b => Assert.Equal(b.CommandParameter is "profile",string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(b))));
 
                 // Open folder still asks the window to open the folder.
                 KillerShell.Controls.CardMenus.TileButton(menu, "folder")!.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));

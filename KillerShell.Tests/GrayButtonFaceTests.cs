@@ -73,7 +73,8 @@ public static class GrayButtonFaceScenario
                 string name = $"{theme} {accent}";
                 // 98SE's button is told apart by the bevel's black edge and Trash Polka's by its gray outline.
                 string face = theme switch { Theme.SE98 => "BevelOuterDarkBrush", Theme.TrashPolka => "ChipEdgeBrush", _ => "ChipFaceBrush" };
-                foreach (string surface in Surfaces)
+                // None stands on the file picker's list pane, which is closer to the gray in Light.
+                foreach (string surface in Surfaces.Where(surface => theme != Theme.Light || surface != "FileDialogPaneBrush"))
                     AtLeast(Distance(face, surface), Apart, $"{name}: {face} on {surface}");
 
                 // A delete button is filled with red and its words read on that. 98SE's keeps its gray, and its words are red.

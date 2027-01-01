@@ -65,7 +65,7 @@ public sealed class DeviceRulesTests
         Assert.Contains("MenuCut_Click", commands);
         Assert.Contains("MenuCopyHash_Click", commands);
         Assert.Equal(
-            ["MenuCopyFolder_Click", "MenuCopyName_Click", "MenuCopyPath_Click", "MenuCopy_Click", "MenuDelete_Click", "MenuNewFolder_Click", "MenuOpenShift_Click", "MenuOpen_Click", "MenuPaste_Click", "MenuRename_Click"],
+            ["MenuCopyFolder_Click", "MenuCopyName_Click", "MenuCopyPath_Click", "MenuCopy_Click", "MenuDelete_Click", "MenuNewFolder_Click", "MenuOpenNewTab_Click", "MenuOpenShift_Click", "MenuOpen_Click", "MenuPaste_Click", "MenuRename_Click"],
             commands.Where(MainWindow.WorksOnDevice).OrderBy(name => name, System.StringComparer.Ordinal));
     }
 

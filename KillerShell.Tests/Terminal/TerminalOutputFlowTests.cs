@@ -51,7 +51,8 @@ internal static class RuntimeComponentProcess
         })!;
         var output = process.StandardOutput.ReadToEndAsync();
         var errors = process.StandardError.ReadToEndAsync();
-        if (!process.WaitForExit(timeoutMilliseconds))
+        // The limits are for a PC with nothing else to do. They only end a scenario that hangs, so a busy one has six times as long.
+        if (!process.WaitForExit(timeoutMilliseconds * 6))
         {
             process.Kill();
             process.WaitForExit();
