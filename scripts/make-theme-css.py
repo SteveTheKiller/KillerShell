@@ -150,7 +150,7 @@ def light_windows(theme):
             f'{on} :is(.topbar, .statusbar) :is(#paper, .wm-logo, .tb-nav a, .tb-mcp-accent, .tb-more-menu > a) {{ text-shadow: none; }}',
             f'{on} :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag) {{ --rim: linear-gradient(to bottom right, rgb(255 255 255 / 70%) 50%, rgb(0 0 0 / 40%) 50%); }}',
             f'{on} :is(#paper, .swatch, .acc)[aria-pressed="true"] {{ --ring: {words}; }}',
-            f'@supports selector(&) {{ {on} :is(#paper, .sums-x, .accent-bar .pill .x):not(:hover, :focus-visible, :active) {{ color: #a8201a !important; }} }}']
+            f'@supports selector(&) {{ {on} :is(#paper, .sums-x, .accent-bar .pill .x):not(:hover, :focus-visible, :active) {{ color: var(--danger) !important; }} }}']
 
 
 # first: the color without a mark on html. own: the first color stands in each site's own stylesheet, and only the others are
