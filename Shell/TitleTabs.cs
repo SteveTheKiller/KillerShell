@@ -27,7 +27,7 @@ namespace KillerShell.Shell
         private readonly Dictionary<FilePane, (double Left, double Right)> _titleTabs = [];
         private double _titleTabsRise;
         private double _gapAbovePanes;   // compact mode's, 0 under a title bar
-        private bool _titleTabsFlat;
+        private bool _titleTabsFlat, _titleTabsLifted;
         private (double Title, double Footer) _titleTabsAway;
 
         /// <summary>True while the top panes' tabs are in the title bar.</summary>
@@ -49,7 +49,7 @@ namespace KillerShell.Shell
             var strips = TitleTabStrips();
             double rise = strips.Count == 0 ? 0 : strips.Keys.Max(pane => pane.TabBar.ActualHeight);
             var away = (TitleAway, FooterAway);   // CompactMode.cs
-            if (strips.Count == _titleTabs.Count && Math.Abs(rise - _titleTabsRise) < 0.01 && _titleTabsFlat == FlatChrome && _titleTabsAway == away
+            if (strips.Count == _titleTabs.Count && Math.Abs(rise - _titleTabsRise) < 0.01 && _titleTabsFlat == FlatChrome && _titleTabsLifted == LiftsTabNames && _titleTabsAway == away
                 && strips.All(now => _titleTabs.TryGetValue(now.Key, out var was)
                     && Math.Abs(was.Left - now.Value.Left) < 0.5 && Math.Abs(was.Right - now.Value.Right) < 0.5))
                 return;
@@ -63,6 +63,7 @@ namespace KillerShell.Shell
             }
             _titleTabsRise = rise;
             _titleTabsFlat = FlatChrome;
+            _titleTabsLifted = LiftsTabNames;
             _titleTabsAway = away;
 
             // With the title bar and the footer gone the panes keep the same gutter at the top and the foot as at the side.
@@ -126,18 +127,29 @@ namespace KillerShell.Shell
             }
             // 98SE's title bar is the accent itself, where every button is a raised one.
             bool raised = inCaption && FlatChrome;
-            DressStripButton(pane.NewTabBtn, raised, "PaneViewButton");
-            DressStripButton(pane.TabOverflowBtn, raised, "SmallGlyphButton");
+            bool lifted = inCaption && LiftsTabNames;
+            DressStripButton(pane.NewTabBtn, raised, lifted, "PaneViewButton");
+            DressStripButton(pane.TabOverflowBtn, raised, lifted, "SmallGlyphButton");
+            foreach (string key in new[] { "TabPadding", "TabFocusPadding" })
+            {
+                if (lifted && Application.Current?.TryFindResource(key) is Thickness own)
+                    pane.TabBar.Resources[key] = new Thickness(own.Left, own.Top - NameLift, own.Right, own.Bottom + NameLift);
+                else pane.TabBar.Resources.Remove(key);
+            }
         }
 
-        private static void DressStripButton(Button button, bool raised, string plain)
+        // The title bar has more room under the app's name than over it (KillerUI TitleBarSize). What is in a tab goes up this
+        // much to stand on the name's line, and the tab keeps its height. 98SE and contrast themes have a plain title.
+        private const double NameLift = 2;
+        private static bool LiftsTabNames => !FlatChrome && !SystemParameters.HighContrast;
+
+        private static void DressStripButton(Button button, bool raised, bool lifted, string plain)
         {
-            if (button.TryFindResource(raised ? "ChromeButton" : plain) is not Style style || ReferenceEquals(button.Style, style)) return;
-            button.Style = style;
+            if (button.TryFindResource(raised ? "ChromeButton" : plain) is Style style) button.Style = style;
             if (raised) return;   // SizeStripButtons
             button.Width = 22;
             button.Height = 20;
-            button.Margin = new Thickness(2, 4, 2, 3);
+            button.Margin = new Thickness(2, 4, 2, lifted ? 6 : 3);
             button.VerticalAlignment = VerticalAlignment.Center;
         }
 

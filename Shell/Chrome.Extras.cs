@@ -23,6 +23,10 @@ namespace KillerShell.Shell
             // The title bar is a whole number of the display's pixels.
             Loaded += (_, _) => SyncTitleBarMetrics();
             DpiChanged += (_, _) => SyncTitleBarMetrics();
+            // A Windows contrast theme, which has a plain title without the room around it, went on or off.
+            Action contrast = () => { SyncTitleTabs(); SyncTitleBarMetrics(); };
+            KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed += contrast;
+            Closed += (_, _) => KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed -= contrast;
             TitleBarGrid.SizeChanged += (_, _) => KeepCaptionButtonsInBar();
             CaptionPanel.SizeChanged += (_, _) => KeepCaptionButtonsInBar();
             SourceInitialized += (_, _) =>

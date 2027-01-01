@@ -25,6 +25,9 @@ public sealed class TitleBarGrowthTests
     public Task TheTitleBarGrowsAsOnePieceAndNothingCoversItsNeighbor() => RuntimeComponentProcess.Run(nameof(TitleBarGrowthScenario), 600000);
 
     [Fact]
+    public Task TheTabsReachTwoUnderTheTopOfTheTitleBar() => RuntimeComponentProcess.Run(nameof(TitleBarTabsReachScenario), 240000);
+
+    [Fact]
     public Task TheTabsMakeUpTheirMindAtEveryWidth() => RuntimeComponentProcess.Run(nameof(TitleBarSettlesScenario), 240000);
 }
 
@@ -151,6 +154,61 @@ public static class TitleBarGrowthScenario
         int down = Enumerable.Range(0, spot.Width).Max(x => Enumerable.Range(0, spot.Height).Count(y => Ink(x, y)));
         // Two arms and a stroke, all in whole pixels, so it can be up to two pixels smaller than its room.
         return Math.Abs(across - size) <= 2 && across == down ? null : $"is {across} wide and {down} tall, want {size:0.##}";
+    }
+}
+
+/// <summary>A tab in the title bar is 2 shorter than the bar, and its name stands 2 higher than in a row of its own, on the
+/// app name's line. 98SE has its own heights. A contrast theme going on or off sizes the bar again.</summary>
+public static class TitleBarTabsReachScenario
+{
+    public static void Run()
+    {
+        using var it = new StagedWindow(new Size(1600, 900));
+        foreach (Theme theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
+        {
+            it.Use(theme);
+            it.Window.WindowState = WindowState.Normal;
+            it.Resize(new Size(1590, 900));
+            for (int i = 0; i < 5; i++) it.Settle();
+            Assert.False(it.Window.TabsInTitleBar);
+            double height = it.Place(it.Window.Pane.TabBar).Height, low = Low(it);
+
+            it.Window.WindowState = WindowState.Maximized;
+            it.Resize(new Size(1600, 900));
+            for (int i = 0; i < 5; i++) it.Settle();
+            Assert.True(it.Window.TabsInTitleBar);
+            bool classic = theme == Theme.SE98;
+            Rect bar = it.Place(it.Named("TitleBarGrid")), strip = it.Place(it.Window.Pane.TabBar);
+            Assert.Equal(height, strip.Height, 1);
+            Assert.Equal(low + (classic ? 0 : 4), Low(it), 1);
+            if (classic) continue;
+            Assert.Equal(34, bar.Height, 1);
+            Assert.Equal(2, strip.Top - bar.Top, 1);
+            foreach (int zoom in new[] { 70, 150, 200 })   // as long as more than the open tab fits
+            {
+                it.Zoom(zoom);
+                for (int i = 0; i < 4; i++) it.Settle();
+                double over = it.Place(it.Window.Pane.TabBar).Top - it.Place(it.Named("TitleBarGrid")).Top;
+                Assert.True(Math.Abs(over - 2 * zoom / 100.0) <= 0.6, $"{theme} {zoom}%: {over:0.##} over the tabs");
+            }
+            it.Zoom(100);
+        }
+
+        it.Use(Theme.Dark);
+        var parts = (FrameworkElement)it.Window.CaptionPanel.Parent;
+        Thickness room = parts.Margin;
+        parts.Margin = new Thickness(0);
+        KillerFamily.Accessibility.HighContrastResources.RefreshSystemColors();
+        for (int i = 0; i < 3; i++) it.Settle();
+        Assert.Equal(room, parts.Margin);
+    }
+
+    /// <summary>How much more room a tab's name has under it than over it.</summary>
+    private static double Low(StagedWindow it)
+    {
+        Rect strip = it.Place(it.Window.Pane.TabBar);
+        Rect name = it.Place(MenuBarTabBlendScenario.Descendants<TextBlock>(it.Window.Pane.TabStrip).Last(text => text.Name == "tabLbl"));
+        return strip.Bottom - name.Bottom - (name.Top - strip.Top);
     }
 }
 
