@@ -172,6 +172,7 @@ public static class BruisedWindowScenario
 {
     public static void Run()
     {
+        KillerShell.Controls.AppMark.Art = KillerFamily.Controls.WordmarkArt.Own;   // as at the app's start, for the pictures
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         window.SplitPane();
