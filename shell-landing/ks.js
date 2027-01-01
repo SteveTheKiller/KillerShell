@@ -300,15 +300,18 @@
     if (THEMED.indexOf(theme) >= 0) {
       // Fixed-color themes carry their own wordmark art, colored with the same PrimaryBrush
       // used by the app's live title-bar wordmark (make-logo-svgs.py --themes).
-      src = 'brand/killershell-logo-' + theme + '.svg';
+      src = '-' + theme + '.svg';
     } else {
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
       var variant = theme === 'light' ? 'light' : (theme === 'hc' || theme === 'trashpolka') ? 'black' : 'dark';
       var color = (NEUTRAL.indexOf(theme) >= 0) ? curAccent : 'blue';
-      src = 'brand/killershell-logo-' + variant + '-' + color + '.svg';
+      src = '-' + variant + '-' + color + '.svg';
     }
+    // The icon and the name in one piece, or only the name: in a phone's top bar, and beside KillerMCP's icon (mcp.html).
     var imgs = document.querySelectorAll('img.wm-logo');
-    for (var i = 0; i < imgs.length; i++) imgs[i].src = src;
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].src = 'brand/killershell-' + (imgs[i].getAttribute('src').indexOf('-whole-') >= 0 ? 'whole' : 'logo') + src;
+    }
   }
 
   function setTheme(name) {
