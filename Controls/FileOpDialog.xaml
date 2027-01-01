@@ -136,7 +136,7 @@
                         <!-- Both sides, so "replace" is an informed choice rather than a guess.
                              Newer / larger is not highlighted on purpose: which one you want
                              depends on what you are doing, and a hint here would read as advice. -->
-                        <Border Background="{DynamicResource PaneBrush}"
+                        <Border theme:PaneColors.On="Pane" Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
                                 Padding="8" Margin="0,0,0,8">
                             <StackPanel>
@@ -149,7 +149,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="{DynamicResource PaneBrush}"
+                        <Border theme:PaneColors.On="Pane" Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
                                 Padding="8">
                             <StackPanel>

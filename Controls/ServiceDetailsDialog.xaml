@@ -101,7 +101,7 @@
 
             <Grid Grid.Row="1" Margin="8,0,8,8">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Border Background="{DynamicResource PaneBrush}" Padding="14,12,14,6">
+                    <Border theme:PaneColors.On="Pane" Background="{DynamicResource PaneBrush}" Padding="14,12,14,6">
                         <Grid>
                             <!-- Margin cancels the parent Border's Padding - see the same line
                                  in ProcessDetailsDialog. Without it the grain stops short of the

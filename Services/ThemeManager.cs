@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
@@ -244,8 +245,8 @@ namespace KillerShell.Services
 
         private static string ThemeKey => Elevated ? "ThemeAdmin" : "Theme";
         private static string BruisedKey => OwnKey("Bruised");
-        // KillerShell's administrator windows keep a Sepulchre color of their own too.
-        private static string OwnKey(string family) => ThemeAccentRules.SettingKey(family) + (Elevated && family is ("Bruised" or "Sepulchre") ? "Admin" : "");
+        // KillerShell's administrator windows keep a Mourning and a Sepulchre color of their own too.
+        private static string OwnKey(string family) => ThemeAccentRules.SettingKey(family) + (Elevated && family is ("Bruised" or "Mourning" or "Sepulchre") ? "Admin" : "");
 
         /// <summary>The theme that a setting or a command line names, and its color if the name says that too, as the ones of
         /// older versions do (<see cref="ThemeAccentRules.OldColor"/>). Null for what is no theme.</summary>
@@ -334,6 +335,31 @@ namespace KillerShell.Services
 
         private static ResourceDictionary CreateDictionary(Theme theme, Accent accent)
         {
+            var window = CreateDictionary(theme, accent, pane: false, out var own);
+            // The colors of a pane, where a theme names some (Controls/PaneColors.cs): what differs from the window's, and the window's of
+            // the same names, for a menu that opens from a pane.
+            ResourceDictionary inPane = [], back = [];
+            if (own)
+            {
+                var pane = CreateDictionary(theme, accent, pane: true, out _);
+                foreach (object key in pane.Keys)
+                    if (pane[key] is Brush brush && window[key] is Brush same && !Alike(brush, same)) { inPane[key] = brush; back[key] = same; }
+            }
+            window["PaneResources"] = inPane;
+            window["WindowResources"] = back;
+            return window;
+        }
+
+        private static bool Alike(Brush a, Brush b) => ReferenceEquals(a, b) || a.Opacity == b.Opacity && (a, b) switch
+        {
+            (SolidColorBrush one, SolidColorBrush two) => one.Color == two.Color,
+            (LinearGradientBrush one, LinearGradientBrush two) => one.StartPoint == two.StartPoint && one.EndPoint == two.EndPoint
+                && one.GradientStops.Select(stop => (stop.Color, stop.Offset)).SequenceEqual(two.GradientStops.Select(stop => (stop.Color, stop.Offset))),
+            _ => false,
+        };
+
+        private static ResourceDictionary CreateDictionary(Theme theme, Accent accent, bool pane, out bool own)
+        {
             // Build the combined dictionary (base theme + accent overlay) OFF the live tree
             // first, then publish it in ONE assignment. Setting merged[0] to a brand-new
             // ResourceDictionary fires exactly one resource-invalidation pass across the whole
@@ -355,9 +381,15 @@ namespace KillerShell.Services
                 combined[key] = newDict[key];
 
             bool accentOwnsMenuHover = false;
+            // A pane's values stand in for the accent's, over the theme's own file, so nothing of a light window is left in them.
+            if (pane)
+            {
+                var panes = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Themes/Panes/{name}/{accent}.xaml") };
+                foreach (object key in panes.Keys) combined[key] = panes[key];
+            }
             // Each accent family bakes one accent into its base palette (ThemeAccentRules.BakedAccent); every other
             // accent comes from that family's overlay folder, which is named like the palette file.
-            if (HasAccents(theme) && accent.ToString() != ThemeAccentRules.BakedAccent(name))
+            if (!pane && HasAccents(theme) && accent.ToString() != ThemeAccentRules.BakedAccent(name))
             {
                 string family = name;
                 try
@@ -380,6 +412,9 @@ namespace KillerShell.Services
 
             // The app's own values go in before the family contract, so they win over its defaults.
             AppTokens?.Invoke(combined, theme, accent);
+
+            own = combined["PaneColors"] is true;
+            combined.Remove("PaneColors");
 
             // ── 98SE chrome contract ────────────────────────────────────────────────────
             //

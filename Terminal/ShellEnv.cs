@@ -224,7 +224,7 @@ namespace KillerShell.Shell
         {
             try
             {
-                if (Application.Current.TryFindResource(resourceKey) is SolidColorBrush b)
+                if (KillerFamily.Theming.PaneColors.Find(resourceKey) is SolidColorBrush b)
                 {
                     var c = b.Color;
                     return "#" + c.R.ToString("x2") + c.G.ToString("x2") + c.B.ToString("x2");

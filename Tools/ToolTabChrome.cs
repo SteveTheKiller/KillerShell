@@ -37,6 +37,7 @@ namespace KillerShell.Tools
         internal static Grid WrapBar(UIElement bar)
         {
             var host = new Grid();
+            KillerFamily.Theming.PaneColors.SetOn(host, "Window");   // the bar is a menu bar on top of the pane
             host.Children.Add(new ToolFaceBacking());
             var face = new Border();
             face.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");

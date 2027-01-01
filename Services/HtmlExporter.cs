@@ -70,7 +70,7 @@ namespace KillerShell.Services
                  .Append("--muted:").Append(t.Muted).Append(';')
                  .Append("--border:").Append(t.Border).Append(';')
                  .Append("--hover:").Append(t.Hover).Append(';')
-                 .Append('}');
+                 .Append('}').Append(t.InsideRule(".tablewrap"));
                 sb.AppendLine(b.ToString());
             }
 
@@ -193,15 +193,15 @@ namespace KillerShell.Services
             // always opens in the theme/accent it was EXPORTED in (no persisted override).
             sb.AppendLine("<script>");
             sb.AppendLine("var THEMES=[" + string.Join(",", reportThemes.Select(t =>
-                "['" + t.Key + "','" + t.Label + "','" + t.Pane + "']")) + "];");
-            sb.AppendLine("var sw=document.getElementById('themesw');");
-            sb.AppendLine("function setTheme(t){document.documentElement.className='theme-'+t;var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';}");
+                "['" + t.Key + "','" + t.Label + "','" + t.Dot + "']")) + "];");
+            sb.AppendLine("var sw=document.getElementById('themesw'),picked=false;" + StorageHtmlExporter.AccentScript(reportThemes, current, accentHex));
+            sb.AppendLine("function setTheme(t){document.documentElement.className='theme-'+t;if(!picked)accentFor(t);var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';}");
             sb.AppendLine("THEMES.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-t',a[0]);b.style.background=a[2];b.onclick=function(){setTheme(a[0])};sw.appendChild(b);});");
             sb.AppendLine($"setTheme('{current}');");
             sb.AppendLine("var ACCENTS=[['#DD504B','Red'],['#E8962C','Orange'],['#1EA54C','Green'],['#1FB8A8','Teal'],['#50AEE8','Blue'],['#B982E3','Purple']];");
             sb.AppendLine("var asw=document.getElementById('accentsw');");
-            sb.AppendLine("function setAccent(c){if(c){document.documentElement.style.setProperty('--accent',c);}var k=asw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-c').toLowerCase()===String(c).toLowerCase())?'active':'';}");
-            sb.AppendLine("ACCENTS.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-c',a[0]);b.style.background=a[0];b.onclick=function(){setAccent(a[0])};asw.appendChild(b);});");
+            sb.AppendLine("function setAccent(c){var k=asw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-c').toLowerCase()===String(c).toLowerCase())?'active':'';}");
+            sb.AppendLine("ACCENTS.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-c',a[0]);b.style.background=a[0];b.onclick=function(){picked=true;var e=document.documentElement.style;e.setProperty('--accent',a[0]);e.setProperty('--picked',a[0]);setAccent(a[0])};asw.appendChild(b);});");
             sb.AppendLine($"setAccent('{accentHex}');");
             sb.AppendLine("var tbl=document.getElementById('tbl'),tb=tbl.tBodies[0],sortCol=-1,sortDir=1;");
             sb.AppendLine("var ths=tbl.tHead.rows[0].cells;");

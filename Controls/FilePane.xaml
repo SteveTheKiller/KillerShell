@@ -1277,7 +1277,7 @@
                 <!-- The kit's table headings (HeadFace in CutFace.cs): each is a cut piece on the list's own
                      paper, with nothing behind them and no line below. 98SE and a contrast theme have
                      the strip with its line instead. Transparent, so the gaps take the right click. -->
-                <Border x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed"
+                <Border theme:PaneColors.On="Pane" x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed"
                         Background="Transparent"
                         Focusable="True" KeyboardNavigation.IsTabStop="True"
                         AutomationProperties.Name="{DynamicResource Str_A11y_ColumnHeadings}"
@@ -1713,7 +1713,7 @@
                      status bar is showing, because the bar owns the pane's bottom edge then -
                      and rounded back to 5 the moment the bar collapses, or the list would sit
                      square-cornered inside the pane's own radius 6. -->
-                <Border x:Name="ResultsSurface" Background="{DynamicResource ListPaneBrush}" CornerRadius="0">
+                <Border theme:PaneColors.On="Pane" x:Name="ResultsSurface" Background="{DynamicResource ListPaneBrush}" CornerRadius="0">
                 <Grid>
                 <Border x:Name="ResultsSurfaceGrain" IsHitTestVisible="False" CornerRadius="0"
                         Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
@@ -1748,8 +1748,8 @@
                     <!-- Solid backing under the inked bar. At app size its first device row is part
                          covered, and without this the lighter results surface shows there as a line
                          under the active tab. -->
-                    <Border Grid.Row="0" IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}"/>
-                    <Border x:Name="TerminalBarRow" Grid.Row="0" Background="{DynamicResource MenuBackgroundBrush}"
+                    <Border theme:PaneColors.On="Window" Grid.Row="0" IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}"/>
+                    <Border theme:PaneColors.On="Window" x:Name="TerminalBarRow" Grid.Row="0" Background="{DynamicResource MenuBackgroundBrush}"
                             kc:ThemeMotif.Part="Window" kc:ThemeMotif.BaseBrush="MenuBackgroundBrush"
                             BorderBrush="{DynamicResource PaneBorderBrush}"
                             ContextMenu="{StaticResource BarMenu}"
@@ -1896,8 +1896,8 @@
                     <!-- Height 33 = the folder LocationRow's natural height, same as the shell bar
                          above, so the content starts at one height whatever kind of tab is up. -->
                     <!-- Solid backing under the inked bar, as with the shell bar above. -->
-                    <Border Grid.Row="0" IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}"/>
-                    <Border x:Name="EditorBarRow" Grid.Row="0" Height="33" Background="{DynamicResource MenuBackgroundBrush}"
+                    <Border theme:PaneColors.On="Window" Grid.Row="0" IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}"/>
+                    <Border theme:PaneColors.On="Window" x:Name="EditorBarRow" Grid.Row="0" Height="33" Background="{DynamicResource MenuBackgroundBrush}"
                             kc:ThemeMotif.Part="Window" kc:ThemeMotif.BaseBrush="MenuBackgroundBrush"
                             BorderBrush="{DynamicResource PaneBorderBrush}"
                             ContextMenu="{StaticResource BarMenu}"

@@ -440,9 +440,9 @@ namespace KillerShell.Shell
                 {
                     Source = new Uri($"/KillerShell;component/{path}", UriKind.Relative)
                 };
-                // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
+                // Bruised selects in a cream that is the same in most of its colors, and Mourning in a second color. So there a pill shows the color itself,
                 // shaded as a selection is (KillerUI's Controls/ThemePicker.cs).
-                if (family == Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush { Color: var own })
+                if ((family == Theme.Bruised ? palette["SelectionAccent"] : family == Theme.Mourning ? palette["TableHeadPaperBrush"] : null) is SolidColorBrush { Color: var own })
                     brush = new LinearGradientBrush(own, Color.FromRgb((byte)(own.R * 0.84), (byte)(own.G * 0.84), (byte)(own.B * 0.84)), new Point(0, 0), new Point(0, 1));
                 else brush = ((Brush)palette["SelectionBg"]).CloneCurrentValue();
             }

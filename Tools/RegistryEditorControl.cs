@@ -311,13 +311,13 @@ namespace KillerShell.Tools
             var app = Application.Current;
             if (app == null) return;
 
-            var surface = app.TryFindResource("ToolTreeBrush") as Brush;
+            var surface = KillerFamily.Theming.PaneColors.Find("ToolTreeBrush") as Brush;
             // A transparent well is not a surface - the pane shows through it, so read the pane.
             // Tested on the brush rather than on the theme name: nothing else in this file
             // branches on which theme is loaded, and a future theme that fills the well gets the
             // right answer without being added to a list.
             if (surface == null || (surface is SolidColorBrush s && s.Color.A == 0))
-                surface = app.TryFindResource("PaneBrush") as Brush;
+                surface = KillerFamily.Theming.PaneColors.Find("PaneBrush") as Brush;
 
             if (surface != null) tree.Resources["TreeChevronMaskBrush"] = surface;
         }

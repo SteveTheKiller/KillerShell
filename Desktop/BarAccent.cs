@@ -11,7 +11,7 @@ namespace KillerShell.Desktop
     {
         internal const string Setting = "TaskbarAccent", ThemeSetting = "TaskbarTheme";
 
-        private static readonly Dictionary<string, Theme> Families = new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Sepulchre }
+        private static readonly Dictionary<string, Theme> Families = new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning, Theme.Sepulchre }
             .ToDictionary(KeyOf);
 
         // ThemeManager keeps the accent it already has when a theme has none saved. That would leave the bar's
@@ -23,9 +23,9 @@ namespace KillerShell.Desktop
 
         internal static IEnumerable<string> Keys => First.Keys;
 
-        /// <summary>Whether the bar's accent in this theme is kept apart from the one it has in the others. Bruised and Sepulchre
+        /// <summary>Whether the bar's accent in this theme is kept apart from the one it has in the others. Bruised, Mourning and Sepulchre
         /// looked the same whatever accent was saved, so one left from another theme must not recolor them.</summary>
-        internal static bool KeptApart(Theme theme) => theme is Theme.Bruised or Theme.Sepulchre;
+        internal static bool KeptApart(Theme theme) => theme is Theme.Bruised or Theme.Mourning or Theme.Sepulchre;
 
         /// <summary>Where the bar's own accent is saved while it is in this theme.</summary>
         internal static string SettingFor(Theme? theme) => theme is { } known && KeptApart(known) ? "Taskbar" + KeyOf(known) : Setting;

@@ -130,7 +130,7 @@
                  swaps which of the two is visible. -->
             <Grid Grid.Row="1" Margin="8,0,8,8">
                 <ScrollViewer x:Name="FormattedScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Border Background="{DynamicResource PaneBrush}" Padding="14,12,14,6">
+                    <Border theme:PaneColors.On="Pane" Background="{DynamicResource PaneBrush}" Padding="14,12,14,6">
                         <Grid>
                             <!-- Margin cancels the parent Border's Padding - see the same line
                                  in ProcessDetailsDialog. Without it the grain stops short of the
@@ -148,7 +148,7 @@
                      (BuildXmlEditor) the same way EditorControl.cs wires one up for a document
                      tab, so this stays wrapped rather than needing a horizontal scrollbar - and
                      unlike a plain TextBox it can carry real XML syntax highlighting. -->
-                <Border x:Name="XmlHost" Visibility="Collapsed" Background="{DynamicResource PaneBrush}"/>
+                <Border theme:PaneColors.On="Pane" x:Name="XmlHost" Visibility="Collapsed" Background="{DynamicResource PaneBrush}"/>
             </Grid>
 
             <!-- Footer: icon-only buttons with tooltips (glyphs over words), each

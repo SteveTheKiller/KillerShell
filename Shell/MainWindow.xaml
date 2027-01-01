@@ -1619,7 +1619,7 @@
                             <!-- Info panel - matte, lifted above the grainy card. The shadow lives on
                                  its own border so the field text never renders through a bitmap effect
                                  (stays ClearType-crisp). Field spacing and sizes match KillerScan. -->
-                            <Grid x:Name="AboutInfoGrid">
+                            <Grid theme:PaneColors.On="Pane" x:Name="AboutInfoGrid">
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
@@ -1813,7 +1813,7 @@
                             <!-- The notes pane: the About info panel's fill, pane bevel, grain and shadow,
                                  4px in from the card. Its top margin (About.Extras.cs) leaves the gap above the
                                  header's icon below it too. -->
-                            <Grid x:Name="WhatsNewNotes" Grid.Row="1" Margin="4,0,4,4">
+                            <Grid theme:PaneColors.On="Pane" x:Name="WhatsNewNotes" Grid.Row="1" Margin="4,0,4,4">
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
