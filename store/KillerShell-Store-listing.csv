@@ -76,7 +76,7 @@ Private by design
 App data is processed locally, with no telemetry or automatic uploads. Update checks, downloads and network features you choose to use make external connections.
 
 Themes & accents
-13 themes, 62 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised each have 8 accent colors. The other 6 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.
+13 themes, 69 looks: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre each have 8 accent colors. The other 5 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.
 
 Thirty languages
 The interface is localized in thirty languages (English, Slovenian, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Arabic, Hebrew, Persian, Urdu, Hindi, Indonesian, Dutch and Thai), switchable live from the toolbar. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.","দক্ষ ব্যবহারকারী ও অ্যাডমিনদের জন্য Windows-এর বিনামূল্যের ওপেন সোর্স শেল। এক উইন্ডোতে টার্মিনাল, টেক্সট এডিটর, সার্চ আর অ্যাডমিন টুলসহ ফাইল ম্যানেজার হিসেবে KillerShell ব্যবহার করুন, অথবা এর টাস্কবার ও ডেস্কটপও চালু করুন।
@@ -155,7 +155,7 @@ HTML ও CSV এক্সপোর্ট
 অ্যাপের ডেটা স্থানীয়ভাবে প্রক্রিয়াকৃত হয়, টেলিমেট্রি বা স্বয়ংক্রিয় আপলোড নেই। আপডেট পরীক্ষা, ডাউনলোড ও আপনার নির্বাচিত নেটওয়ার্ক সুবিধা বাইরের সংযোগ করে।
 
 থিম ও অ্যাকসেন্ট
-13টি থিম, 62টি রূপ: Dark, Light, Black, 98SE, Trash Polka, Exposure ও Bruised-এ 8টি করে অ্যাকসেন্ট রং আছে। অন্য 6টির স্থির প্যালেট। পুনরায় চালু না করেই বদলান। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।
+13টি থিম, 69টি রূপ: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised ও Sepulchre-এ 8টি করে অ্যাকসেন্ট রং আছে। অন্য 5টির স্থির প্যালেট। পুনরায় চালু না করেই বদলান। থিম মেনু থেকে ফিল্ম গ্রেইন চালু বা বন্ধ করা যায়।
 
 ত্রিশটি ভাষা
 ইন্টারফেস ত্রিশটি ভাষায় স্থানীয়কৃত (ইংরেজি, স্লোভেনীয়, স্প্যানিশ, জার্মান, ফরাসি, হাঙ্গেরীয়, ইতালীয়, তুর্কি, ভিয়েতনামি, পোলিশ, চেক, জাপানি, সনাতন ও সরলীকৃত চীনা, বাংলা, রুশ, কাজাখ, কোরিয়ান, ইউক্রেনীয়, নরওয়েজীয় (বোকমাল), সুইডিশ, ব্রাজিলীয় পর্তুগিজ, আরবি, হিব্রু, ফার্সি, উর্দু, হিন্দি, ইন্দোনেশীয়, ডাচ এবং থাই), টুলবার থেকে লাইভ বদলানো যায়। আরবি, হিব্রু, ফার্সি এবং উর্দু পুরো ইন্টারফেসকে ডান থেকে বামে সাজায়।","Bezplatný open-source shell pro Windows, určený pokročilým uživatelům a správcům. Používejte KillerShell jako správce souborů s terminály, textovým editorem, hledáním a nástroji pro správu v jednom okně, nebo si zapněte i jeho hlavní panel a plochu.
@@ -234,7 +234,7 @@ Soukromí už v návrhu
 Data aplikace se zpracovávají místně, bez telemetrie a automatického odesílání. Kontroly aktualizací, stahování a zvolené síťové funkce navazují externí spojení.
 
 Motivy & akcenty
-13 motivů, 62 vzhledů: Dark, Light, Black, 98SE, Trash Polka, Exposure a Bruised má každý 8 barev akcentu. Ostatních 6 má pevné palety. Přepínejte bez restartu. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.
+13 motivů, 69 vzhledů: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised a Sepulchre mají každý 8 barev akcentu. Ostatních 5 má pevné palety. Přepínejte bez restartu. Nabídka motivů umožňuje zapnout nebo vypnout filmové zrno.
 
 Třicet jazyků
 Rozhraní je lokalizováno do třiceti jazyků (angličtina, slovinština, španělština, němčina, francouzština, maďarština, italština, turečtina, vietnamština, polština, čeština, japonština, tradiční a zjednodušená čínština, bengálština, ruština, kazaština, korejština, ukrajinština, norština (bokmål), švédština, brazilská portugalština, arabština, hebrejština, perština, urdština, hindština, indonéština, nizozemština a thajština) a přepíná se za běhu z panelu nástrojů. Arabština, hebrejština, perština a urdština obracejí celé rozhraní zprava doleva.","Kostenlose Open-Source-Shell für Windows, für Power-User und Admins. Nutze KillerShell als Dateimanager mit Terminals, Texteditor, Suche und Verwaltungswerkzeugen in einem Fenster, oder schalte auch die Taskleiste und den Desktop von KillerShell ein.
@@ -313,7 +313,7 @@ Privat by Design
 App-Daten werden lokal verarbeitet, ohne Telemetrie oder automatische Uploads. Updateprüfungen, Downloads und gewählte Netzwerkfunktionen stellen externe Verbindungen her.
 
 Themes & Akzente
-13 Designs, 62 Varianten: Dark, Light, Black, 98SE, Trash Polka, Exposure und Bruised haben jeweils 8 Akzentfarben. Die anderen 6 haben feste Paletten. Wechsel ohne Neustart. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.
+13 Designs, 69 Varianten: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised und Sepulchre haben jeweils 8 Akzentfarben. Die anderen 5 haben feste Paletten. Wechsel ohne Neustart. Im Themenmenü lässt sich Filmkorn ein- oder ausschalten.
 
 Dreißig Sprachen
 Die Oberfläche ist in dreißig Sprachen lokalisiert (Englisch, Slowenisch, Spanisch, Deutsch, Französisch, Ungarisch, Italienisch, Türkisch, Vietnamesisch, Polnisch, Tschechisch, Japanisch, Chinesisch traditionell und vereinfacht, Bengalisch, Russisch, Kasachisch, Koreanisch, Ukrainisch, Norwegisch (Bokmål), Schwedisch, Portugiesisch (Brasilien), Arabisch, Hebräisch, Persisch, Urdu, Hindi, Indonesisch, Niederländisch und Thailändisch), live umschaltbar aus der Symbolleiste. Arabisch, Hebräisch, Persisch und Urdu stellen die gesamte Oberfläche auf Rechts-nach-links um.","Shell gratuito y de código abierto para Windows, para usuarios avanzados y administradores. Usa KillerShell como gestor de archivos con terminales, editor de texto, búsqueda y herramientas de administración en una sola ventana, o activa también su barra de tareas y su escritorio.
@@ -393,7 +393,7 @@ Privado por diseño
 Los datos se procesan localmente, sin telemetría ni subidas automáticas. Las comprobaciones de actualizaciones, las descargas y las funciones de red que elijas usar hacen conexiones externas.
 
 Temas y acentos
-13 temas, 62 apariencias: Dark, Light, Black, 98SE, Trash Polka, Exposure y Bruised tienen 8 colores de acento cada uno. Los otros 6 tienen paletas fijas. Cambia sin reiniciar. El menú de temas permite activar o desactivar Grano de película.
+13 temas, 69 apariencias: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised y Sepulchre tienen 8 colores de acento cada uno. Los otros 5 tienen paletas fijas. Cambia sin reiniciar. El menú de temas permite activar o desactivar Grano de película.
 
 Treinta idiomas
 La interfaz está localizada en treinta idiomas (inglés, esloveno, español, alemán, francés, húngaro, italiano, turco, vietnamita, polaco, checo, japonés, chino tradicional y simplificado, bengalí, ruso, kazajo, coreano, ucraniano, noruego (bokmål), sueco, portugués brasileño, árabe, hebreo, persa, urdu, hindi, indonesio, neerlandés y tailandés), cambiables en vivo desde la barra de herramientas. El árabe, el hebreo, el persa y el urdu muestran toda la interfaz de derecha a izquierda.","Shell gratuit et open source pour Windows, destiné aux utilisateurs avancés et aux administrateurs. Utilisez KillerShell comme gestionnaire de fichiers avec terminaux, éditeur de texte, recherche et outils d'administration dans une seule fenêtre, ou activez aussi sa barre des tâches et son bureau.
@@ -472,7 +472,7 @@ Privé par conception
 Les données sont traitées localement, sans télémétrie ni envoi automatique. Les recherches de mises à jour, téléchargements et fonctions réseau choisies établissent des connexions externes.
 
 Thèmes & accents
-13 thèmes, 62 apparences : Dark, Light, Black, 98SE, Trash Polka, Exposure et Bruised ont chacun 8 couleurs d'accent. Les 6 autres ont une palette fixe. Changez sans redémarrer. Le menu des thèmes permet d'activer ou de désactiver le grain de film.
+13 thèmes, 69 apparences : Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised et Sepulchre ont chacun 8 couleurs d'accent. Les 5 autres ont une palette fixe. Changez sans redémarrer. Le menu des thèmes permet d'activer ou de désactiver le grain de film.
 
 Trente langues
 L'interface est localisée en trente langues (anglais, slovène, espagnol, allemand, français, hongrois, italien, turc, vietnamien, polonais, tchèque, japonais, chinois traditionnel et simplifié, bengali, russe, kazakh, coréen, ukrainien, norvégien (bokmål), suédois, portugais brésilien, arabe, hébreu, persan, ourdou, hindi, indonésien, néerlandais et thaï), commutables en direct depuis la barre d'outils. L'arabe, l'hébreu, le persan et l'ourdou affichent toute l'interface de droite à gauche.","Ingyenes, nyílt forráskódú rendszerhéj Windowshoz, haladó felhasználóknak és rendszergazdáknak. Használja a KillerShellt fájlkezelőként, terminálokkal, szövegszerkesztővel, kereséssel és felügyeleti eszközökkel egyetlen ablakban, vagy kapcsolja be a tálcáját és az asztalát is.
@@ -552,7 +552,7 @@ Tervezés szerint privát
 Az adatok helyben dolgozódnak fel, telemetria és automatikus feltöltés nélkül. A frissítéskeresés, letöltés és választott hálózati funkciók külső kapcsolatokat létesítenek.
 
 Témák és hangsúlyok
-13 téma, 62 megjelenés: a Dark, Light, Black, 98SE, Trash Polka, Exposure és Bruised egyenként 8 kiemelőszínt kínál. A többi 6rögzített palettát használ. Váltás újraindítás nélkül. A témamenüben be- és kikapcsolható a filmszemcsézettség.
+13 téma, 69 megjelenés: a Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised és Sepulchre egyenként 8 kiemelőszínt kínál. A többi 5 rögzített palettát használ. Váltás újraindítás nélkül. A témamenüben be- és kikapcsolható a filmszemcsézettség.
 
 Harminc nyelv
 Az interfész harminc nyelvre lokalizált (angol, szlovén, spanyol, német, francia, magyar, olasz, török, vietnámi, lengyel, cseh, japán, hagyományos és egyszerűsített kínai, valamint bengáli, orosz, kazah, koreai, ukrán, norvég (bokmål), svéd, brazil portugál, arab, héber, perzsa, urdu, hindi, indonéz, holland és thai), élőben váltható az eszköztárról. Az arab, a héber, a perzsa és az urdu az egész felületet jobbról balra fordítja.","Shell gratuita e open source per Windows, per utenti esperti e amministratori. Usa KillerShell come gestore di file con terminali, editor di testo, ricerca e strumenti di amministrazione in un'unica finestra, oppure attiva anche la sua barra delle applicazioni e il suo desktop.
@@ -631,7 +631,7 @@ Privato per progettazione
 I dati sono elaborati localmente, senza telemetria o caricamenti automatici. I controlli degli aggiornamenti, i download e le funzioni di rete scelte effettuano connessioni esterne.
 
 Temi e accenti
-13 temi, 62 aspetti: Dark, Light, Black, 98SE, Trash Polka, Exposure e Bruised hanno 8 colori di accento ciascuno. Gli altri 6 hanno tavolozze fisse. Cambia senza riavviare. Il menu dei temi permette di attivare o disattivare la grana della pellicola.
+13 temi, 69 aspetti: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised e Sepulchre hanno 8 colori di accento ciascuno. Gli altri 5 hanno tavolozze fisse. Cambia senza riavviare. Il menu dei temi permette di attivare o disattivare la grana della pellicola.
 
 Trenta lingue
 L'interfaccia è localizzata in trenta lingue (inglese, sloveno, spagnolo, tedesco, francese, ungherese, italiano, turco, vietnamita, polacco, ceco, giapponese, cinese tradizionale e semplificato, bengalese, russo, kazako, coreano, ucraino, norvegese (bokmål), svedese, portoghese brasiliano, arabo, ebraico, persiano, urdu, hindi, indonesiano, olandese e thailandese), commutabili dal vivo dalla barra degli strumenti. Arabo, ebraico, persiano e urdu dispongono l'intera interfaccia da destra a sinistra.","パワーユーザーと管理者のための、無料でオープンソースの Windows 用シェル。ターミナル、テキストエディター、検索、管理ツールをひとつのウィンドウにまとめたファイルマネージャーとして使うことも、KillerShell のタスク バーとデスクトップをオンにすることもできます。
@@ -710,7 +710,7 @@ Explorer の流儀があるところはそれに従い、ないところは組�
 データはローカルで処理し、テレメトリや自動アップロードは行いません。更新確認、ダウンロード、選択したネットワーク機能は外部と接続します。
 
 テーマとアクセント
-13 テーマ、62 通りの外観。Dark、Light、Black、98SE、Trash Polka、Exposure、Bruised は各 8 色のアクセントカラーを持ち、残る 6 テーマは固定パレットです。再起動せずに切り替えられます。 テーマメニューでフィルムグレインをオンまたはオフにできます。
+13 テーマ、69 通りの外観。Dark、Light、Black、98SE、Trash Polka、Exposure、Bruised、Sepulchre は各 8 色のアクセントカラーを持ち、残る 5 テーマは固定パレットです。再起動せずに切り替えられます。 テーマメニューでフィルムグレインをオンまたはオフにできます。
 
 30 言語
 インターフェイスは 30 言語 (英語、スロベニア語、スペイン語、ドイツ語、フランス語、ハンガリー語、イタリア語、トルコ語、ベトナム語、ポーランド語、チェコ語、日本語、繁体字と簡体字の中国語、ベンガル語、ロシア語、カザフ語、韓国語、ウクライナ語、ノルウェー語 (ブークモール)、スウェーデン語、ブラジルのポルトガル語、アラビア語、ヘブライ語、ペルシア語、ウルドゥー語、ヒンディー語、インドネシア語、オランダ語、タイ語) にローカライズされ、ツールバーからライブで切り替えられます。アラビア語、ヘブライ語、ペルシア語、ウルドゥー語では、インターフェイス全体が右から左の配置になります。","Тәжірибелі пайдаланушылар мен әкімшілерге арналған Windows үшін тегін, ашық бастапқы кодты қабықша. KillerShell-ді терминалдары, мәтін өңдегіші, іздеуі және әкімшілік құралдары бір терезеде тұрған файл басқарушысы ретінде пайдаланыңыз немесе оның тапсырмалар тақтасы мен жұмыс үстелін де қосыңыз.
@@ -789,7 +789,7 @@ Explorer-дің дағдылары бар жерде солар, ал жоқ ж�
 Қолданба деректері телеметриясыз және автоматты жүктеп жіберусіз жергілікті өңделеді. Жаңарту тексерулері, жүктеп алулар және таңдалған желілік мүмкіндіктер сыртқы байланыстар орнатады.
 
 Тақырыптар және акценттер
-13 тақырып, 62 көрініс: Dark, Light, Black, 98SE, Trash Polka, Exposure және Bruised әрқайсысында 8 екпін түсі бар. Қалған 6тақырыптың палитрасы тұрақты. Қайта іске қоспай ауыстырыңыз. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.
+13 тақырып, 69 көрініс: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised және Sepulchre әрқайсысында 8 екпін түсі бар. Қалған 5 тақырыптың палитрасы тұрақты. Қайта іске қоспай ауыстырыңыз. Тақырыптар мәзірінде пленка түйіршігін қосуға немесе өшіруге болады.
 
 Отыз тіл
 Интерфейс отыз тілге аударылған (ағылшын, словен, испан, неміс, француз, венгр, итальян, түрік, вьетнам, поляк, чех, жапон, дәстүрлі және жеңілдетілген қытай, бенгал, орыс, қазақ, корей, украин, норвег (букмол), швед, португал (Бразилия), араб, иврит, парсы, урду, хинди, индонез, нидерланд және тай) және құралдар тақтасынан бірден ауысады. Араб, иврит, парсы және урду тілдері бүкіл интерфейсті оңнан солға қарай бұрады.","Gratis skall for Windows med åpen kildekode, for avanserte brukere og administratorer. Bruk KillerShell som filbehandler med terminaler, tekstredigering, søk og administrasjonsverktøy i ett vindu, eller slå på oppgavelinjen og skrivebordet også.
@@ -868,7 +868,7 @@ Personvern fra grunnen av
 Appdata behandles lokalt, uten telemetri eller automatisk opplasting. Oppdateringssjekker, nedlastinger og nettverksfunksjoner du velger å bruke, oppretter eksterne forbindelser.
 
 Temaer & aksenter
-13 temaer, 62 uttrykk: Dark, Light, Black, 98SE, Trash Polka, Exposure og Bruised har 8 aksentfarger hver. De andre 6 har faste paletter. Bytt uten omstart. Temamenyen kan slå filmkorn av eller på.
+13 temaer, 69 uttrykk: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised og Sepulchre har 8 aksentfarger hver. De andre 5 har faste paletter. Bytt uten omstart. Temamenyen kan slå filmkorn av eller på.
 
 Tretti språk
 Grensesnittet er lokalisert til tretti språk (engelsk, slovensk, spansk, tysk, fransk, ungarsk, italiensk, tyrkisk, vietnamesisk, polsk, tsjekkisk, japansk, tradisjonell og forenklet kinesisk, bengali, russisk, kasakhisk, koreansk, ukrainsk, norsk bokmål, svensk, brasiliansk portugisisk, arabisk, hebraisk, persisk, urdu, hindi, indonesisk, nederlandsk og thai), og kan byttes live fra verktøylinjen. Arabisk, hebraisk, persisk og urdu snur hele grensesnittet fra høyre til venstre.","Darmowa powłoka open source dla Windows, dla zaawansowanych użytkowników i administratorów. Używaj KillerShell jako menedżera plików z terminalami, edytorem tekstu, wyszukiwaniem i narzędziami administracyjnymi w jednym oknie albo włącz też jego pasek zadań i pulpit.
@@ -947,7 +947,7 @@ Prywatny z założenia
 Dane są przetwarzane lokalnie, bez telemetrii i automatycznego wysyłania. Sprawdzanie aktualizacji, pobieranie i wybrane funkcje sieciowe nawiązują połączenia zewnętrzne.
 
 Motywy i akcenty
-13 motywów, 62 wyglądy: Dark, Light, Black, 98SE, Trash Polka, Exposure i Bruised mają po 8 kolorów akcentu. Pozostałe 6 ma stałe palety. Zmieniaj bez restartu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.
+13 motywów, 69 wyglądów: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised i Sepulchre mają po 8 kolorów akcentu. Pozostałe 5 ma stałe palety. Zmieniaj bez restartu. Menu motywów pozwala włączyć lub wyłączyć ziarno filmowe.
 
 Trzydzieści języków
 Interfejs jest przetłumaczony na trzydzieści języków (angielski, słoweński, hiszpański, niemiecki, francuski, węgierski, włoski, turecki, wietnamski, polski, czeski, japoński, chiński tradycyjny i uproszczony, bengalski, rosyjski, kazachski, koreański, ukraiński, norweski (bokmål), szwedzki, portugalski brazylijski, arabski, hebrajski, perski, urdu, hindi, indonezyjski, niderlandzki oraz tajski), przełączanych na żywo z paska narzędzi. Arabski, hebrajski, perski oraz urdu przełączają cały interfejs na układ od prawej do lewej.","Shell gratuito e de código aberto para Windows, para usuários avançados e administradores. Use o KillerShell como gerenciador de arquivos com terminais, editor de texto, pesquisa e ferramentas de administração em uma só janela, ou ative também a barra de tarefas e a área de trabalho dele.
@@ -1026,7 +1026,7 @@ Privado por princípio
 Os dados são processados localmente, sem telemetria nem envios automáticos. Verificações de atualização, downloads e funções de rede escolhidas fazem conexões externas.
 
 Temas & destaques
-13 temas, 62 visuais: Dark, Light, Black, 98SE, Trash Polka, Exposure e Bruised têm 8 cores de destaque cada. Os outros 6 têm paletas fixas. Troque sem reiniciar. O menu de temas permite ativar ou desativar o grão de filme.
+13 temas, 69 visuais: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised e Sepulchre têm 8 cores de destaque cada. Os outros 5 têm paletas fixas. Troque sem reiniciar. O menu de temas permite ativar ou desativar o grão de filme.
 
 Trinta idiomas
 A interface está localizada em trinta idiomas (inglês, esloveno, espanhol, alemão, francês, húngaro, italiano, turco, vietnamita, polonês, tcheco, japonês, chinês tradicional e simplificado, bengali, russo, cazaque, coreano, ucraniano, norueguês bokmål, sueco, português do Brasil, árabe, hebraico, persa, urdu, híndi, indonésio, holandês e tailandês), com troca ao vivo pela barra de ferramentas. Árabe, hebraico, persa e urdu exibem toda a interface da direita para a esquerda.","Бесплатная оболочка для Windows с открытым кодом, для опытных пользователей и администраторов. Используйте KillerShell как файловый менеджер с терминалами, текстовым редактором, поиском и средствами администрирования в одном окне или включите ещё и его панель задач и рабочий стол.
@@ -1105,7 +1105,7 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Данные обрабатываются локально, без телеметрии и автоматической отправки. Проверки обновлений, загрузки и выбранные сетевые функции создают внешние соединения.
 
 Темы и акценты
-13 тем, 62 варианта: Dark, Light, Black, 98SE, Trash Polka, Exposure и Bruised имеют по 8 акцентных цветов. Остальные 6используют фиксированные палитры. Переключение без перезапуска. В меню тем можно включить или выключить зернистость плёнки.
+13 тем, 69 вариантов: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised и Sepulchre имеют по 8 акцентных цветов. Остальные 5 используют фиксированные палитры. Переключение без перезапуска. В меню тем можно включить или выключить зернистость плёнки.
 
 Тридцать языков
 Интерфейс переведён на тридцать языков (английский, словенский, испанский, немецкий, французский, венгерский, итальянский, турецкий, вьетнамский, польский, чешский, японский, китайский традиционный и упрощённый, бенгальский, русский, казахский, корейский, украинский, норвежский (букмол), шведский, португальский (Бразилия), арабский, иврит, персидский, урду, хинди, индонезийский, нидерландский и тайский) и переключается на лету с панели инструментов. Арабский, иврит, персидский и урду разворачивают весь интерфейс справа налево.","İleri düzey kullanıcılar ve yöneticiler için ücretsiz ve açık kaynaklı Windows kabuğu. KillerShell'i terminalleri, metin düzenleyicisi, araması ve yönetim araçları tek pencerede olan bir dosya yöneticisi olarak kullanın ya da görev çubuğunu ve masaüstünü de açın.
@@ -1184,7 +1184,7 @@ Tasarım gereği özel
 Uygulama verileri telemetri ve otomatik yükleme olmadan yerel olarak işlenir. Güncelleme kontrolleri, indirmeler ve seçtiğiniz ağ özellikleri dış bağlantılar kurar.
 
 Temalar ve vurgular
-13 tema, 62 görünüm: Dark, Light, Black, 98SE, Trash Polka, Exposure ve Bruised için 8'er vurgu rengi vardır. Diğer 6 tema sabit palet kullanır. Yeniden başlatmadan değiştirin. Tema menüsünden Film Tanesi açılıp kapatılabilir.
+13 tema, 69 görünüm: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised ve Sepulchre için 8'er vurgu rengi vardır. Diğer 5 tema sabit palet kullanır. Yeniden başlatmadan değiştirin. Tema menüsünden Film Tanesi açılıp kapatılabilir.
 
 Otuz dil
 Arayüz otuz dilde yerelleştirildi (İngilizce, İspanyolca, Almanca, Fransızca, Macarca, İtalyanca, Türkçe, Vietnamca, Lehçe, Çekçe, Japonca, Geleneksel ve Basitleştirilmiş Çince, Bengalce, Rusça, Kazakça, Korece, Ukraynaca, Norveççe (Bokmål), İsveççe, Brezilya Portekizcesi, Arapça, İbranice, Farsça, Urduca, Hintçe, Endonezce, Felemenkçe ve Tayca) ve araç çubuğundan canlı değiştirilebilir. Arapça, İbranice, Farsça ve Urduca tüm arayüzü sağdan sola çevirir.","Безкоштовна оболонка для Windows із відкритим кодом, для досвідчених користувачів і адміністраторів. Користуйтеся KillerShell як файловим менеджером із терміналами, текстовим редактором, пошуком і засобами адміністрування в одному вікні або ввімкніть ще й його панель завдань і робочий стіл.
@@ -1263,7 +1263,7 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Дані обробляються локально, без телеметрії й автоматичного надсилання. Перевірки оновлень, завантаження й вибрані мережеві функції створюють зовнішні з'єднання.
 
 Теми & акценти
-13 тем, 62 вигляди: Dark, Light, Black, 98SE, Trash Polka, Exposure і Bruised мають по 8 кольорів акценту. Інші 6мають фіксовані палітри. Перемикайте без перезапуску. У меню тем можна ввімкнути або вимкнути зернистість плівки.
+13 тем, 69 виглядів: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised і Sepulchre мають по 8 кольорів акценту. Інші 5 мають фіксовані палітри. Перемикайте без перезапуску. У меню тем можна ввімкнути або вимкнути зернистість плівки.
 
 Тридцять мов
 Інтерфейс локалізовано тридцятьма мовами (англійська, словенська, іспанська, німецька, французька, угорська, італійська, турецька, в'єтнамська, польська, чеська, японська, китайська традиційна та спрощена, бенгальська, російська, казахська, корейська, українська, норвезька (букмол), шведська, бразильська португальська, арабська, іврит, перська, урду, гінді, індонезійська, нідерландська та тайська), перемикання наживо на панелі інструментів. Арабська, іврит, перська та урду розгортають увесь інтерфейс справа наліво.","Shell mã nguồn mở, miễn phí cho Windows, dành cho người dùng chuyên sâu và quản trị viên. Dùng KillerShell làm trình quản lý tệp với terminal, trình soạn thảo văn bản, tìm kiếm và công cụ quản trị trong một cửa sổ, hoặc bật thêm thanh tác vụ và màn hình nền của nó.
@@ -1342,7 +1342,7 @@ Riêng tư ngay từ thiết kế
 Dữ liệu được xử lý cục bộ, không có đo từ xa hay tự động tải lên. Kiểm tra cập nhật, tải xuống và các tính năng mạng bạn chọn sử dụng sẽ kết nối ra bên ngoài.
 
 Giao diện & màu nhấn
-13 giao diện, 62 kiểu: Dark, Light, Black, 98SE, Trash Polka, Exposure và Bruised có 8 màu nhấn mỗi giao diện. 6 giao diện còn lại có bảng màu cố định. Chuyển ngay không cần khởi động lại. Menu chủ đề cho phép bật hoặc tắt hạt phim.
+13 giao diện, 69 kiểu: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised và Sepulchre có 8 màu nhấn mỗi giao diện. 5 giao diện còn lại có bảng màu cố định. Chuyển ngay không cần khởi động lại. Menu chủ đề cho phép bật hoặc tắt hạt phim.
 
 Ba mươi ngôn ngữ
 Giao diện được bản địa hóa sang ba mươi ngôn ngữ (tiếng Anh, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Hungary, tiếng Ý, tiếng Thổ Nhĩ Kỳ, tiếng Việt, tiếng Ba Lan, tiếng Séc, tiếng Nhật, tiếng Trung Phồn thể và Giản thể, tiếng Bengal, tiếng Nga, tiếng Kazakh, tiếng Hàn, tiếng Ukraina, tiếng Na Uy (Bokmål), tiếng Thụy Điển, tiếng Bồ Đào Nha (Brazil), tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư, tiếng Urdu, tiếng Hindi, tiếng Indonesia, tiếng Hà Lan và tiếng Thái), có thể chuyển đổi theo thời gian thực từ thanh công cụ. Tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư và tiếng Urdu chuyển toàn bộ giao diện sang bố cục từ phải sang trái.","免费开源的 Windows 外壳，面向高级用户和管理员。可以把 KillerShell 当作文件管理器，在一个窗口里使用终端、文本编辑器、搜索和管理工具，也可以再打开它的任务栏和桌面。
@@ -1421,7 +1421,7 @@ HTML 与 CSV 导出
 数据在本地处理，不发送遥测数据，也不会自动上传。更新检查、下载和您选用的网络功能会建立外部连接。
 
 主题与强调色
-13 种主题，62 种外观：Dark、Light、Black、98SE、Trash Polka、Exposure 和 Bruised 各有 8 种强调色，其他 6 种主题使用固定调色板。无需重启即可切换。 主题菜单可开启或关闭胶片颗粒。
+13 种主题，69 种外观：Dark、Light、Black、98SE、Trash Polka、Exposure、Bruised 和 Sepulchre 各有 8 种强调色，其他 5 种主题使用固定调色板。无需重启即可切换。 主题菜单可开启或关闭胶片颗粒。
 
 三十种语言
 界面已本地化为三十种语言（英语、斯洛文尼亚语、西班牙语、德语、法语、匈牙利语、意大利语、土耳其语、越南语、波兰语、捷克语、日语、繁简中文、孟加拉语、俄语、哈萨克语、韩语、乌克兰语、挪威语（博克马尔语）、瑞典语、巴西葡萄牙语、阿拉伯语、希伯来语、波斯语、乌尔都语、印地语、印度尼西亚语、荷兰语和泰语），可从工具栏实时切换。阿拉伯语、希伯来语、波斯语和乌尔都语会让整个界面从右向左排列。","免費開源的 Windows 殼層，適合進階使用者和系統管理員。可以把 KillerShell 當作檔案管理員，在一個視窗裡使用終端機、文字編輯器、搜尋和管理工具，也可以再開啟它的工作列和桌面。
@@ -1500,7 +1500,7 @@ HTML 與 CSV 匯出
 資料在本機處理，不傳送遙測資料，也不會自動上傳。更新檢查、下載和您選用的網路功能會建立外部連線。
 
 主題與強調色
-13 種主題，62 種外觀：Dark、Light、Black、98SE、Trash Polka、Exposure 和 Bruised 各有 8 種強調色，其他 6 種主題使用固定調色盤。不必重新啟動即可切換。 主題選單可開啟或關閉膠片顆粒。
+13 種主題，69 種外觀：Dark、Light、Black、98SE、Trash Polka、Exposure、Bruised 和 Sepulchre 各有 8 種強調色，其他 5 種主題使用固定調色盤。不必重新啟動即可切換。 主題選單可開啟或關閉膠片顆粒。
 
 三十種語言
 介面已在地化為三十種語言（英語、斯洛維尼亞語、西班牙語、德語、法語、匈牙利語、義大利語、土耳其語、越南語、波蘭語、捷克語、日語、繁簡中文、孟加拉語、俄語、哈薩克語、韓語、烏克蘭語、挪威語（博克馬爾語）、瑞典語、巴西葡萄牙語、阿拉伯語、希伯來語、波斯語、烏爾都語、印地語、印尼語、荷蘭語與泰語），可從工具列即時切換。阿拉伯語、希伯來語、波斯語與烏爾都語會讓整個介面從右向左排列。","Brezplačna odprtokodna lupina za Windows za napredne uporabnike in skrbnike. KillerShell uporabljajte kot upravitelja datotek s terminali, urejevalnikom besedila, iskanjem in skrbniškimi orodji v enem oknu ali vklopite še njegovo opravilno vrstico in namizje.
@@ -1579,7 +1579,7 @@ Zasebnost v zasnovi
 Podatki aplikacije se obdelujejo lokalno brez telemetrije ali samodejnega pošiljanja. Preverjanje posodobitev, prenosi in izbrane omrežne funkcije vzpostavljajo zunanje povezave.
 
 Teme in poudarki
-13 tem, 62 videzov: Temna, Svetla, Črna, 98SE, Trash Polka, Exposure in Bruised imajo vsaka 8 poudarkov. Drugih 6 ima določene palete. Preklopite takoj brez ponovnega zagona. Meni tem omogoča vklop ali izklop filmske zrnatosti.
+13 tem, 69 videzov: Temna, Svetla, Črna, 98SE, Trash Polka, Exposure, Bruised in Sepulchre imajo vsaka 8 poudarkov. Drugih 5 ima določene palete. Preklopite takoj brez ponovnega zagona. Meni tem omogoča vklop ali izklop filmske zrnatosti.
 
 Trideset jezikov
 Vmesnik je preveden v trideset jezikov: angleščino, španščino, nemščino, francoščino, madžarščino, italijanščino, turščino, vietnamščino, poljščino, češčino, japonščino, tradicionalno in poenostavljeno kitajščino, bengalščino, ruščino, kazaščino, korejščino, ukrajinščino, norveščino (bokmål), brazilsko portugalščino, švedščino, slovenščino, arabščino, hebrejščino, perzijščino, urdujščino, hindijščino, indonezijščino, nizozemščino in tajščino. Preklop je takojšen iz orodne vrstice. Arabščina, hebrejščina, perzijščina in urdujščina obrnejo celoten vmesnik z desne proti levi.","Gratis skal för Windows med öppen källkod, för avancerade användare och administratörer. Använd KillerShell som filhanterare med terminaler, textredigerare, sökning och administrationsverktyg i ett fönster, eller slå på dess aktivitetsfält och skrivbord också.
@@ -1658,7 +1658,7 @@ Privat från grunden
 Appdata behandlas lokalt, utan telemetri eller automatisk uppladdning. Uppdateringskontroller, nedladdningar och nätverksfunktioner som du väljer att använda gör externa anslutningar.
 
 Teman och accenter
-13 teman, 62 utseenden: Mörkt, Ljust, Svart, 98SE, Trash Polka, Exposure och Bruised har vardera 8 accentfärger. De övriga 6 har fasta paletter. Byt live utan omstart. I temamenyn kan du slå på eller av Filmkorn.
+13 teman, 69 utseenden: Mörkt, Ljust, Svart, 98SE, Trash Polka, Exposure, Bruised och Sepulchre har vardera 8 accentfärger. De övriga 5 har fasta paletter. Byt live utan omstart. I temamenyn kan du slå på eller av Filmkorn.
 
 Trettio språk
 Gränssnittet är lokaliserat till trettio språk (engelska, slovenska, spanska, tyska, franska, ungerska, italienska, turkiska, vietnamesiska, polska, tjeckiska, japanska, kinesiska traditionell och förenklad, bengali, ryska, kazakiska, koreanska, ukrainska, norska (bokmål), svenska, brasiliansk portugisiska, arabiska, hebreiska, persiska, urdu, hindi, indonesiska, nederländska och thailändska), och kan bytas live från verktygsfältet. Arabiska, hebreiska, persiska och urdu vänder hela gränssnittet från höger till vänster. ","고급 사용자와 관리자를 위한 무료 오픈 소스 Windows용 셸입니다. 터미널, 텍스트 편집기, 검색, 관리 도구를 한 창에 모은 파일 관리자로 KillerShell을 사용하거나, 작업 표시줄과 바탕 화면까지 켜서 사용하세요.
@@ -1737,7 +1737,7 @@ HTML 및 CSV 내보내기
 앱 데이터는 로컬에서 처리되며 원격 측정이나 자동 업로드가 없습니다. 업데이트 확인, 다운로드, 사용자가 선택해 쓰는 네트워크 기능은 외부에 연결합니다.
 
 테마와 강조 색
-13가지 테마, 62가지 모습. 어두운 테마, 밝은 테마, 검정, 98SE, Trash Polka, Exposure, Bruised는 각각 8가지 강조 색을 제공합니다. 나머지 6가지는 고정된 팔레트를 씁니다. 다시 시작하지 않고 즉시 전환할 수 있습니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.
+13가지 테마, 69가지 모습. 어두운 테마, 밝은 테마, 검정, 98SE, Trash Polka, Exposure, Bruised, Sepulchre는 각각 8가지 강조 색을 제공합니다. 나머지 5가지는 고정된 팔레트를 씁니다. 다시 시작하지 않고 즉시 전환할 수 있습니다. 테마 메뉴에서 필름 그레인을 켜거나 끌 수 있습니다.
 
 서른 가지 언어
 인터페이스는 서른 가지 언어로 현지화되어 있으며(영어, 슬로베니아어, 스페인어, 독일어, 프랑스어, 헝가리어, 이탈리아어, 튀르키예어, 베트남어, 폴란드어, 체코어, 일본어, 중국어 번체 및 간체, 벵골어, 러시아어, 카자흐어, 한국어, 우크라이나어, 노르웨이어(보크몰), 스웨덴어, 브라질 포르투갈어, 아랍어, 히브리어, 페르시아어, 우르두어, 힌디어, 인도네시아어, 네덜란드어, 태국어) 도구 모음에서 즉시 전환할 수 있습니다. 아랍어, 히브리어, 페르시아어, 우르두어는 인터페이스 전체를 오른쪽에서 왼쪽으로 표시합니다.","واجهة Shell مجانية ومفتوحة المصدر لنظام Windows، للمستخدمين المتقدمين والمسؤولين. استخدم KillerShell مديرًا للملفات مع طرفيات ومحرر نصوص وبحث وأدوات إدارة في نافذة واحدة، أو شغّل شريط مهامه وسطح مكتبه أيضًا.
@@ -1816,7 +1816,7 @@ HTML 및 CSV 내보내기
 تُعالَج بيانات التطبيق محليًا دون أي تتبع أو رفع تلقائي. أما التحقق من التحديثات والتنزيلات وميزات الشبكة التي تختار استخدامها فتُجري اتصالات خارجية.
 
 السمات وألوان التمييز
-13 سمة و62 مظهرًا: داكن وفاتح وأسود و98SE وTrash Polka وExposure وBruised لكل منها 8 ألوان تمييز. أما السمات الست الأخرى فلها ألوان ثابتة. بدّل مباشرة دون إعادة تشغيل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.
+13 سمة و69 مظهرًا: داكن وفاتح وأسود و98SE وTrash Polka وExposure وBruised وSepulchre لكل منها 8 ألوان تمييز. أما السمات الخمس الأخرى فلها ألوان ثابتة. بدّل مباشرة دون إعادة تشغيل. ويمكن لقائمة السمات تشغيل حبيبات الفيلم أو إيقافها.
 
 ثلاثون لغة
 الواجهة مترجمة إلى ثلاثين لغة (الإنجليزية والسلوفينية والإسبانية والألمانية والفرنسية والمجرية والإيطالية والتركية والفيتنامية والبولندية والتشيكية واليابانية والصينية التقليدية والمبسطة والبنغالية والروسية والكازاخية والكورية والأوكرانية والنرويجية (بوكمول) والسويدية والبرتغالية البرازيلية والعربية والعبرية والفارسية والأردية والهندية والإندونيسية والهولندية والتايلاندية)، ويمكن التبديل بينها مباشرة من شريط الأدوات. العربية والعبرية والفارسية والأردية تقلب الواجهة كلها من اليمين إلى اليسار.","מעטפת חינמית בקוד פתוח ל-Windows, למשתמשים מתקדמים ולמנהלי מערכת. אפשר להשתמש ב-KillerShell כמנהל קבצים עם מסופים, עורך טקסט, חיפוש וכלי ניהול בחלון אחד, או להפעיל גם את שורת המשימות ואת שולחן העבודה שלה.
@@ -1895,7 +1895,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 נתוני היישום מעובדים מקומית, בלי טלמטריה ובלי העלאות אוטומטיות. בדיקות עדכון, הורדות ותכונות רשת שבחרתם להשתמש בהן יוצרות חיבורים חיצוניים.
 
 ערכות נושא וצבעי הדגשה
-13 ערכות נושא, 62 מראות: לכל אחת מ-Dark, Light, Black, 98SE, Trash Polka, Exposure ו-Bruised יש 8 צבעי הדגשה. ל-6 האחרות יש פלטות קבועות. מחליפים בזמן אמת בלי להפעיל מחדש. מתפריט ערכת הנושא אפשר להפעיל או לכבות את גרגר הפילם.
+13 ערכות נושא, 69 מראות: לכל אחת מ-Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised ו-Sepulchre יש 8 צבעי הדגשה. ל-5 האחרות יש פלטות קבועות. מחליפים בזמן אמת בלי להפעיל מחדש. מתפריט ערכת הנושא אפשר להפעיל או לכבות את גרגר הפילם.
 
 שלושים שפות
 הממשק מותאם לשלושים שפות (אנגלית, סלובנית, ספרדית, גרמנית, צרפתית, הונגרית, איטלקית, טורקית, וייטנאמית, פולנית, צ'כית, יפנית, סינית מסורתית ומפושטת, בנגלית, רוסית, קזחית, קוריאנית, אוקראינית, נורווגית (בוקמול), שוודית, פורטוגזית ברזילאית, ערבית, עברית, פרסית, אורדו, הינדית, אינדונזית, הולנדית ותאית), עם החלפה חיה מסרגל הכלים. בערבית, בעברית, בפרסית ובאורדו כל הממשק הופך לימין לשמאל.","پوسته رایگان و متن‌باز برای Windows، ویژه کاربران حرفه‌ای و مدیران سیستم. از KillerShell به‌عنوان مدیر فایل با ترمینال، ویرایشگر متن، جستجو و ابزارهای مدیریتی در یک پنجره استفاده کنید، یا نوار وظیفه و میز کار آن را هم روشن کنید.
@@ -1974,7 +1974,7 @@ Ctrl+K را بزنید و آنچه لازم دارید را تایپ کنید. �
 داده‌های برنامه به‌صورت محلی پردازش می‌شوند، بدون ارسال داده و بدون بارگذاری خودکار. بررسی به‌روزرسانی، دانلودها و قابلیت‌های شبکه‌ای که خودتان استفاده کنید، ارتباط بیرونی برقرار می‌کنند.
 
 زمینه‌ها و رنگ‌های تأکید
-13 زمینه، 62 ظاهر: Dark، Light، Black، 98SE، Trash Polka، Exposure و Bruised هرکدام 8 رنگ تأکید دارند. 6 زمینه دیگر پالت ثابت دارند. بدون راه‌اندازی مجدد و به‌صورت زنده عوض می‌شوند. از منوی زمینه می‌توانید Film Grain را روشن یا خاموش کنید.
+13 زمینه، 69 ظاهر: Dark، Light، Black، 98SE، Trash Polka، Exposure، Bruised و Sepulchre هرکدام 8 رنگ تأکید دارند. 5 زمینه دیگر پالت ثابت دارند. بدون راه‌اندازی مجدد و به‌صورت زنده عوض می‌شوند. از منوی زمینه می‌توانید Film Grain را روشن یا خاموش کنید.
 
 سی زبان
 رابط کاربری به سی زبان بومی‌سازی شده است (انگلیسی، اسلوونیایی، اسپانیایی، آلمانی، فرانسوی، مجاری، ایتالیایی، ترکی، ویتنامی، لهستانی، چکی، ژاپنی، چینی سنتی و ساده، بنگالی، روسی، قزاقی، کره‌ای، اوکراینی، نروژی (بوک‌مال)، سوئدی، پرتغالی برزیلی، عربی، عبری، فارسی، اردو، هندی، اندونزیایی، هلندی و تایلندی) و از نوار ابزار به‌صورت زنده قابل تغییر است. عربی، عبری، فارسی و اردو کل رابط را راست‌به‌چپ می‌کنند.","ماہر صارفین اور ایڈمنز کے لیے Windows کا مفت اور اوپن سورس شیل۔ KillerShell کو ایک ہی ونڈو میں ٹرمینل، ٹیکسٹ ایڈیٹر، تلاش اور ایڈمن ٹولز والے فائل مینیجر کے طور پر استعمال کریں، یا اس کا ٹاسک بار اور ڈیسک ٹاپ بھی آن کریں۔
@@ -2053,7 +2053,7 @@ HTML اور CSV برآمد
 ایپ کا ڈیٹا مقامی طور پر پراسیس ہوتا ہے، نہ کوئی ٹیلیمیٹری اور نہ خودکار اپ لوڈز۔ اپ ڈیٹ کی جانچ، ڈاؤن لوڈز اور نیٹ ورک فیچرز جو آپ خود استعمال کرنا چنیں، بیرونی کنکشن بناتے ہیں۔
 
 تھیمز اور نمایاں رنگ
-13 تھیمز، 62 انداز: Dark، Light، Black، 98SE، Trash Polka، Exposure اور Bruised میں سے ہر ایک کے 8 نمایاں رنگ ہیں۔ باقی 6 کے رنگ طے شدہ ہیں۔ ری اسٹارٹ کیے بغیر لائیو بدلیں۔ تھیم مینو سے فلم گرین آن یا آف کیا جا سکتا ہے۔
+13 تھیمز، 69 انداز: Dark، Light، Black، 98SE، Trash Polka، Exposure، Bruised اور Sepulchre میں سے ہر ایک کے 8 نمایاں رنگ ہیں۔ باقی 5 کے رنگ طے شدہ ہیں۔ ری اسٹارٹ کیے بغیر لائیو بدلیں۔ تھیم مینو سے فلم گرین آن یا آف کیا جا سکتا ہے۔
 
 تیس زبانیں
 انٹرفیس تیس زبانوں میں دستیاب ہے (انگریزی، سلووینی، ہسپانوی، جرمن، فرانسیسی، ہنگرین، اطالوی، ترکی، ویتنامی، پولش، چیک، جاپانی، روایتی اور سادہ چینی، بنگالی، روسی، قازق، کوریائی، یوکرینی، نارویجین (Bokmål)، سویڈش، برازیلی پرتگالی، عربی، عبرانی، فارسی، اردو، ہندی، انڈونیشیائی، ڈچ اور تھائی)، جو ٹول بار سے لائیو بدلی جا سکتی ہیں۔ عربی، عبرانی، فارسی اور اردو پورے انٹرفیس کو دائیں سے بائیں کر دیتی ہیں۔","पावर यूज़र और एडमिन के लिए Windows का मुफ़्त और ओपन-सोर्स शेल। KillerShell को एक ही विंडो में टर्मिनल, टेक्स्ट एडिटर, खोज और एडमिन टूल वाले फ़ाइल मैनेजर की तरह इस्तेमाल करें, या इसका टास्कबार और डेस्कटॉप भी चालू करें।
@@ -2132,7 +2132,7 @@ HTML और CSV निर्यात
 ऐप का डेटा स्थानीय रूप से प्रोसेस होता है, कोई टेलीमेट्री या स्वचालित अपलोड नहीं। अपडेट जाँच, डाउनलोड और आपके चुने हुए नेटवर्क फ़ीचर बाहरी कनेक्शन बनाते हैं।
 
 थीम और एक्सेंट
-13 थीम, 62 रूप: Dark, Light, Black, 98SE, Trash Polka, Exposure और Bruised में से हर एक के 8 एक्सेंट रंग हैं। बाकी 6 के पैलेट तय हैं। बिना रीस्टार्ट किए लाइव बदलें। थीम मेनू से फ़िल्म ग्रेन चालू या बंद किया जा सकता है।
+13 थीम, 69 रूप: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised और Sepulchre में से हर एक के 8 एक्सेंट रंग हैं। बाकी 5 के पैलेट तय हैं। बिना रीस्टार्ट किए लाइव बदलें। थीम मेनू से फ़िल्म ग्रेन चालू या बंद किया जा सकता है।
 
 तीस भाषाएँ
 इंटरफ़ेस तीस भाषाओं में उपलब्ध है (अंग्रेज़ी, स्लोवेनियाई, स्पैनिश, जर्मन, फ़्रेंच, हंगेरियन, इतालवी, तुर्की, वियतनामी, पोलिश, चेक, जापानी, पारंपरिक और सरलीकृत चीनी, बांग्ला, रूसी, कज़ाख़, कोरियाई, यूक्रेनी, नॉर्वेजियन (बोकमाल), स्वीडिश, ब्राज़ीलियाई पुर्तगाली, अरबी, हिब्रू, फ़ारसी, उर्दू, हिंदी, इंडोनेशियाई, डच और थाई), जिन्हें टूलबार से लाइव बदला जा सकता है। अरबी, हिब्रू, फ़ारसी और उर्दू में पूरा इंटरफ़ेस दाएँ से बाएँ हो जाता है।","Shell gratis dan sumber terbuka untuk Windows, bagi pengguna mahir dan admin. Gunakan KillerShell sebagai pengelola file dengan terminal, editor teks, pencarian, dan alat administrasi dalam satu jendela, atau aktifkan juga bilah tugas dan desktopnya.
@@ -2211,7 +2211,7 @@ Privat sejak awal
 Data aplikasi diproses secara lokal, tanpa telemetri atau unggahan otomatis. Pemeriksaan pembaruan, unduhan, dan fitur jaringan yang Anda pilih untuk digunakan akan membuat koneksi eksternal.
 
 Tema & aksen
-13 tema, 62 tampilan: Dark, Light, Black, 98SE, Trash Polka, Exposure, dan Bruised masing-masing memiliki 8 warna aksen. 6 lainnya memiliki palet tetap. Beralih secara langsung tanpa memulai ulang. Menu tema dapat mengaktifkan atau menonaktifkan Film Grain.
+13 tema, 69 tampilan: Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised, dan Sepulchre masing-masing memiliki 8 warna aksen. 5 lainnya memiliki palet tetap. Beralih secara langsung tanpa memulai ulang. Menu tema dapat mengaktifkan atau menonaktifkan Film Grain.
 
 Tiga puluh bahasa
 Antarmuka dilokalkan dalam tiga puluh bahasa (Inggris, Slovenia, Spanyol, Jerman, Prancis, Hungaria, Italia, Turki, Vietnam, Polandia, Ceko, Jepang, Tionghoa Tradisional dan Sederhana, Bengali, Rusia, Kazakh, Korea, Ukraina, Norwegia (Bokmål), Swedia, Portugis Brasil, Arab, Ibrani, Persia, Urdu, Hindi, Indonesia, Belanda, dan Thai), dapat diganti langsung dari toolbar. Bahasa Arab, Ibrani, Persia, dan Urdu membalik seluruh antarmuka menjadi kanan ke kiri.","Gratis en opensource Windows-shell voor gevorderde gebruikers en beheerders. Gebruik KillerShell als bestandsbeheerder met terminals, een teksteditor, zoeken en beheerhulpmiddelen in één venster, of zet ook de taakbalk en het bureaublad ervan aan.
@@ -2290,7 +2290,7 @@ Privé vanaf het begin
 De gegevens van de app worden op je pc verwerkt, zonder telemetrie of automatische uploads. Updatecontroles, downloads en netwerkfuncties die je zelf gebruikt, maken verbinding met internet.
 
 Thema's en accenten
-13 thema's, 62 uiterlijken: Donker, Licht, Zwart, 98SE, Trash Polka, Exposure en Bruised hebben elk 8 accentkleuren. De andere 6 hebben een vast palet. Wissel meteen, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.
+13 thema's, 69 uiterlijken: Donker, Licht, Zwart, 98SE, Trash Polka, Exposure, Bruised en Sepulchre hebben elk 8 accentkleuren. De andere 5 hebben een vast palet. Wissel meteen, zonder opnieuw te starten. In het themamenu zet je Filmkorrel aan of uit.
 
 Dertig talen
 De interface is vertaald in dertig talen (Engels, Sloveens, Spaans, Duits, Frans, Hongaars, Italiaans, Turks, Vietnamees, Pools, Tsjechisch, Japans, traditioneel en vereenvoudigd Chinees, Bengaals, Russisch, Kazachs, Koreaans, Oekraïens, Noors (Bokmål), Zweeds, Braziliaans-Portugees, Arabisch, Hebreeuws, Perzisch, Urdu, Hindi, Indonesisch, Nederlands en Thai), en je wisselt meteen vanaf de werkbalk. Arabisch, Hebreeuws, Perzisch en Urdu zetten de hele interface van rechts naar links.","เชลล์ Windows แบบโอเพนซอร์สที่ใช้ได้ฟรีสำหรับผู้ใช้ระดับสูงและผู้ดูแลระบบ ใช้ KillerShell เป็นตัวจัดการไฟล์ที่มีเทอร์มินัล ตัวแก้ไขข้อความ การค้นหา และเครื่องมือดูแลระบบในหน้าต่างเดียว หรือเปิดใช้แถบงานและเดสก์ท็อปของ KillerShell ด้วยก็ได้
@@ -2369,7 +2369,7 @@ Ctrl+F12 เปิดบันทึกแอปพลิเคชัน ระ�
 ข้อมูลของแอปประมวลผลในเครื่อง ไม่มีการส่งข้อมูลการใช้งานหรืออัปโหลดอัตโนมัติ การตรวจหาอัปเดต การดาวน์โหลด และคุณลักษณะเครือข่ายที่เลือกใช้จะเชื่อมต่อกับภายนอก
 
 ธีมและสีเน้น
-13 ธีม 62 รูปลักษณ์ มืด สว่าง ดำ 98SE Trash Polka Exposure และ Bruised มีสีเน้นธีมละ 8 สี อีก 6 ธีมมีชุดสีตายตัว สลับได้ทันทีโดยไม่ต้องเริ่มใหม่ เมนูธีมเปิดหรือปิดเม็ดฟิล์มได้
+13 ธีม 69 รูปลักษณ์ มืด สว่าง ดำ 98SE Trash Polka Exposure Bruised และ Sepulchre มีสีเน้นธีมละ 8 สี อีก 5 ธีมมีชุดสีตายตัว สลับได้ทันทีโดยไม่ต้องเริ่มใหม่ เมนูธีมเปิดหรือปิดเม็ดฟิล์มได้
 
 สามสิบภาษา
 อินเทอร์เฟซแปลเป็นสามสิบภาษา (อังกฤษ สโลวีเนีย สเปน เยอรมัน ฝรั่งเศส ฮังการี อิตาลี ตุรกี เวียดนาม โปแลนด์ เช็ก ญี่ปุ่น จีนตัวเต็มและตัวย่อ เบงกาลี รัสเซีย คาซัค เกาหลี ยูเครน นอร์เวย์ (บุ๊กมอล) สวีเดน โปรตุเกสแบบบราซิล อาหรับ ฮีบรู เปอร์เซีย อูรดู ฮินดี อินโดนีเซีย ดัตช์ และไทย) สลับได้ทันทีจากแถบเครื่องมือ ภาษาอาหรับ ฮีบรู เปอร์เซีย และอูรดูจะเปลี่ยนทั้งอินเทอร์เฟซให้เรียงจากขวาไปซ้าย"
@@ -2384,7 +2384,7 @@ ProductFeatures7,Text,Export: HTML report or CSV,এক্সপোর্ট: HT
 ProductFeatures8,Text,"Processes: F9, with services and live CPU/RAM","প্রসেস: F9, সার্ভিস ও লাইভ CPU/RAM সহ","Procesy: F9, se službami a živým CPU/RAM","Prozesse: F9, mit Diensten und Live-CPU/RAM","Procesos: F9, con servicios y CPU/RAM en vivo","Processus : F9, avec services et CPU/RAM en direct","Folyamatok: F9, szolgáltatásokkal és élő CPU/RAM-mal","Processi: F9, con servizi e CPU/RAM in tempo reale",プロセス：F9 で、サービスとライブな CPU/RAM 付き,"Процестер: F9, қызметтермен және тірі CPU/RAM көрсеткішімен","Prosesser: F9, med tjenester og levende CPU/RAM","Procesy: F9, z usługami i CPU/RAM na żywo","Processos: F9, com serviços e CPU/RAM ao vivo","Процессы: F9, со службами и живыми CPU/RAM","İşlemler: F9, hizmetler ve canlı CPU/RAM ile","Процеси: F9, зі службами та живим CPU/RAM","Tiến trình: F9, kèm dịch vụ và CPU/RAM trực tiếp",进程：按 F9，含服务和实时 CPU/RAM,處理程序：按 F9，含服務和即時 CPU/RAM,"Procesi: F9, s storitvami in sprotnimi podatki CPU/RAM","Processer: F9, med tjänster och live-CPU/RAM","프로세스: F9, 서비스와 실시간 CPU/RAM",العمليات: F9، مع الخدمات واستخدام المعالج والذاكرة مباشرة,"תהליכים: F9, עם שירותים ומעבד וזיכרון בזמן אמת",فرایندها: F9، همراه با سرویس‌ها و CPU/RAM زنده,پروسیسز: F9، سروسز اور لائیو CPU/RAM کے ساتھ,"प्रोसेस: F9, सेवाओं और लाइव CPU/RAM के साथ","Proses: F9, dengan layanan dan CPU/RAM langsung","Processen: F9, met services en live CPU en RAM",กระบวนการ: F9 พร้อมบริการและ CPU/RAM แบบสด
 ProductFeatures9,Text,"Registry: Ctrl+F11, lazy-loaded tree with search","রেজিস্ট্রি: Ctrl+F11, সার্চসহ প্রয়োজনমতো লোড হওয়া ট্রি","Registr: Ctrl+F11, líně načítaný strom s hledáním","Registry: Ctrl+F11, verzögert geladener Baum mit Suche","Registro: Ctrl+F11, árbol de carga diferida con búsqueda","Registre : Ctrl+F11, arborescence chargée à la demande avec recherche","Rendszerleíró adatbázis: Ctrl+F11, lustán betöltött fa kereséssel","Registro: Ctrl+F11, albero a caricamento pigro con ricerca",レジストリ：Ctrl+F11 で、検索付きの遅延読み込みツリー,"Тізілім: Ctrl+F11, іздеуі бар кешіктіріп жүктелетін ағаш","Register: Ctrl+F11, tre med lat innlasting og søk","Rejestr: Ctrl+F11, leniwie ładowane drzewo z wyszukiwaniem","Registro: Ctrl+F11, árvore com carregamento sob demanda e pesquisa","Реестр: Ctrl+F11, лениво загружаемое дерево с поиском","Kayıt defteri: Ctrl+F11, aramalı ve gerektikçe yüklenen ağaç","Реєстр: Ctrl+F11, дерево з поступовим завантаженням і пошуком","Registry: Ctrl+F11, cây tải theo nhu cầu có chức năng tìm kiếm",注册表：按 Ctrl+F11，按需加载的树，带搜索,登錄檔：按 Ctrl+F11，依需載入的樹，附搜尋,"Register: Ctrl+F11, sproti naloženo drevo z iskanjem","Register: Ctrl+F11, trädvy som läses in vid behov, med sökning","레지스트리: Ctrl+F11, 검색이 있는 지연 로드 트리",السجل: Ctrl+F11، شجرة تُحمَّل عند الطلب مع بحث,"רישום: Ctrl+F11, עץ נטען לפי דרישה עם חיפוש",رجیستری: Ctrl+F11، درخت بارگذاری تنبل با جست‌وجو,رجسٹری: Ctrl+F11، تلاش کے ساتھ ضرورت پر لوڈ ہونے والا ٹری,"रजिस्ट्री: Ctrl+F11, खोज वाला लेज़ी-लोडेड ट्री","Registry: Ctrl+F11, pohon dimuat bertahap dengan pencarian","Register: Ctrl+F11, structuur die per tak laadt, met zoeken",รีจิสทรี: Ctrl+F11 โครงสร้างที่โหลดเมื่อเปิดดู พร้อมการค้นหา
 ProductFeatures10,Text,"Storage: Shift+F3, a treemap of where the space went","স্টোরেজ: Shift+F3, জায়গা কোথায় গেল তার ট্রিম্যাপ","Úložiště: Shift+F3, stromová mapa toho, kam zmizelo místo","Speicher: Shift+F3, eine Treemap, die zeigt, wo der Platz geblieben ist","Almacenamiento: Shift+F3, un treemap de dónde se fue el espacio","Stockage : Shift+F3, un treemap de l'endroit où est passé l'espace","Tárhely: Shift+F3, fatérkép arról, hová került a hely","Spazio: Shift+F3, una treemap di dove è finito lo spazio",ストレージ：Shift+F3 で、容量の行き先をツリーマップ表示,"Жинақтауыш: Shift+F3, орынның қайда кеткенін көрсететін карта","Lagring: Shift+F3, et trekart over hvor plassen gikk","Pamięć masowa: Shift+F3, mapa drzewa pokazująca, gdzie zniknęło miejsce","Armazenamento: Shift+F3, um treemap de onde o espaço foi parar","Хранилище: Shift+F3, карта того, куда ушло место","Depolama: Shift+F3, alanın nereye gittiğini gösteren ağaç haritası","Сховище: Shift+F3, карта того, куди поділося місце","Lưu trữ: Shift+F3, sơ đồ cây thể hiện dung lượng đã được dùng ở đâu",存储：按 Shift+F3，用树状图看空间去哪了,儲存空間：按 Shift+F3，用樹狀圖看空間去哪了,"Shramba: Shift+F3, drevesni zemljevid porabe prostora","Lagring: Shift+F3, en trädkarta över vart utrymmet tog vägen","저장 공간: Shift+F3, 공간이 어디로 갔는지 보여 주는 트리맵",التخزين: Shift+F3، خريطة شجرية لأين ذهبت المساحة,"אחסון: Shift+F3, מפת עץ של לאן נעלם המקום",ذخیره‌سازی: Shift+F3، نقشه درختی از جایی که فضا رفته است,اسٹوریج: Shift+F3، جگہ کہاں گئی اس کا ٹری میپ,"स्टोरेज: Shift+F3, ट्रीमैप में देखें जगह कहाँ गई","Penyimpanan: Shift+F3, treemap ke mana ruang terpakai","Opslag: Shift+F3, een treemap van waar de ruimte is gebleven",ที่เก็บข้อมูล: Shift+F3 ทรีแมปที่แสดงว่าพื้นที่หายไปไหน
-ProductFeatures11,Text,"Themes: 13 themes, 8 accents on seven themes (62 looks)","থিম: 13টি থিম, সাতটি থিমে 8টি অ্যাকসেন্ট (62টি রূপ)","Motivy: 13 motivů, 8 akcentů u sedmi motivů (62 vzhledů)","Themes: 13 Themes, 8 Akzente bei sieben Themes (62 Varianten)","Temas: 13 temas, 8 acentos en siete temas (62 apariencias)","Thèmes : 13 thèmes, 8 accents sur sept thèmes (62 apparences)","Témák: 13 téma, 8 kiemelőszín hét témán (62 megjelenés)","Temi: 13 temi, 8 accenti su sette temi (62 aspetti)",テーマ：13 種、7 つのテーマに 8 色のアクセント (62 通りの外観),"Тақырыптар: 13 тақырып, жеті тақырыпта 8 екпін (62 көрініс)","Temaer: 13 temaer, 8 aksenter på sju temaer (62 uttrykk)","Motywy: 13 motywów, 8 akcentów w siedmiu motywach (62 wyglądy)","Temas: 13 temas, 8 destaques em sete temas (62 visuais)","Темы: 13 тем, 8 акцентов у семи тем (62 варианта)","Temalar: 13 tema, yedi temada 8 vurgu rengi (62 görünüm)","Теми: 13 тем, 8 акцентів у семи тем (62 вигляди)","Giao diện: 13 giao diện, 8 màu nhấn trên bảy giao diện (62 kiểu)",主题：13 套主题，其中七套有 8 种强调色（62 种外观）,主題：13 套主題，其中七套有 8 種強調色（62 種外觀）,"Teme: 13 tem, 8 poudarkov pri sedmih temah (62 videzov)","Teman: 13 teman, 8 accenter på sju teman (62 utseenden)","테마: 13가지 테마, 일곱 가지 테마에 강조 색 8가지 (62가지 모습)",السمات: 13 سمة، و8 ألوان تمييز لسبع سمات (62 مظهرًا),"ערכות נושא: 13 ערכות, 8 צבעי הדגשה בשבע מהן (62 מראות)",زمینه‌ها: 13 زمینه، 8 رنگ تأکید روی هفت زمینه (62 ظاهر),تھیمز: 13 تھیمز، سات تھیمز پر 8 نمایاں رنگ (62 انداز),"थीम: 13 थीम, सात पर 8 एक्सेंट (62 रूप)","Tema: 13 tema, 8 aksen pada tujuh tema (62 tampilan)","Thema's: 13 thema's, 8 accenten op zeven thema's (62 uiterlijken)",ธีม: 13 ธีม สีเน้น 8 สีในเจ็ดธีม (62 รูปลักษณ์)
+ProductFeatures11,Text,"Themes: 13 themes, 8 accents on eight themes (69 looks)","থিম: 13টি থিম, আটটি থিমে 8টি অ্যাকসেন্ট (69টি রূপ)","Motivy: 13 motivů, 8 akcentů u osmi motivů (69 vzhledů)","Themes: 13 Themes, 8 Akzente bei acht Themes (69 Varianten)","Temas: 13 temas, 8 acentos en ocho temas (69 apariencias)","Thèmes : 13 thèmes, 8 accents sur huit thèmes (69 apparences)","Témák: 13 téma, 8 kiemelőszín nyolc témán (69 megjelenés)","Temi: 13 temi, 8 accenti su otto temi (69 aspetti)",テーマ：13 種、8 つのテーマに 8 色のアクセント (69 通りの外観),"Тақырыптар: 13 тақырып, сегіз тақырыпта 8 екпін (69 көрініс)","Temaer: 13 temaer, 8 aksenter på åtte temaer (69 uttrykk)","Motywy: 13 motywów, 8 akcentów w ośmiu motywach (69 wyglądów)","Temas: 13 temas, 8 destaques em oito temas (69 visuais)","Темы: 13 тем, 8 акцентов у восьми тем (69 вариантов)","Temalar: 13 tema, sekiz temada 8 vurgu rengi (69 görünüm)","Теми: 13 тем, 8 акцентів у восьми тем (69 виглядів)","Giao diện: 13 giao diện, 8 màu nhấn trên tám giao diện (69 kiểu)",主题：13 套主题，其中八套有 8 种强调色（69 种外观）,主題：13 套主題，其中八套有 8 種強調色（69 種外觀）,"Teme: 13 tem, 8 poudarkov pri osmih temah (69 videzov)","Teman: 13 teman, 8 accenter på åtta teman (69 utseenden)","테마: 13가지 테마, 여덟 가지 테마에 강조 색 8가지 (69가지 모습)",السمات: 13 سمة، و8 ألوان تمييز لثماني سمات (69 مظهرًا),"ערכות נושא: 13 ערכות, 8 צבעי הדגשה בשמונה מהן (69 מראות)",زمینه‌ها: 13 زمینه، 8 رنگ تأکید روی هشت زمینه (69 ظاهر),تھیمز: 13 تھیمز، آٹھ تھیمز پر 8 نمایاں رنگ (69 انداز),"थीम: 13 थीम, आठ पर 8 एक्सेंट (69 रूप)","Tema: 13 tema, 8 aksen pada delapan tema (69 tampilan)","Thema's: 13 thema's, 8 accenten op acht thema's (69 uiterlijken)",ธีม: 13 ธีม สีเน้น 8 สีในแปดธีม (69 รูปลักษณ์)
 ProductFeatures12,Text,"Taskbar and desktop: optional, with a menu of every app on the PC","টাস্কবার ও ডেস্কটপ: ঐচ্ছিক, পিসির সব অ্যাপের মেনুসহ","Hlavní panel a plocha: volitelné, s nabídkou všech aplikací v počítači","Taskleiste und Desktop: optional, mit einem Menü aller Apps auf dem PC","Barra de tareas y escritorio: opcionales, con un menú de todas las aplicaciones del PC","Barre des tâches et bureau : facultatifs, avec un menu de toutes les applications du PC","Tálca és asztal: opcionális, a számítógép összes alkalmazását tartalmazó menüvel","Barra delle applicazioni e desktop: facoltativi, con un menu di tutte le app del PC","タスク バーとデスクトップ：オプションで、PC のすべてのアプリのメニュー付き","Тапсырмалар тақтасы және жұмыс үстелі: қосымша, компьютердегі барлық қолданбаның мәзірімен","Oppgavelinje og skrivebord: valgfritt, med en meny med alle appene på PC-en","Pasek zadań i pulpit: opcjonalne, z menu wszystkich aplikacji na komputerze","Barra de tarefas e área de trabalho: opcionais, com um menu de todos os aplicativos do PC","Панель задач и рабочий стол: по желанию, с меню всех приложений компьютера","Görev çubuğu ve masaüstü: isteğe bağlı, bilgisayardaki tüm uygulamaların menüsüyle","Панель завдань і робочий стіл: за бажанням, з меню всіх програм комп'ютера","Thanh tác vụ và màn hình nền: tùy chọn, kèm menu gồm mọi ứng dụng trên PC","任务栏与桌面：可选，带有列出电脑上所有应用的菜单","工作列與桌面：選用，附有列出電腦上所有應用程式的選單","Opravilna vrstica in namizje: izbirno, z menijem vseh programov v računalniku","Aktivitetsfält och skrivbord: valfritt, med en meny med alla appar på datorn","작업 표시줄과 바탕 화면: 선택 사항, PC의 모든 앱이 있는 메뉴 포함","شريط المهام وسطح المكتب: اختياريان، مع قائمة بكل التطبيقات على الكمبيوتر","שורת המשימות ושולחן העבודה: אופציונליים, עם תפריט של כל היישומים במחשב","نوار وظیفه و میز کار: اختیاری، همراه با منویی از همه برنامه‌های رایانه","ٹاسک بار اور ڈیسک ٹاپ: اختیاری، کمپیوٹر کی ہر ایپ کے مینو کے ساتھ","टास्कबार और डेस्कटॉप: वैकल्पिक, पीसी के हर ऐप के मेनू के साथ","Bilah tugas dan desktop: opsional, dengan menu semua aplikasi di PC","Taakbalk en bureaublad: optioneel, met een menu van alle apps op de pc",แถบงานและเดสก์ท็อป: เลือกเปิดได้ พร้อมเมนูของแอปทั้งหมดในพีซี
 ProductFeatures13,Text,"Previews: read PDF, Word, Excel and text files without opening them","প্রিভিউ: PDF, Word, Excel ও টেক্সট ফাইল না খুলেই পড়ুন","Náhledy: čtení souborů PDF, Word, Excel a textových bez otevření","Vorschau: PDF-, Word-, Excel- und Textdateien lesen, ohne sie zu öffnen","Vistas previas: lee archivos PDF, Word, Excel y de texto sin abrirlos","Aperçus : lisez les fichiers PDF, Word, Excel et texte sans les ouvrir","Előnézetek: PDF-, Word-, Excel- és szövegfájlok olvasása megnyitás nélkül","Anteprime: leggi file PDF, Word, Excel e di testo senza aprirli","プレビュー：PDF、Word、Excel、テキスト ファイルを開かずに読める","Алдын ала қарау: PDF, Word, Excel және мәтін файлдарын ашпай оқу","Forhåndsvisning: les PDF-, Word-, Excel- og tekstfiler uten å åpne dem","Podglądy: czytaj pliki PDF, Word, Excel i tekstowe bez otwierania","Visualizações: leia arquivos PDF, Word, Excel e de texto sem abri-los","Просмотр: чтение файлов PDF, Word, Excel и текстовых без открытия","Önizlemeler: PDF, Word, Excel ve metin dosyalarını açmadan okuyun","Перегляд: читання файлів PDF, Word, Excel і текстових без відкриття","Xem trước: đọc tệp PDF, Word, Excel và văn bản mà không cần mở","预览：无需打开即可阅读 PDF、Word、Excel 和文本文件","預覽：不必開啟即可閱讀 PDF、Word、Excel 和文字檔","Predogledi: branje datotek PDF, Word, Excel in besedilnih datotek brez odpiranja","Förhandsvisningar: läs PDF-, Word-, Excel- och textfiler utan att öppna dem","미리 보기: PDF, Word, Excel, 텍스트 파일을 열지 않고 읽기","المعاينات: اقرأ ملفات PDF وWord وExcel والملفات النصية دون فتحها","תצוגות מקדימות: קריאת קובצי PDF, Word, Excel וטקסט בלי לפתוח אותם","پیش‌نمایش‌ها: خواندن فایل‌های PDF، Word، Excel و متنی بدون باز کردن آن‌ها","پیش منظر: PDF، Word، Excel اور ٹیکسٹ فائلیں کھولے بغیر پڑھیں","पूर्वावलोकन: PDF, Word, Excel और टेक्स्ट फ़ाइलें बिना खोले पढ़ें","Pratinjau: baca file PDF, Word, Excel, dan teks tanpa membukanya","Voorbeelden: lees PDF-, Word-, Excel- en tekstbestanden zonder ze te openen","ตัวอย่าง: อ่านไฟล์ PDF, Word, Excel และไฟล์ข้อความโดยไม่ต้องเปิด"
 ProductFeatures14,Text,"PC Settings: monitors, sound, power, background and time zone","পিসি সেটিংস: মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল","Nastavení počítače: monitory, zvuk, napájení, pozadí a časové pásmo","PC-Einstellungen: Monitore, Ton, Energie, Hintergrund und Zeitzone","Configuración del PC: monitores, sonido, energía, fondo y zona horaria","Paramètres du PC : écrans, son, alimentation, fond d'écran et fuseau horaire","Számítógép beállításai: monitorok, hang, energiaellátás, háttér és időzóna","Impostazioni PC: monitor, audio, alimentazione, sfondo e fuso orario","PC の設定：モニター、サウンド、電源、背景、タイム ゾーン","Компьютер параметрлері: мониторлар, дыбыс, қуат, фон және уақыт белдеуі","PC-innstillinger: skjermer, lyd, strøm, bakgrunn og tidssone","Ustawienia komputera: monitory, dźwięk, zasilanie, tło i strefa czasowa","Configurações do PC: monitores, som, energia, plano de fundo e fuso horário","Параметры компьютера: мониторы, звук, питание, фон и часовой пояс","Bilgisayar Ayarları: monitörler, ses, güç, arka plan ve saat dilimi","Налаштування комп'ютера: монітори, звук, живлення, тло та часовий пояс","Cài đặt PC: màn hình, âm thanh, nguồn, hình nền và múi giờ","电脑设置：显示器、声音、电源、背景和时区","電腦設定：顯示器、音效、電源、背景和時區","Nastavitve računalnika: zasloni, zvok, napajanje, ozadje in časovni pas","Datorinställningar: skärmar, ljud, ström, bakgrund och tidszon","PC 설정: 모니터, 소리, 전원, 배경, 표준 시간대","إعدادات الكمبيوتر: الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية","הגדרות המחשב: צגים, קול, חשמל, רקע ואזור זמן","تنظیمات رایانه: نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی","کمپیوٹر کی ترتیبات: مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون","पीसी सेटिंग्स: मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र","Pengaturan PC: monitor, suara, daya, latar belakang, dan zona waktu","Pc-instellingen: beeldschermen, geluid, energie, achtergrond en tijdzone",การตั้งค่าพีซี: จอภาพ เสียง พลังงาน พื้นหลัง และเขตเวลา
