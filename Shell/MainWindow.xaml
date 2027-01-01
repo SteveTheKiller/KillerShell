@@ -887,6 +887,11 @@
                                                  GroupName="ThemeGroup"
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeTrashPolkaRadio_Checked"/>
+                                    <RadioButton x:Name="ThemeExposureRadio"
+                                                 Content="{DynamicResource Str_Theme_Exposure}"
+                                                 GroupName="ThemeGroup"
+                                                 Style="{StaticResource ThemeRadio}"
+                                                 Checked="ThemeExposureRadio_Checked"/>
                                     <RadioButton x:Name="ThemeBloodRadio"
                                                  Content="{DynamicResource Str_Theme_Blood}"
                                                  GroupName="ThemeGroup"

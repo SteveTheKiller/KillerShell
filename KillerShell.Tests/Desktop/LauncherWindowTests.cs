@@ -260,7 +260,7 @@ public static class LauncherScenario
         Click("Theme");
         var card = Card();
         Assert.Equal("Dark", (string)Inside<RadioButton>(card).Single(radio => radio.IsChecked == true).Tag);
-        Assert.Equal(14, Inside<RadioButton>(card).Count());
+        Assert.Equal(Enum.GetValues(typeof(Theme)).Length, Inside<RadioButton>(card).Count());
         Assert.Equal(8, Inside<Button>(card).Count());
         Assert.All(Inside<Button>(card).Where(dot => dot.Tag is null), dot => Assert.True(PieceEdges.Of(dot).Raised, $"{AutomationProperties.GetName(dot)}: {PieceEdges.Of(dot)}"));
         Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "Blood").IsChecked = true;

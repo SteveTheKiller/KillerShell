@@ -38,6 +38,7 @@
     <sys:String x:Key="Str_Theme_Delirium">เพ้อคลั่ง</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">ความซึมเซา</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">แทรชโพลกา</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">การเปิดรับแสง</sys:String>
 
     <!-- Scope bar -->
     <sys:String x:Key="Str_Lbl_In">ใน:</sys:String>

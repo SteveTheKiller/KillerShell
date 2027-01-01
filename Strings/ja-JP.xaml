@@ -1380,6 +1380,7 @@
     <sys:String x:Key="Str_Theme_Delirium">デリリウム</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">マレーズ</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">トラッシュポルカ</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">露出</sys:String>
 
     <sys:String x:Key="Str_Menu_OpenInNewTab">新しいタブで開く</sys:String>
     <sys:String x:Key="Str_Ks_TreeHidden">ツリーの隠し項目とドットフォルダーの表示を切り替える</sys:String>

@@ -40,6 +40,7 @@
     <sys:String x:Key="Str_Theme_Delirium">الهذيان</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">الوعكة</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">بولكا القمامة</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">التعريض</sys:String>
 
     <!-- Scope bar -->
     <sys:String x:Key="Str_Lbl_In">في:</sys:String>

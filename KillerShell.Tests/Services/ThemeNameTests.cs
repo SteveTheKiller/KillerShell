@@ -22,7 +22,8 @@ public sealed class ThemeNameTests
     public void TheStorageReportNamesItsThemesWithTheAppsOwnTexts()
     {
         var palettes = StorageHtmlExporter.LoadPalettes();
-        Assert.Equal(14, palettes.Count);
+        string[] themes = [.. Enum.GetNames(typeof(Theme)).Select(name => "Str_Theme_" + name).OrderBy(key => key)];
+        Assert.Equal(themes, palettes.Select(palette => palette.NameKey).OrderBy(key => key));
         foreach (var (name, texts) in Locales())
             foreach (var palette in palettes)
                 Assert.True(texts.ContainsKey(palette.NameKey), name + " has no " + palette.NameKey);

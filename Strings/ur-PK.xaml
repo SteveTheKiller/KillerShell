@@ -40,6 +40,7 @@
     <sys:String x:Key="Str_Theme_Delirium">ہذیان</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">بے چینی</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">کچرا پولکا</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">ایکسپوژر</sys:String>
 
     <!-- Scope bar -->
     <sys:String x:Key="Str_Lbl_In">میں:</sys:String>

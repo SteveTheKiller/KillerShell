@@ -22,6 +22,7 @@ namespace KillerShell.Shell
         private void ThemeHCRadio_Checked(object sender, RoutedEventArgs e)        => SelectTheme(Theme.Black);
         private void Theme98SERadio_Checked(object sender, RoutedEventArgs e)      => SelectTheme(Theme.SE98);
         private void ThemeTrashPolkaRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.TrashPolka);
+        private void ThemeExposureRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Exposure);
         private void ThemeBloodRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Blood);
         private void ThemeGreedRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Greed);
         private void ThemeCyanoticRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Cyanotic);
@@ -350,6 +351,7 @@ namespace KillerShell.Shell
             ThemeHCRadio.IsChecked        = cur == Theme.Black;
             Theme98SERadio.IsChecked      = cur == Theme.SE98;
             ThemeTrashPolkaRadio.IsChecked = cur == Theme.TrashPolka;
+            ThemeExposureRadio.IsChecked  = cur == Theme.Exposure;
             ThemeBloodRadio.IsChecked     = cur == Theme.Blood;
             ThemeGreedRadio.IsChecked     = cur == Theme.Greed;
             ThemeCyanoticRadio.IsChecked  = cur == Theme.Cyanotic;

@@ -1382,6 +1382,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Malátnost</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Odpadková polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Expozice</sys:String>
 
     <sys:String x:Key="Str_Menu_OpenInNewTab">Otevřít na nové kartě</sys:String>
     <sys:String x:Key="Str_Ks_TreeHidden">zobrazit nebo skrýt skryté položky a tečkové složky ve stromu</sys:String>

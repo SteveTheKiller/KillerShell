@@ -39,6 +39,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Марення</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Нездужання</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Треш-полька</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Експозиція</sys:String>
 
     <!-- Scope bar -->
     <sys:String x:Key="Str_Lbl_In">у:</sys:String>

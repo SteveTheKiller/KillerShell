@@ -34,6 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
+- Exposure, a new theme that looks like a damaged strip of film.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
 - Ctrl+Shift+T reopens the last closed tab, and Ctrl+Alt with an arrow key goes to the pane on that side.
 - Keys shared with the other Killer apps: Alt+Shift+K for the theme, Alt+Shift+J for the language, Shift+F12 for the release notes, Ctrl+Shift+Z for redo, and Ctrl+Q to exit unless you're in a terminal.
