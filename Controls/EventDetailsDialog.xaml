@@ -101,7 +101,7 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         <TextBlock Text="{DynamicResource Str_Evt_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
-                                   Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="10,3,0,0"/>
+                                   Foreground="{DynamicResource ChromeTextBrush}" VerticalAlignment="Center" Margin="10,3,0,0"/>
                     </StackPanel>
                     </icons:AppMark>
                     <!-- Previous/Next: steps through the grid's current sort/filter order without
