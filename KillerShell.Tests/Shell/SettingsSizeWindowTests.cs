@@ -207,6 +207,7 @@ public static class SettingsSizeScenario
     private static IEnumerable<FrameworkElement> Parts(DependencyObject at)
     {
         if (at is UIElement { IsVisible: false }) yield break;
+        if (at is System.Windows.Controls.Primitives.ScrollBar) yield break;   // its arrows are letters, and have no size but in 98SE
         if (at is FrameworkElement part) yield return part;
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(at); i++)
             foreach (var deeper in Parts(VisualTreeHelper.GetChild(at, i))) yield return deeper;
