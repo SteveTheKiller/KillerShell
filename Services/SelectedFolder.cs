@@ -42,6 +42,9 @@ namespace KillerShell.Services
         /// <summary>The same for a change further down, when it is among <paramref name="folders"/> (FolderSizes.Outdate).</summary>
         internal void Changed(System.Collections.Generic.HashSet<string> folders) => _own?.Touched(folders);
 
+        /// <summary>Reads it again if another program changed something in it (FolderSizes.Look).</summary>
+        internal void Look() => _own?.Look();
+
         /// <summary>Reads it once more, as F5 does.</summary>
         internal void Again()
         {

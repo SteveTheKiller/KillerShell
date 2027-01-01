@@ -151,6 +151,37 @@ public sealed class FolderSizesTests
         Until(() => row[0].FolderSize!.Bytes == 2);
     });
 
+    /// <summary>Windows can keep another program's change in a folder to itself until something looks at that folder.</summary>
+    [Fact]
+    public void WhatAnotherProgramPutInIsFoundByALook() => OnUiThread(() =>
+    {
+        using var fixture = new ReparseFixture();
+        foreach (string name in new[] { "Inbox", "Quiet" }) File.WriteAllBytes(Path.Combine(Directory.CreateDirectory(Path.Combine(fixture.Scan, name)).FullName, "a.bin"), new byte[10]);
+        var asked = new ConcurrentQueue<string>();
+        FolderSize? Read(string path, CancellationToken token) { asked.Enqueue(Path.GetFileName(path)); return FolderSizes.Measure(path, token); }
+        var rows = Rows(fixture.Scan, "Inbox", "Quiet");
+        var sizes = new FolderSizes(fixture.Scan, Read, () => { });
+        FolderSize? shown = null;
+        var alone = new SelectedFolder(Rows(fixture.Scan, "Inbox")[0], FolderSizes.Measure, (now, _) => shown = now ?? shown);
+        sizes.Ask(rows);
+        alone.Use(null);
+        Until(() => rows.All(row => row.FolderSize?.Bytes == 10) && shown?.Bytes == 10);
+
+        sizes.Look();
+        Pump(1500);
+        Assert.Equal(2, asked.Count);   // nothing changed, so nothing is read
+
+        File.WriteAllBytes(Path.Combine(fixture.Scan, "Inbox", "b.bin"), new byte[5]);
+        sizes.Look();
+        alone.Look();
+        Until(() => rows[0].FolderSize!.Bytes == 15 && shown!.Bytes == 15);
+        sizes.Look();
+        Pump(1500);
+        Assert.Equal(["Inbox", "Inbox", "Quiet"], asked.OrderBy(name => name));
+        sizes.Stop(1000);
+        alone.Stop(1000);
+    });
+
     /// <summary>The date of a folder says nothing about a change further down, so what the app did itself has to be told.</summary>
     [Fact]
     public void AChangeFurtherDownIsReadAgain() => OnUiThread(() =>

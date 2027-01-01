@@ -72,6 +72,18 @@ namespace KillerShell.Shell
                 => SizesChanged(changes.Select(change => change.To).Concat(changes.Where(change => change.Kind != Services.ChangeKind.Copied).Select(change => change.From)));
             Undoable.Changed += Changed;
             Closed += (_, _) => Undoable.Changed -= Changed;
+            // Back from another program, which may have changed something in these folders.
+            Activated += (_, _) => LookAtSizes();
+        }
+
+        internal void LookAtSizes()
+        {
+            if (DemoMode) return;
+            foreach (var pane in LivePanes())
+            {
+                pane.Sizing?.Look();
+                pane.SelectedFolder?.Look();
+            }
         }
 
         private void SizesChanged(System.Collections.Generic.IEnumerable<string> paths)

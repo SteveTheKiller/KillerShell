@@ -43,8 +43,9 @@ namespace KillerShell.Services
         private readonly HashSet<string> _touched = new(StringComparer.OrdinalIgnoreCase);  // to be read again in a moment
         private readonly HashSet<string> _again = new(StringComparer.OrdinalIgnoreCase);    // changed while it was being read
         private readonly List<Task> _reading = [];
+        private readonly ConcurrentDictionary<string, DateTime> _dates = new(StringComparer.OrdinalIgnoreCase);   // each folder's own, when it was read or looked at last
         private long _longest;
-        private bool _changed;
+        private bool _changed, _looking;
 
         internal string Folder { get; } = folder;
 
@@ -118,6 +119,7 @@ namespace KillerShell.Services
                 try
                 {
                     using var either = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token, pause);
+                    _dates[path] = Directory.GetLastWriteTime(path);
                     var size = measure(path, either.Token);
                     if (!pause.IsCancellationRequested) return size;
                 }
@@ -170,6 +172,35 @@ namespace KillerShell.Services
         internal void Touched(HashSet<string> folders)
         {
             foreach (var row in _rows.Values.Where(row => folders.Contains(row.FilePath)).ToList()) Touched(row);
+        }
+
+        /// <summary>
+        /// Looks at each folder's date and reads those again that another program put something in or took something out of.
+        /// Windows can keep such a change to itself until somebody looks, and neither a watcher nor a listing counts as that.
+        /// A change further down has no date here, and finding it takes a scan (F5).
+        /// </summary>
+        internal async void Look()
+        {
+            if (_looking || _stop.IsCancellationRequested) return;
+            _looking = true;
+            var paths = _rows.Keys.ToList();
+            var changed = await Task.Run(() => paths.Where(Differs).ToList());
+            _looking = false;
+            foreach (string path in changed)
+                if (_rows.TryGetValue(path, out var row)) Touched(row);
+
+            bool Differs(string path)
+            {
+                if (_stop.IsCancellationRequested || Volatile.Read(ref _holds) > 0) return false;
+                DateTime now;
+                try { now = Directory.GetLastWriteTime(path); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return false; }
+                if (now.Year < 1602) return false;   // it's gone, or its drive is
+                // One whose size was known already has no date of its own yet.
+                bool known = _dates.TryGetValue(path, out var before);
+                _dates[path] = now;
+                return !known || before != now;
+            }
         }
 
         /// <summary>
