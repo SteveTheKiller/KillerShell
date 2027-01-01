@@ -4,6 +4,7 @@
   python scripts/make-theme-css.py --check   only compares: the file is up to date, Bruised's red, green and blue are value for
                                              value what the sites had as Blood, Greed and Cyanotic, and Sepulchre's teal is
                                              what ks.css has for the theme
+  ... --from <Themes folder> --to <file>     with colors that aren't in KillerUI yet, into a copy of the file
 
 The values are KillerUI's (Themes/<Theme>.xaml and Themes/Accents/<Theme>, in the folder beside this one). THEMES below has one
 entry for each theme, and another theme is one more entry.
@@ -11,11 +12,17 @@ entry for each theme, and another theme is one more entry.
 Four of Bruised's are the sites' own, and no palette has them: the two borders, the line that is dragged and the softer text.
 Red, green and blue keep theirs. The other five follow the same rules: the border is the menu's, the dragged line is 4 lighter,
 and the softer text has the three's mean lightness and strength in the pane's hue.
+
+A theme can have a light window and dark panes (Themes/Panes/<Theme>/<Color>.xaml has the panes' colors). Then html has the
+window's colors, for the bar, the menus and the footer, and .content has the pane's, for everything on the page.
 """
 import math, pathlib, re, sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-PALETTES, CSS = REPO.parent / 'KillerUI' / 'Themes', REPO / 'shell-landing' / 'landing-paper.css'
+def given(name, usual): return pathlib.Path(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else usual
+
+
+PALETTES, CSS = given('--from', REPO.parent / 'KillerUI' / 'Themes'), given('--to', REPO / 'shell-landing' / 'landing-paper.css')
 COLORS = ('red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta')
 
 # What the sites had for the three before they became one theme. Visitors who picked one of them keep these.
@@ -55,10 +62,14 @@ def from_oklch(light, strength, hue):
     return '#' + ''.join('%02x' % round(255 * max(0, min(1, v * 12.92 if v <= .0031308 else 1.055 * max(v, 0) ** (1 / 2.4) - .055))) for v in rgb)
 
 
-def palette(theme, color):
-    """The theme's own file has its first color. Another color's file has what differs from it."""
+def pane_file(theme, color): return PALETTES / 'Panes' / theme.title() / (color.title() + '.xaml')
+
+
+def palette(theme, color, pane=False):
+    """The theme's own file has its first color. Another color's file has what differs from it, and so has its panes' file."""
     parts = [PALETTES / (theme.title() + '.xaml')]
-    if color != THEMES[theme]['first']: parts.append(PALETTES / 'Accents' / theme.title() / (color.title() + '.xaml'))
+    if pane: parts.append(pane_file(theme, color))
+    elif color != THEMES[theme]['first']: parts.append(PALETTES / 'Accents' / theme.title() / (color.title() + '.xaml'))
     found = {}
     for part in (p.read_text('utf-8-sig') for p in parts):
         found.update({k: '#' + v[-6:].lower() for k, v in re.findall(r'<SolidColorBrush\b[^>]*?x:Key="(\w+)"[^>]*?Color="#(\w+)"', part)})
@@ -90,6 +101,58 @@ def sepulchre(p, color):
             'sel-text': p['SelectionFg'], 'sel-tint': '14%' if p['SelectionFg'] == '#ffffff' else '30%', 'dot': p['PaneBrush']}
 
 
+def contrast(one, other):
+    def light(c): return sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), (x / 255 for x in channels(c))))
+    a, b = sorted((light(one), light(other)))
+    return (b + .05) / (a + .05)
+
+
+def mourning(p, color, back='PaneBrush'):
+    ink, words = p.get('AccentFillBrush', p['SelectionBg'][0]), p['OnPrimaryBrush']
+    return {'bg': p[back], 'canvas': p[back], 'surface': p['SurfaceBrush'], 'panel': p['SurfaceBrush'], 'sidebar': p['BackgroundBrush'], 'chrome': p['BackgroundBrush'],
+            'chrome-bg': p['BackgroundBrush'], 'modal': p['MenuBackgroundBrush'], 'border': p['MenuBorderBrush'], 'pane-border': p['PaneBorderBrush'], 'dragline': p['PaneBorderBrush'],
+            'tab-edge': 'rgba(%d,%d,%d,.42)' % tuple(channels(p['AccentLogo'])), 'text': p['TextBrush'], 'text2': p['DimTextBrush'], 'muted': p['MutedTextBrush'],
+            'footer-text': p['TextFooter'], 'danger': p['DangerRed'], 'accent': p['PrimaryBrush'], 'accent-text': max(words, '#ffffff', key=lambda c: contrast(c, p['PrimaryBrush'])),
+            'btn': ink, 'btn-text': words, 'marker-ink': ink, 'sel-top': p['SelectionBg'][0], 'sel-foot': p['SelectionBg'][-1], 'sel-text': p['SelectionFg'],
+            'sel-tint': '30%', 'dot': p['BackgroundBrush']}
+
+
+# What html has put together from its own colors, once more from the pane's. The words have to say so too, they inherit a finished color.
+PANE_AGAIN = {'sel-fill': 'linear-gradient(180deg, var(--sel-top), var(--sel-foot))', 'sel-hover': 'linear-gradient(rgb(255 255 255 / var(--sel-tint)) 0 0), var(--sel-fill)',
+              'accent-dim': 'color-mix(in srgb, var(--accent) 16%, transparent)', 'scroll-thumb': 'var(--accent)',
+              'scroll-thumb-hover': 'color-mix(in srgb, var(--accent) 82%, var(--text))', 'key-paper': 'color-mix(in srgb, var(--text) 18%, var(--bg))',
+              'key-faded': 'color-mix(in srgb, var(--text) 5%, transparent)'}
+
+
+def with_panes(theme, color, where):
+    """The rules a color with a light window and dark panes has besides its own colors."""
+    p = palette(theme, color, pane=True)
+    values = THEMES[theme]['values'](p, color)
+    del values['dot']
+    return [where + ' .content { ' + ' '.join(f'--{k}: {v};' for k, v in {**values, **PANE_AGAIN}.items()) + ' color: var(--text); }']
+
+
+def heads(theme, color, where):
+    """Headings of tables in the window's color, where the other themes have the selection's."""
+    p = palette(theme, color)
+    top, words = p['TableHeadPaperBrush'], p['OnPrimaryBrush']
+    light, strength, hue = oklch(top)
+    return f'{where} :is(#paper, .spec-table, .engine-doc table) th {{ --sel-top: {top}; --sel-foot: {from_oklch(light - .07, strength, hue)}; --sel-text: {words}; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }}'
+
+
+def light_windows(theme):
+    """What a light window takes from Light: no shadow behind dark words, and edges that can be seen on light paper."""
+    colors = [c for c in COLORS if pane_file(theme, c).exists()]
+    if not colors: return []
+    on = f'html[data-theme="{theme}"]:is(' + ', '.join(f'[data-{theme}="{c}"]' for c in colors) + ')'
+    words = palette(theme, colors[0])['OnPrimaryBrush']
+    return [f'{on} body {{ --marker-name: {words}; }}',
+            f'{on} :is(.topbar, .statusbar) :is(#paper, .wm-logo, .tb-nav a, .tb-mcp-accent, .tb-more-menu > a) {{ text-shadow: none; }}',
+            f'{on} :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag) {{ --rim: linear-gradient(to bottom right, rgb(255 255 255 / 70%) 50%, rgb(0 0 0 / 40%) 50%); }}',
+            f'{on} :is(#paper, .swatch, .acc)[aria-pressed="true"] {{ --ring: {words}; }}',
+            f'@supports selector(&) {{ {on} :is(#paper, .sums-x, .accent-bar .pill .x):not(:hover, :focus-visible, :active) {{ color: #a8201a !important; }} }}']
+
+
 # first: the color without a mark on html. own: the first color stands in each site's own stylesheet, and only the others are
 # written. pick: the palette's color for the buttons that pick one. always: what all eight have and no palette does.
 THEMES = {
@@ -100,6 +163,9 @@ THEMES = {
     'sepulchre': dict(first='teal', own=True, values=sepulchre, pick='PrimaryBrush', always={},
                       about=['Eight colors too, in data-sepulchre on html. Teal is the theme as each site\'s own stylesheet has it, and the others are',
                              'what differs from it. The window\'s gradient is --sidebar on some sites and --chrome-bg on others, so both are here.']),
+    'mourning': dict(first='purple', own=False, values=mourning, pick='TableHeadPaperBrush', always={}, heads=True,
+                     about=['Eight colors, in data-mourning on html. Purple is dark and has one set of colors. The other seven have a light window with dark',
+                            'words, which is the bar, its menus and the footer, and a dark page with white words: .content has that second set.']),
 }
 
 
@@ -112,14 +178,18 @@ def block(theme):
     if t['always']: rows.append(f'html[data-theme="{theme}"] {{ ' + ' '.join(f'--{k}: {v};' for k, v in t['always'].items()) + ' }')
     for color in COLORS:
         p = palette(theme, color)
-        values, pick, first = t['values'](p, color), p[t['pick']], color == t['first']
+        pane = pane_file(theme, color).exists()
+        values = t['values'](p, color, 'BackgroundBrush') if pane else t['values'](p, color)
+        pick, first = p[t['pick']], color == t['first']
         where = f'html[data-theme="{theme}"]' + ('' if first else f'[data-{theme}="{color}"]')
         dot = values.pop('dot')
         if not (first and t['own']):
             rows.append(where + ' { ' + ' '.join(f'--{k}: {v};' for k, v in values.items()) + ' }')
-            rows.append(('' if first else f'html[data-{theme}="{color}"] ') + f'.sw-{theme} {{ background: {dot}; --sw-accent: {values["accent"]}; }}')
+            rows.append(('' if first else f'html[data-{theme}="{color}"] ') + f'.sw-{theme} {{ background: {dot}; --sw-accent: {values.get("marker-ink", values["accent"])}; }}')
         rows.append(f'html[data-theme="{theme}"] .acc[data-accent="{color}"], {where} #accentToggle {{ background: {pick} !important; color: {pick} !important; }}')
-    return '\n'.join(rows + [marks(theme)[1]])
+        if pane: rows += with_panes(theme, color, where)
+        if t.get('heads'): rows.append(heads(theme, color, where))
+    return '\n'.join(rows + light_windows(theme) + [marks(theme)[1]])
 
 
 def seen(css, theme, color):
@@ -147,7 +217,9 @@ def main():
         teal = sepulchre(palette('sepulchre', 'teal'), 'teal')
         del teal['chrome-bg']   # this site's gradient is in --sidebar
         wrong += [f'sepulchre teal --{k} is {site.get(k)}, and KillerUI has {v}' for k, v in teal.items() if (site.get(k) or '').lower() != v]
-        wrong += [f'{t.title()} in landing-paper.css is not KillerUI\'s' for t in THEMES if written(css, t).replace('\r\n', '\n') != block(t)]
+        early = [t for t in THEMES if not (PALETTES / 'Accents' / t.title()).exists()]
+        for t in early: print(f'{t.title()} isn\'t in {PALETTES} in eight colors yet, so it was not compared.')
+        wrong += [f'{t.title()} in landing-paper.css is not KillerUI\'s' for t in THEMES if t not in early and written(css, t).replace('\r\n', '\n') != block(t)]
         print('\n'.join(wrong[:12]) or 'The old colors are what they were, and all the others are KillerUI\'s.')
         return 1 if wrong else 0
     before = 'html[data-theme] { --sel-fill:'   # the line that puts the fills together from what stands above it
