@@ -192,7 +192,7 @@ public static class BruisedWindowScenario
             encoder.Save(file);
         }
 
-        foreach (var theme in new[] { Theme.Bruised, Theme.Mourning, Theme.Sepulchre })
+        foreach (var theme in new[] { Theme.Bruised, Theme.Mourning, Theme.Delirium, Theme.Sepulchre })
         {
             ThemeManager.Apply(theme);
             ((Button)window.FindName("ThemeButton")).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
@@ -208,7 +208,7 @@ public static class BruisedWindowScenario
                 Assert.Equal(picked, ThemeManager.AccentChoiceFor(theme).ToString());
                 var edge = ((SolidColorBrush)window.FindResource("AppBorderBrush")).Color;
                 ShellWindowFixture.PumpUntil(() => edgeNow == (edge.R | edge.G << 8 | edge.B << 16), diagnostic: () => $"{theme} {picked}: the edge is {edgeNow:X6} in Windows' order, and {edge} was due");
-                // Bruised's window is flat, and Sepulchre's ends in the color.
+                // Bruised's window is flat, and Delirium's and Sepulchre's end in the color.
                 var back = (Brush)window.FindResource("BackgroundBrush");
                 Assert.True(windows.Add(back is GradientBrush fade ? fade.GradientStops.Last().Color.ToString() : back.ToString()), $"{theme} {picked} has another one's window.");
                 Assert.Throws<Xunit.Sdk.TrueException>(() => ShellWindowFixture.PumpUntil(() => false, limitMilliseconds: 900));   // the fade

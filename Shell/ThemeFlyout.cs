@@ -1,6 +1,7 @@
 using KillerShell.Controls;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -22,7 +23,7 @@ namespace KillerShell.Shell
         internal static readonly Theme[] ThemesInMenuOrder =
         [
             Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning,
-            Theme.Sepulchre, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Delirium,
+            Theme.Delirium, Theme.Sepulchre, Theme.Decay,
         ];
 
         private void ThemeDarkRadio_Checked(object sender, RoutedEventArgs e)      => SelectTheme(Theme.Dark);
@@ -32,12 +33,10 @@ namespace KillerShell.Shell
         private void ThemeTrashPolkaRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.TrashPolka);
         private void ThemeExposureRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Exposure);
         private void ThemeBruisedRadio_Checked(object sender, RoutedEventArgs e)   => SelectTheme(Theme.Bruised);
-        private void ThemeEctoplasmRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.Ectoplasm);
         private void ThemeDecayRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Decay);
         private void ThemeMourningRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Mourning);
         private void ThemeSepulchreRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.Sepulchre);
         private void ThemeDeliriumRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Delirium);
-        private void ThemeMalaiseRadio_Checked(object sender, RoutedEventArgs e)   => SelectTheme(Theme.Malaise);
 
         /// <summary>
         /// Crossfade a theme/accent swap: snapshot the window as it looks NOW, run the swap
@@ -361,12 +360,10 @@ namespace KillerShell.Shell
             ThemeTrashPolkaRadio.IsChecked = cur == Theme.TrashPolka;
             ThemeExposureRadio.IsChecked  = cur == Theme.Exposure;
             ThemeBruisedRadio.IsChecked   = cur == Theme.Bruised;
-            ThemeEctoplasmRadio.IsChecked = cur == Theme.Ectoplasm;
             ThemeDecayRadio.IsChecked     = cur == Theme.Decay;
             ThemeMourningRadio.IsChecked  = cur == Theme.Mourning;
             ThemeSepulchreRadio.IsChecked = cur == Theme.Sepulchre;
             ThemeDeliriumRadio.IsChecked  = cur == Theme.Delirium;
-            ThemeMalaiseRadio.IsChecked   = cur == Theme.Malaise;
             FilmGrainCheck.IsChecked      = FilmGrain.Enabled;
             FilmGrainCheck.ToolTip        = KillerFamily.Layout.ShortcutHints.WithHint(Loc("Str_Theme_FilmGrain"),
                 Loc("Str_Key_Alt") + "+" + Loc("Str_Key_Shift") + "+G");   // German reads Alt+Umschalt+G
@@ -444,6 +441,9 @@ namespace KillerShell.Shell
                 // shaded as a selection is (KillerUI's Controls/ThemePicker.cs).
                 if ((family == Theme.Bruised ? palette["SelectionAccent"] : family == Theme.Mourning ? palette["TableHeadPaperBrush"] : null) is SolidColorBrush { Color: var own })
                     brush = new LinearGradientBrush(own, Color.FromRgb((byte)(own.R * 0.84), (byte)(own.G * 0.84), (byte)(own.B * 0.84)), new Point(0, 0), new Point(0, 1));
+                // Delirium selects in a second color too, and its windows go from one color to another. A pill shows both, from top to bottom.
+                else if (family == Theme.Delirium && palette["BackgroundBrush"] is LinearGradientBrush ground)
+                    brush = new LinearGradientBrush(new GradientStopCollection(ground.GradientStops.Select(stop => new GradientStop(stop.Color, stop.Offset))), new Point(0, 0), new Point(0, 1));
                 else brush = ((Brush)palette["SelectionBg"]).CloneCurrentValue();
             }
             brush.Freeze();

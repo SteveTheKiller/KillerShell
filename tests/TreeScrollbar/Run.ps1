@@ -105,9 +105,11 @@ function BarPixels($bitmap, $bar) {
     return [Convert]::ToBase64String($bytes)
 }
 $checks = 0
-foreach ($theme in @('Malaise', 'Light', '98SE')) {
+$teal = [Enum]::Parse($assembly.GetType('KillerShell.Services.Accent'), 'Teal')
+foreach ($theme in @('Delirium', 'Light', '98SE')) {
     $enumName = $(if ($theme -eq '98SE') { 'SE98' } else { $theme })
-    $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, $enumName)))
+    # Reflection fills no optional arguments, so the accent is passed too: teal for Delirium, none for the others.
+    $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, $enumName), $(if ($theme -eq 'Delirium') { $teal } else { $null })))
     Rows 80 600
     $sv = Descendant $tree ([Windows.Controls.ScrollViewer])
     $h = $sv.Template.FindName('PART_HorizontalScrollBar', $sv)
@@ -183,7 +185,7 @@ foreach ($theme in @('Malaise', 'Light', '98SE')) {
     $checks += 14
 }
 if ($BaselineRef) {
-    $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Malaise')))
+    $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Delirium'), $teal))
     Rows 80 600
     $sv.ScrollToHorizontalOffset(100)
     $sv.ScrollToVerticalOffset(100)
@@ -207,5 +209,5 @@ if ($BaselineRef) {
     Write-Output 'BASELINE: original horizontal template renders 4 px idle and 8 px with simulated hover, but has no geometric hit at y=1 inside its 12 px track. Native pointer behavior remains unverified.'
 }
 $type.GetMethod('DisposeShellEnv', $flags).Invoke($window, @())
-Write-Output "PASS: $checks focused assertions. Wide tree, both orientations, full hit area, simulated hover/drag/leave, fade pixel isolation, page commands, drag direction, resize and overflow transitions across Malaise, Light and 98SE. Native pointer and keyboard delivery were not exercised."
+Write-Output "PASS: $checks focused assertions. Wide tree, both orientations, full hit area, simulated hover/drag/leave, fade pixel isolation, page commands, drag direction, resize and overflow transitions across Delirium, Light and 98SE. Native pointer and keyboard delivery were not exercised."
 [Environment]::Exit(0)

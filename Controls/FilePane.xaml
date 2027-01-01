@@ -61,8 +61,8 @@
                    surface. Briefly moved to MenuBackgroundBrush; that lifted the band a step
                    above the tabs sitting on it, and the tabs' 3px top margin turned into a
                    visible gray line above every one of them. -->
-              <!-- TRANSPARENT, never BackgroundBrush. On Sepulchre, Decay, Delirium, Ectoplasm
-                   and Malaise that key is a full-window LinearGradientBrush, so painting it here
+              <!-- TRANSPARENT, never BackgroundBrush. On Sepulchre, Decay and Delirium
+                   that key is a full-window LinearGradientBrush, so painting it here
                    re-ramped the ENTIRE window gradient inside the band's own width - a visible
                    strip of mismatched gradient above every tab. Transparent lets the window's
                    one continuous gradient show through, which is the only way the band can line

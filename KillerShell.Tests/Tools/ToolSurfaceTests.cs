@@ -44,7 +44,8 @@ public static class ToolTableSurfaceScenario
         var registry = new RegistryEditorControl();
         try
         {
-            foreach (var theme in new[] { Theme.Malaise, Theme.SE98 })
+            ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);   // its list is lighter than its menus
+            foreach (var theme in new[] { Theme.Delirium, Theme.SE98 })
             {
                 ThemeManager.Apply(theme);
                 Check(new SearchTab("Processes") { Procs = process }, process);
@@ -109,7 +110,8 @@ public static class PerformanceSurfaceScenario
             // The summary strip is a FillRowsPanel (d3ce560); a UniformGrid search finds a card's insides.
             ShellWindowFixture.PumpUntil(() => MenuBarTabBlendScenario.Descendants<FillRowsPanel>(performance)
                 .Any(g => g.Children.Count > 0));
-            foreach (var theme in new[] { Theme.Malaise, Theme.SE98, Theme.Dark })
+            ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);
+            foreach (var theme in new[] { Theme.Delirium, Theme.SE98, Theme.Dark })
             {
                 ThemeManager.Apply(theme);
                 fixture.Window.UpdateLayout();
@@ -131,7 +133,8 @@ public static class ActiveTabSurfaceScenario
         var window = fixture.Window;
         var pane = window.Pane;
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        ThemeManager.Apply(Theme.Malaise);
+        ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);
+        ThemeManager.Apply(Theme.Delirium);
         var folder = pane.Active;
         var terminal = new TerminalControl(TerminalSkin.Lcd);
         var editor = new EditorControl("surface-test.txt");

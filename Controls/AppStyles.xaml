@@ -212,14 +212,14 @@
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Style.Triggers>
             <!-- SELECTED pairs with the SelectionBg fill, exactly like the places menu: black on
-                 Ectoplasm's bright block, white on 98SE's navy - selected file text matches the
+                 a bright block such as yellow, white on 98SE's navy - selected file text matches the
                  places menu's treatment. Declared BEFORE
                  hover so hover wins when a tile is both. -->
             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
             </DataTrigger>
             <!-- HOVER pairs with the RowHoverBrush wash, so it is the theme's own TEXT color -
-                 SelectionFg here was black-on-dark-wash on Ectoplasm and unreadable. Only on an
+                 SelectionFg here was black-on-dark-wash in Delirium's purple and unreadable. Only on an
                  UNSELECTED tile: a selected tile keeps its SelectionBg fill while hovered, so its
                  name has to stay SelectionFg or it reads white on the yellow accent. -->
             <MultiDataTrigger>

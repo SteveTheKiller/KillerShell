@@ -173,7 +173,8 @@ public static class MenuBarAnimationScenario
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
-        ThemeManager.Apply(Theme.Malaise);
+        ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);   // its list is lighter than its menus
+        ThemeManager.Apply(Theme.Delirium);
         var pane = (FilePane)window.FindName("LeftPane");
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.UpdateLayout();
@@ -329,7 +330,8 @@ public static class MenuBarTabBlendScenario
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
-        ThemeManager.Apply(Theme.Malaise);
+        ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);   // its list is lighter than its menus
+        ThemeManager.Apply(Theme.Delirium);
         var pane = (FilePane)window.FindName("LeftPane");
         // Use the visible New Tab action so the strip has two live tab templates.
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

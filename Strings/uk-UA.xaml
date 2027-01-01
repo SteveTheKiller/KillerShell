@@ -23,7 +23,6 @@
     <sys:String x:Key="Str_Theme_Bruised">Синець</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ектоплазма</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Тлін</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Жалоба</sys:String>
     <sys:String x:Key="Str_Theme_AllWindows">Тема для всіх вікон</sys:String>
@@ -35,7 +34,6 @@
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Гробниця</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Марення</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Нездужання</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Треш-полька</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">Експозиція</sys:String>
 

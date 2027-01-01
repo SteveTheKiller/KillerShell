@@ -1368,7 +1368,6 @@
     <sys:String x:Key="Str_Theme_Light">Claro</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Descomposición</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Luto</sys:String>
     <sys:String x:Key="Str_Theme_AllWindows">Tema en todas las ventanas</sys:String>
@@ -1380,7 +1379,6 @@
     <sys:String x:Key="Str_Key_Shift">Mayús</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Sepulcro</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirio</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Malestar</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polca basura</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">Exposición</sys:String>
 

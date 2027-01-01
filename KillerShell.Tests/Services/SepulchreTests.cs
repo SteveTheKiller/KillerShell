@@ -110,7 +110,7 @@ public static class ThemeMenuOrderScenario
     public static void Run()
     {
         using var fixture = new ShellWindowFixture();
-        string[] order = ["Dark", "Light", "Black", "98SE", "Trash Polka", "Exposure", "Bruised", "Mourning", "Sepulchre", "Ectoplasm", "Decay", "Malaise", "Delirium"];
+        string[] order = ["Dark", "Light", "Black", "98SE", "Trash Polka", "Exposure", "Bruised", "Mourning", "Delirium", "Sepulchre", "Decay"];
         Assert.Equal(order, ((Panel)fixture.Window.FindName("ThemeSubmenu")).Children.OfType<RadioButton>().Select(radio => radio.Content));
         Assert.Equal(order, StorageHtmlExporter.LoadPalettes().Select(palette => palette.Label));
         // The launcher and the taskbar's Settings list them from here.

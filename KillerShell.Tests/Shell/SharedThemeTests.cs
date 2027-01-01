@@ -168,6 +168,22 @@ public static class SharedThemeScenario
         Share();
         Assert.Equal(("Light", "Blue"), (ThemeManager.GetSetting("Theme"), ThemeManager.GetSetting("BruisedAccent")));
 
+        // The same with Malaise and Ectoplasm, which are colors of Delirium.
+        ThemeManager.SetSetting("Theme", "Malaise");
+        FromAnotherWindow();
+        ShellWindowFixture.PumpUntil(() => ThemeManager.Current == Theme.Delirium);
+        Settle();
+        Share();
+        Assert.Equal((Accent.Teal, "Malaise", (string?)null),
+            (ThemeManager.AccentChoiceFor(Theme.Delirium), ThemeManager.GetSetting("Theme"), ThemeManager.GetSetting("DeliriumAccent")));
+        ThemeManager.SetSetting("Theme", "Light");
+        FromAnotherWindow();
+        ShellWindowFixture.PumpUntil(() => ThemeManager.Current == Theme.Light);
+        Settle();
+        ThemeManager.SetSetting("Theme", "Ectoplasm");
+        Share();
+        Assert.Equal(("Light", "Purple", "Blue"), (ThemeManager.GetSetting("Theme"), ThemeManager.GetSetting("DeliriumAccent"), ThemeManager.GetSetting("BruisedAccent")));
+
         // An administrator window keeps its own theme and has no box to tick.
         ThemeManager.Elevated = true;
         ThemeManager.SetSetting("Theme", "Dark");

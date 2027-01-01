@@ -22,7 +22,6 @@
     <sys:String x:Key="Str_Theme_Black">ดำ</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">ฟกช้ำ</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">เอ็กโทพลาสซึม</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ผุพัง</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">ไว้อาลัย</sys:String>
     <sys:String x:Key="Str_Theme_AllWindows">ใช้&#8203;ธีม&#8203;กับ&#8203;ทุก&#8203;หน้าต่าง</sys:String>
@@ -34,7 +33,6 @@
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">สุสาน</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">เพ้อคลั่ง</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">ความซึมเซา</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">แทรชโพลกา</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">การเปิดรับแสง</sys:String>
 

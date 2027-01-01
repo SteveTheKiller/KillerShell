@@ -1365,7 +1365,6 @@
     <sys:String x:Key="Str_Theme_Light">হালকা</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">এক্টোপ্লাজম</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ক্ষয়</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">শোক</sys:String>
     <sys:String x:Key="Str_Theme_AllWindows">সব উইন্ডোতে একই থিম</sys:String>
@@ -1377,7 +1376,6 @@
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">সমাধি</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">প্রলাপ</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">অস্বস্তি</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">আবর্জনা পোলকা</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">এক্সপোজার</sys:String>
 

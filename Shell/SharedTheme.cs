@@ -43,11 +43,11 @@ namespace KillerShell.Shell
             if (!ThemeAllWindows) return;
             Theme theme = ThemeManager.Current;
             // The name of an older version's theme stays while it stands for this look. Another look goes over it, and the
-            // color it stood for is kept for Bruised.
-            var old = ThemeManager.Named(ThemeManager.GetSetting("Theme"))?.Color;
-            if (old == null || theme != Theme.Bruised || old != ThemeManager.AccentChoiceFor(theme))
+            // color it stood for is kept for its theme, Bruised or Delirium.
+            var old = ThemeManager.Named(ThemeManager.GetSetting("Theme"));
+            if (old?.Color == null || theme != old.Value.Theme || old.Value.Color != ThemeManager.AccentChoiceFor(theme))
             {
-                if (old is { } color) ThemeManager.SetSetting(ThemeAccentRules.SettingKey("Bruised"), color.ToString());
+                if (old is { Color: { } color } named) ThemeManager.SetSetting(ThemeAccentRules.SettingKey(named.Theme.ToString()), color.ToString());
                 string family = theme == Theme.SE98 ? "98SE" : theme.ToString();   // as ThemeManager saves it
                 ThemeManager.SetSetting("Theme", family);
                 if (ThemeManager.SupportsAccents(theme))

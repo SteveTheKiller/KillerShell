@@ -20,7 +20,6 @@
   <sys:String x:Key="Str_Theme_Bruised">Bầm tím</sys:String>
   <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
   <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-  <sys:String x:Key="Str_Theme_Ectoplasm">Ngoại chất</sys:String>
   <sys:String x:Key="Str_Theme_Decay">Mục rữa</sys:String>
   <sys:String x:Key="Str_Theme_Mourning">Tang tóc</sys:String>
   <sys:String x:Key="Str_Theme_AllWindows">Giao diện cho mọi cửa sổ</sys:String>
@@ -32,7 +31,6 @@
   <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
   <sys:String x:Key="Str_Theme_Sepulchre">Hầm mộ</sys:String>
   <sys:String x:Key="Str_Theme_Delirium">Mê sảng</sys:String>
-  <sys:String x:Key="Str_Theme_Malaise">Uể oải</sys:String>
   <sys:String x:Key="Str_Theme_TrashPolka">Polka rác</sys:String>
   <sys:String x:Key="Str_Theme_Exposure">Phơi sáng</sys:String>
   <!-- Scope bar -->

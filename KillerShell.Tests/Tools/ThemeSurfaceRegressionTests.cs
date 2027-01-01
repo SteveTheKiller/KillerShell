@@ -45,7 +45,8 @@ public static class BottomListingTabSurfaceScenario
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         ShellWindowFixture.PumpUntil(() => pane.TabStrip.Items.Count == 2 && pane.Active.IsBrowsing);
         pane.ViewDetailsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        ThemeManager.Apply(Theme.Malaise);
+        ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);   // its list is lighter than its menus
+        ThemeManager.Apply(Theme.Delirium);
         PlaceTabs(bottom: true);
         // The location row moves down with bottom tabs and sits between the panel and the strip with its own rule
         // (40800e6), so the panel meets the tabs, as this checks, only with the bar put away (Alt+M).
@@ -214,7 +215,8 @@ public static class TerminalTabGrainScenario
         pane.Tabs.Add(tab);
         try
         {
-            ThemeManager.Apply(Theme.Malaise);
+            ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);
+            ThemeManager.Apply(Theme.Delirium);
             MenuBarTabBlendScenario.SelectTab(pane, tab);
             foreach (bool bottom in new[] { false, true })
             {

@@ -46,9 +46,8 @@ namespace KillerShell.Services
             ("black", "Black", "Black"), ("98se", "98SE", "98SE"),
             ("trashpolka", "Trash Polka", "TrashPolka"), ("exposure", "Exposure", "Exposure"),
             ("bruised", "Bruised", "Bruised"), ("mourning", "Mourning", "Mourning"),
-            ("sepulchre", "Sepulchre", "Sepulchre"), ("ectoplasm", "Ectoplasm", "Ectoplasm"),
-            ("decay", "Decay", "Decay"), ("malaise", "Malaise", "Malaise"),
-            ("delirium", "Delirium", "Delirium")
+            ("delirium", "Delirium", "Delirium"), ("sepulchre", "Sepulchre", "Sepulchre"),
+            ("decay", "Decay", "Decay")
         ];
 
         internal static void Export(string outputPath, StorageReport report)
@@ -136,8 +135,8 @@ namespace KillerShell.Services
                     Palette From(ResourceDictionary d) => new() { Key=item.Key, NameKey=nameKey, Label=label, Bg=Hex(d,"BackgroundBrush"), Surface=Hex(d,"SurfaceBrush"), Pane=Hex(d,"PaneBrush"), Accent=Hex(d,"PrimaryBrush"), Text=Hex(d,"TextBrush"), Muted=Hex(d,"MutedTextBrush"), Border=Hex(d,"PaneBorderBrush"), Hover=Hex(d,"RowHoverBrush") };
                     var d = Load(item.File);
                     Palette? inside = null;
-                    // These three change as a whole with their color, so the report has the one picked in the app.
-                    if (item.File is "Bruised" or "Mourning" or "Sepulchre" && ThemeManager.AccentChoiceFor((Theme)Enum.Parse(typeof(Theme), item.File)).ToString() is var color && color != ThemeAccentRules.BakedAccent(item.File))
+                    // These four change as a whole with their color, so the report has the one picked in the app.
+                    if (item.File is "Bruised" or "Mourning" or "Delirium" or "Sepulchre" && ThemeManager.AccentChoiceFor((Theme)Enum.Parse(typeof(Theme), item.File)).ToString() is var color && color != ThemeAccentRules.BakedAccent(item.File))
                     {
                         var overlay = Load("Accents/" + item.File + "/" + color);
                         if (overlay["PaneColors"] is true)

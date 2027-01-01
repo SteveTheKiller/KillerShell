@@ -18,9 +18,9 @@ $app.ShutdownMode = [Windows.ShutdownMode]::OnExplicitShutdown
 $manager = $assembly.GetType('KillerShell.Services.ThemeManager')
 $themeType = $assembly.GetType('KillerShell.Services.Theme')
 $static = [Reflection.BindingFlags]'Static,NonPublic,Public'
-$manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Malaise'), $null)) | Out-Null
+$manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Delirium'), [Enum]::Parse($assembly.GetType('KillerShell.Services.Accent'), 'Teal'))) | Out-Null
 foreach ($pair in @(@('ListPaneBrush', '#FF303638'), @('TerminalBackgroundBrush', '#FF303638'), @('MenuBackgroundBrush', '#FF171C1D'), @('TabActiveBrush', '#FF171C1D'))) {
-    if ($app.FindResource($pair[0]).Color.ToString() -ne $pair[1]) { throw "Malaise surface changed: $($pair[0])" }
+    if ($app.FindResource($pair[0]).Color.ToString() -ne $pair[1]) { throw "Delirium's teal surface changed: $($pair[0])" }
 }
 $type = $assembly.GetType('KillerShell.Shell.MainWindow')
 $flags = [Reflection.BindingFlags]'Instance,NonPublic,Public'
@@ -205,5 +205,5 @@ Check ($null -eq (Field 'RightPane').Clip) 'Interrupted close left pane B clippe
 Check ($null -eq $tiles.GetType().GetField('_from', $flags).GetValue($tiles)) 'Interrupted close never settled'
 Check ($window.MinWidth -eq 600) 'Interrupted close retained the two-pane minimum'
 Call 'DisposeShellEnv'
-Write-Output 'PASS: Malaise surfaces, 48 sizing cases, dividers at both ends, focus, scale and margin bounds, stacked/single restoration, queued callbacks, unchanged-layout scheduling, rounded terminal pixels with hidden/visible tabs, and eight interrupted splits and closes.'
+Write-Output 'PASS: Teal Delirium surfaces, 48 sizing cases, dividers at both ends, focus, scale and margin bounds, stacked/single restoration, queued callbacks, unchanged-layout scheduling, rounded terminal pixels with hidden/visible tabs, and eight interrupted splits and closes.'
 [Environment]::Exit(0)

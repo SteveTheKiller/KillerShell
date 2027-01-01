@@ -29,9 +29,12 @@ $manager = $assembly.GetType('KillerShell.Services.ThemeManager')
 $themeType = $assembly.GetType('KillerShell.Services.Theme')
 $localeManager = $assembly.GetType('KillerShell.Services.LocaleManager')
 $localeType = $assembly.GetType('KillerShell.Services.Locale')
-# LoadDict(theme, accent override): reflection fills no optional arguments, so the accent's null is passed.
-function Load-Theme($name) { $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, $name), $null)) | Out-Null }
-Load-Theme 'Malaise'
+# LoadDict(theme, accent override): reflection fills no optional arguments, so the accent's null is passed. Delirium is in teal.
+function Load-Theme($name) {
+    $accent = $(if ($name -eq 'Delirium') { [Enum]::Parse($assembly.GetType('KillerShell.Services.Accent'), 'Teal') } else { $null })
+    $manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, $name), $accent)) | Out-Null
+}
+Load-Theme 'Delirium'
 $type =$assembly.GetType('KillerShell.Shell.MainWindow')
 $type.GetProperty('DemoMode', $static).SetValue($null, $true, $null)
 $window = [Activator]::CreateInstance($type)
@@ -134,7 +137,7 @@ for ($round = 0; $round -lt 8; $round++) {
     }
 }
 Check ((PaneField $left 'SortChoice') -is [Windows.Controls.ComboBox]) 'Sort options are not a standard dropdown'
-foreach ($theme in @('Malaise', 'Light', 'SE98')) {
+foreach ($theme in @('Delirium', 'Light', 'SE98')) {
     Load-Theme $theme
     foreach ($locale in @('EnUS', 'De', 'ZhTW')) {
         $localeManager.GetMethod('Apply', $static).Invoke($null, @([Enum]::Parse($localeType, $locale)))
@@ -150,7 +153,7 @@ foreach ($theme in @('Malaise', 'Light', 'SE98')) {
     }
 }
 $localeManager.GetMethod('Apply', $static).Invoke($null, @([Enum]::Parse($localeType, 'EnUS')))
-Load-Theme 'Malaise'
+Load-Theme 'Delirium'
 Call 'ApplyAppScale' @([double]1.0, $false)
 Call 'FocusPaneQuiet' @($right)
 $terminalTab = Call 'CreateDemoTerminalTab' @('C:\Users\Demo\Documents\Quarterly reports', "Responsive path fixture`r`n")

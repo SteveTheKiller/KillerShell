@@ -23,7 +23,6 @@
     <sys:String x:Key="Str_Theme_Bruised">멍</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">엑토플라즘</sys:String>
     <sys:String x:Key="Str_Theme_Decay">부패</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">애도</sys:String>
     <sys:String x:Key="Str_Theme_AllWindows">모든 창에 테마 적용</sys:String>
@@ -36,7 +35,6 @@
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">무덤</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">섬망</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">트래시 폴카</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">노출</sys:String>
 
