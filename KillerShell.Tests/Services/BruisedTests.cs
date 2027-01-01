@@ -175,7 +175,6 @@ public static class BruisedWindowScenario
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         window.SplitPane();
-        ThemeManager.Apply(Theme.Bruised);
         var handle = new WindowInteropHelper(window).Handle;
         int edgeNow = -1;
         var write = MainWindow.WriteBorder;
@@ -192,24 +191,31 @@ public static class BruisedWindowScenario
             encoder.Save(file);
         }
 
-        ((Button)window.FindName("ThemeButton")).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        var menu = (ContextMenu)window.FindName("ThemeFlyout");
-        ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.ActualHeight > 0);
-        var swatches = Enumerable.Range(0, 8).Select(i => (CutFace)window.FindName("AccentStripDot" + i)).ToArray();
-        var backgrounds = new HashSet<Color>();
-        foreach (var swatch in swatches.Skip(1).Concat(swatches.Take(1)))
+        foreach (var theme in new[] { Theme.Bruised, Theme.Sepulchre })
         {
-            string picked = (string)swatch.Tag;
-            swatch.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonDownEvent });
-            swatch.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonUpEvent });
-            Assert.Equal(picked, ThemeManager.AccentChoiceFor(Theme.Bruised).ToString());
-            var edge = ((SolidColorBrush)window.FindResource("AppBorderBrush")).Color;
-            ShellWindowFixture.PumpUntil(() => edgeNow == (edge.R | edge.G << 8 | edge.B << 16), diagnostic: () => $"{picked}: the edge is {edgeNow:X6} in Windows' order, and {edge} was due");
-            Assert.True(backgrounds.Add(((SolidColorBrush)window.FindResource("PaneBrush")).Color), picked + " has another one's panes.");
-            Assert.Throws<Xunit.Sdk.TrueException>(() => ShellWindowFixture.PumpUntil(() => false, limitMilliseconds: 900));   // the fade
-            Picture("bruised-" + picked.ToLowerInvariant());
+            ThemeManager.Apply(theme);
+            ((Button)window.FindName("ThemeButton")).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            var menu = (ContextMenu)window.FindName("ThemeFlyout");
+            ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.ActualHeight > 0);
+            var swatches = Enumerable.Range(0, 8).Select(i => (CutFace)window.FindName("AccentStripDot" + i)).ToArray();
+            var windows = new HashSet<string>();
+            foreach (var swatch in swatches.Skip(1).Concat(swatches.Take(1)))
+            {
+                string picked = (string)swatch.Tag;
+                swatch.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonDownEvent });
+                swatch.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonUpEvent });
+                Assert.Equal(picked, ThemeManager.AccentChoiceFor(theme).ToString());
+                var edge = ((SolidColorBrush)window.FindResource("AppBorderBrush")).Color;
+                ShellWindowFixture.PumpUntil(() => edgeNow == (edge.R | edge.G << 8 | edge.B << 16), diagnostic: () => $"{theme} {picked}: the edge is {edgeNow:X6} in Windows' order, and {edge} was due");
+                // Bruised's window is flat, and Sepulchre's ends in the color.
+                var back = (Brush)window.FindResource("BackgroundBrush");
+                Assert.True(windows.Add(back is GradientBrush fade ? fade.GradientStops.Last().Color.ToString() : back.ToString()), $"{theme} {picked} has another one's window.");
+                Assert.Throws<Xunit.Sdk.TrueException>(() => ShellWindowFixture.PumpUntil(() => false, limitMilliseconds: 900));   // the fade
+                Picture($"{theme}-{picked}".ToLowerInvariant());
+            }
+            menu.IsOpen = false;
+            ShellWindowFixture.PumpUntil(() => !menu.IsOpen);
         }
-        menu.IsOpen = false;
     }
 }
 

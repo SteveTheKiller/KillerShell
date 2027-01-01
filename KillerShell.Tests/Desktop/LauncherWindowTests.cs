@@ -283,14 +283,18 @@ public static class LauncherScenario
         // A taskbar in its own Bruised has its own color, and the windows keep theirs.
         Settings["TaskbarTheme"] = "Cyanotic";
         Color("Yellow");
-        Assert.Equal(("Bruised", "Yellow", "Purple"), (Settings["TaskbarTheme"], Kept("TaskbarAccent"), Kept("BruisedAccent")));
-        // And once it has one, a pick in any theme changes that one.
+        Assert.Equal(("Bruised", "Yellow", "Purple"), (Settings["TaskbarTheme"], Kept("TaskbarBruisedAccent"), Kept("BruisedAccent")));
+        Pick("Sepulchre");
+        Assert.Equal("Teal", On());
+        Color("Orange");
+        Assert.Equal(("Orange", (string?)null), (Kept("TaskbarSepulchreAccent"), Kept("SepulchreAccent")));
+        // The accent it has in the other themes is another one, and once there is one, a pick there changes it.
+        Settings["TaskbarAccent"] = "Blue";
         Pick("Dark");
-        Assert.Equal("Yellow", On());
+        Assert.Equal("Blue", On());
         Color("Red");
-        Assert.Equal(("Dark", "Red", (string?)null), (Settings["TaskbarTheme"], Kept("TaskbarAccent"), Kept("DarkAccent")));
-        Settings.Remove("TaskbarTheme");
-        Settings.Remove("TaskbarAccent");
+        Assert.Equal(("Dark", "Red", "Yellow", (string?)null), (Settings["TaskbarTheme"], Kept("TaskbarAccent"), Kept("TaskbarBruisedAccent"), Kept("DarkAccent")));
+        foreach (string name in new[] { "TaskbarTheme", "TaskbarAccent", "TaskbarBruisedAccent", "TaskbarSepulchreAccent" }) Settings.Remove(name);
 
         Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "SE98").IsChecked = true;
         Pump(50);

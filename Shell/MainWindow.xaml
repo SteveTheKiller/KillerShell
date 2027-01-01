@@ -897,6 +897,19 @@
                                                  GroupName="ThemeGroup"
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeBruisedRadio_Checked"/>
+                                    <!-- The themes with colors stand above those without, as in every app of the family
+                                         (ThemesInMenuOrder in ThemeFlyout.cs). It isn't the enum's order, which is the one
+                                         that is saved. -->
+                                    <RadioButton x:Name="ThemeMourningRadio"
+                                                 Content="{DynamicResource Str_Theme_Mourning}"
+                                                 GroupName="ThemeGroup"
+                                                 Style="{StaticResource ThemeRadio}"
+                                                 Checked="ThemeMourningRadio_Checked"/>
+                                    <RadioButton x:Name="ThemeSepulchreRadio"
+                                                 Content="{DynamicResource Str_Theme_Sepulchre}"
+                                                 GroupName="ThemeGroup"
+                                                 Style="{StaticResource ThemeRadio}"
+                                                 Checked="ThemeSepulchreRadio_Checked"/>
                                     <RadioButton x:Name="ThemeEctoplasmRadio"
                                                  Content="{DynamicResource Str_Theme_Ectoplasm}"
                                                  GroupName="ThemeGroup"
@@ -907,33 +920,16 @@
                                                  GroupName="ThemeGroup"
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeDecayRadio_Checked"/>
-                                    <!-- Last four in KillerNotes' picker order: Malaise, Sepulchre,
-                                         Delirium, Mourning. There is no logic to it, but the two
-                                         apps listing the same fourteen themes in different orders
-                                         is worse than an arbitrary order shared by both.
-                                         Note this is NOT the enum's order, which
-                                         KillerNotes also keeps separate - the enum is persistence,
-                                         this is presentation. -->
                                     <RadioButton x:Name="ThemeMalaiseRadio"
                                                  Content="{DynamicResource Str_Theme_Malaise}"
                                                  GroupName="ThemeGroup"
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeMalaiseRadio_Checked"/>
-                                    <RadioButton x:Name="ThemeSepulchreRadio"
-                                                 Content="{DynamicResource Str_Theme_Sepulchre}"
-                                                 GroupName="ThemeGroup"
-                                                 Style="{StaticResource ThemeRadio}"
-                                                 Checked="ThemeSepulchreRadio_Checked"/>
                                     <RadioButton x:Name="ThemeDeliriumRadio"
                                                  Content="{DynamicResource Str_Theme_Delirium}"
                                                  GroupName="ThemeGroup"
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeDeliriumRadio_Checked"/>
-                                    <RadioButton x:Name="ThemeMourningRadio"
-                                                 Content="{DynamicResource Str_Theme_Mourning}"
-                                                 GroupName="ThemeGroup"
-                                                 Style="{StaticResource ThemeRadio}"
-                                                 Checked="ThemeMourningRadio_Checked"/>
 
                                     <!-- The theme list ends at the divider, then Film Grain, then Fonts,
                                          always in that order. -->

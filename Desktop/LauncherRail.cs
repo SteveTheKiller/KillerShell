@@ -18,13 +18,6 @@ namespace KillerShell.Desktop
     /// What a window would show in itself opens in a new one, and the rest are cards here.</summary>
     internal sealed partial class Launcher
     {
-        // As the windows' theme menu lists them, which isn't the order they are numbered in.
-        private static readonly Theme[] Themes =
-        [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised,
-            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
-        ];
-
         private readonly StackPanel _rail = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         private readonly List<(Button Button, string Key)> _railNames = [];
         private Button? _clipboard;   // only shown while the clipboard history is on
@@ -204,7 +197,7 @@ namespace KillerShell.Desktop
             strip.Children.Add(divider);
             strip.Children.Add(accents);
             var names = new StackPanel { MinWidth = 150 };
-            foreach (var theme in Themes)
+            foreach (var theme in Shell.MainWindow.ThemesInMenuOrder)
             {
                 var radio = new RadioButton
                 {
@@ -248,8 +241,8 @@ namespace KillerShell.Desktop
                     AutomationProperties.SetName(dot, Text("Str_Color_" + accent));
                     dot.Click += (_, _) =>
                     {
-                        // A bar with an accent of its own, or in a Bruised of its own, gets this one. Otherwise the windows do, and the bar follows.
-                        if (BarAccent.Own(_saved) != null || (family == Theme.Bruised && BarAccent.ThemePlace(_saved) == BarAccent.ThemeSetting))
+                        // A bar with an accent of its own, or in a Bruised or Sepulchre of its own, gets this one. Otherwise the windows do, and the bar follows.
+                        if (BarAccent.Own(_saved) != null || (BarAccent.KeptApart(family) && BarAccent.ThemePlace(_saved) == BarAccent.ThemeSetting))
                             BarAccent.Pick(accent, _saved, _save);
                         else
                         {

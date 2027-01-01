@@ -167,7 +167,7 @@ namespace KillerShell.Shell
             dlg.TaskbarPartOn.Content = mirrored ? "\uE76B" : "\uE76C";
 
             dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_SameAsWindows"), Tag = "" });
-            foreach (var theme in BarThemes)
+            foreach (var theme in ThemesInMenuOrder)
                 dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Theme_" + theme), Tag = theme == Theme.SE98 ? "98SE" : theme.ToString() });
 
             var region = System.Globalization.CultureInfo.CurrentCulture;
@@ -220,12 +220,6 @@ namespace KillerShell.Shell
                 dlg.TaskbarClockColor.Items.Add(item);
             }
         }
-
-        private static readonly Theme[] BarThemes =
-        [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised,
-            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
-        ];
 
         /// <summary>The theme the taskbar is in: its own, or the windows'.</summary>
         private static Theme BarTheme() => ThemeManager.Named(App.GetSetting(BarAccent.ThemeSetting))?.Theme ?? ThemeManager.Current;
@@ -322,7 +316,7 @@ namespace KillerShell.Shell
             static void Choose(ComboBox box, string? saved) => box.SelectedItem =
                 box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items.Cast<ComboBoxItem>().First(item => (string)item.Tag == "");
 
-            // Seven themes take an accent. The others are one color already.
+            // Eight themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);
             var look = BarTheme();
             bool takesAccents = ThemeManager.SupportsAccents(look);

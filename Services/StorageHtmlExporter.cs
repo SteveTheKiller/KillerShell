@@ -24,10 +24,10 @@ namespace KillerShell.Services
             ("dark", "Dark", "Dark"), ("light", "Light", "Light"),
             ("black", "Black", "Black"), ("98se", "98SE", "98SE"),
             ("trashpolka", "Trash Polka", "TrashPolka"), ("exposure", "Exposure", "Exposure"),
-            ("bruised", "Bruised", "Bruised"), ("ectoplasm", "Ectoplasm", "Ectoplasm"),
-            ("decay", "Decay", "Decay"), ("mourning", "Mourning", "Mourning"),
-            ("sepulchre", "Sepulchre", "Sepulchre"), ("delirium", "Delirium", "Delirium"),
-            ("malaise", "Malaise", "Malaise")
+            ("bruised", "Bruised", "Bruised"), ("mourning", "Mourning", "Mourning"),
+            ("sepulchre", "Sepulchre", "Sepulchre"), ("ectoplasm", "Ectoplasm", "Ectoplasm"),
+            ("decay", "Decay", "Decay"), ("malaise", "Malaise", "Malaise"),
+            ("delirium", "Delirium", "Delirium")
         ];
 
         internal static void Export(string outputPath, StorageReport report)
@@ -113,10 +113,10 @@ namespace KillerShell.Services
                 {
                     static ResourceDictionary Load(string file) => (ResourceDictionary)Application.LoadComponent(new Uri("/KillerShell;component/Themes/" + file + ".xaml", UriKind.Relative));
                     var d = Load(item.File);
-                    // Bruised's colors are as different as themes, so the report has the one picked in the app.
-                    if (item.File == "Bruised" && ThemeManager.AccentChoiceFor(Theme.Bruised).ToString() is var color && color != ThemeAccentRules.BakedAccent(item.File))
+                    // These two change as a whole with their color, so the report has the one picked in the app.
+                    if (item.File is "Bruised" or "Sepulchre" && ThemeManager.AccentChoiceFor((Theme)Enum.Parse(typeof(Theme), item.File)).ToString() is var color && color != ThemeAccentRules.BakedAccent(item.File))
                     {
-                        var overlay = Load("Accents/Bruised/" + color);
+                        var overlay = Load("Accents/" + item.File + "/" + color);
                         foreach (object key in overlay.Keys) d[key] = overlay[key];
                     }
                     result.Add(new Palette { Key=item.Key, NameKey=nameKey, Label=label, Bg=Hex(d,"BackgroundBrush"), Surface=Hex(d,"SurfaceBrush"), Pane=Hex(d,"PaneBrush"), Accent=Hex(d,"PrimaryBrush"), Text=Hex(d,"TextBrush"), Muted=Hex(d,"MutedTextBrush"), Border=Hex(d,"PaneBorderBrush"), Hover=Hex(d,"RowHoverBrush") });
@@ -132,7 +132,14 @@ namespace KillerShell.Services
             Application.Current?.TryFindResource(key) as string ?? fallback;
 
         private static string Hex(ResourceDictionary d, string key) => BrushHex(d[key], "#808080");
-        private static string BrushHex(object? value, string fallback) => value is SolidColorBrush b ? $"#{b.Color.R:X2}{b.Color.G:X2}{b.Color.B:X2}" : fallback;
+        // A report's surfaces are flat, so a theme whose window is a gradient gives the color it starts in.
+        private static string BrushHex(object? value, string fallback) => value switch
+        {
+            SolidColorBrush flat => Hex(flat.Color),
+            GradientBrush { GradientStops.Count: > 0 } fade => Hex(fade.GradientStops.OrderBy(stop => stop.Offset).First().Color),
+            _ => fallback,
+        };
+        private static string Hex(Color color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";
         private static Color FromHex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
         private static string E(string? s) => System.Net.WebUtility.HtmlEncode(s ?? "");
         private static string Size(long b) { const double k=1024,m=k*1024,g=m*1024,t=g*1024; return b>=t?string.Format(CultureInfo.InvariantCulture,"{0:0.00} TB",b/t):b>=g?string.Format(CultureInfo.InvariantCulture,"{0:0.00} GB",b/g):b>=m?string.Format(CultureInfo.InvariantCulture,"{0:0.0} MB",b/m):b>=k?string.Format(CultureInfo.InvariantCulture,"{0:0.0} KB",b/k):$"{b} B"; }

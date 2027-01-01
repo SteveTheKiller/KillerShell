@@ -17,6 +17,14 @@ namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
+        /// <summary>The themes as every list of them shows them: the ones with colors first. It isn't the order they are
+        /// numbered in, and the theme menu (MainWindow.xaml) and the reports (StorageHtmlExporter) have it too.</summary>
+        internal static readonly Theme[] ThemesInMenuOrder =
+        [
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised, Theme.Mourning,
+            Theme.Sepulchre, Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Delirium,
+        ];
+
         private void ThemeDarkRadio_Checked(object sender, RoutedEventArgs e)      => SelectTheme(Theme.Dark);
         private void ThemeLightRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Light);
         private void ThemeHCRadio_Checked(object sender, RoutedEventArgs e)        => SelectTheme(Theme.Black);
@@ -328,7 +336,7 @@ namespace KillerShell.Shell
         {
             if (sender is not FrameworkElement fe || fe.Tag is not string tag) return;
             if (!Enum.TryParse<Accent>(tag, out var accent)) return;
-            // The frame too: in Bruised and Exposure the accent colors the whole window.
+            // The frame too: in Bruised, Exposure and Sepulchre the accent colors the whole window.
             CrossfadeSwap(() => ThemeManager.ApplyAccent(family, accent),
                           () => { RefreshTerminalThemes(); RefreshEditorThemes(); },
                           () => ApplyThemeBorder(this));
