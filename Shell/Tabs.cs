@@ -1029,8 +1029,10 @@ namespace KillerShell.Shell
             // A --demo folder is fabricated (DemoFileSystem.cs), so ask the demo table too, or a demo
             // tab switch would skip the refresh and the tree would never follow it.
             // This PC has no directory behind it, so it is named here too: without it a This PC
-            // tab restored from the session was never listed and sat empty.
-            if (updateShared && t.IsBrowsing && (System.IO.Directory.Exists(t.CurrentFolder)
+            // tab restored from the session was never listed and sat empty. A restored tab is listed in any case: an
+            // archive has its files too, and a folder that is gone says so.
+            if (updateShared && t.IsBrowsing && (t.NeedsListing
+                                || System.IO.Directory.Exists(t.CurrentFolder)
                                 || IsListingOnly(t.CurrentFolder)
                                 || (DemoMode && Services.DemoFs.Has(t.CurrentFolder))))
                 _ = RefreshBrowsingTab(Pane, t, restoreSelection: rebound);

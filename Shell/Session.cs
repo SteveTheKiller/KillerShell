@@ -483,6 +483,7 @@ namespace KillerShell.Shell
                 {
                     t.CurrentFolder = Uri.UnescapeDataString(p[9]);
                     t.IsBrowsing    = p[10] == "1";
+                    t.NeedsListing  = t.IsBrowsing && t.CurrentFolder.Length > 0;
                 }
 
                 // The appended field preserves groups. Older rows retain their original

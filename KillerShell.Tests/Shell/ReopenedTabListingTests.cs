@@ -39,6 +39,17 @@ public static class ReopenedTabListingScenario
         back = CloseAndReopen(closed, () => Directory.Delete(gone));
         ShellWindowFixture.PumpUntil(() => back.StatusKey == "Str_Status_BadPath", diagnostic: () => back.CurrentFolder + ", " + back.StatusKey);
 
+        // The tabs of the last session. Only the first is listed then, and the others when one goes to them.
+        closed = Open(KillerShell.Services.ArchiveProvider.Combine(zip, ""));
+        string saved = (string)TitlePathInputScenario.Invoke(window, "SerializeTabs", new System.Collections.Generic.List<SearchTab> { pane.Tabs[0], closed })!;
+        int before = pane.Tabs.Count;
+        TitlePathInputScenario.Invoke(window, "RestoreTabsInPane", pane, saved);
+        Assert.Equal(before + 2, pane.Tabs.Count);
+        var last = pane.Tabs[before + 1];
+        Assert.Empty(last.Results);
+        TitlePathInputScenario.Invoke(window, "ActivateTab", last, true);
+        ShellWindowFixture.PumpUntil(() => Lists(last, "set list.txt"), diagnostic: () => last.CurrentFolder + ", rows " + last.Results.Count + ", " + last.StatusKey);
+
         SearchTab Open(string folder)
         {
             window.NewTab_Click(window, new System.Windows.RoutedEventArgs());

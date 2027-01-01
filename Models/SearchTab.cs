@@ -187,6 +187,9 @@ namespace KillerShell.Models
             set { _currentFolder = value; Notify(); }
         }
 
+        /// <summary>A tab brought back from a saved line, which has a place but no rows yet. True until its rows are in.</summary>
+        public bool NeedsListing;
+
         // Back / forward, browser-style: a list of visited folders plus a cursor into it, rather
         // than two stacks, so Forward survives going Back several steps.
         public List<string> History      = [];

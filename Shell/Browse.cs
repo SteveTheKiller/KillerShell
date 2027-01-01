@@ -373,6 +373,7 @@ namespace KillerShell.Shell
                 // its sizes where nothing changed, and one you go to is read again (FolderSizing.cs).
                 SyncFolderSizes(pane)?.Ask(entries, again: !relisting);
                 if (keeping) _restoringSelection = true;
+                tab.NeedsListing = false;
                 try
                 {
                     tab.Results.Refill(entries, () =>
