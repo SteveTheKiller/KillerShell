@@ -152,13 +152,13 @@
       dict.theme_sepulchre + ', ' + dict.f_desk_t + ': ' + dict.f_clip_t + ', ' + dict.f_fname_t,
       'Exposure, ' + dict.site_ui_orange + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
       dict.theme_hc + ', ' + dict.site_ui_magenta + ': ' + dict.f_storage_t,
-      dict.theme_greed + ': ' + settings + ' (Ctrl+,), ' + dict.f_desk_t + ', ' + dict.f_fname_t,
-      dict.theme_blood + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_bruised + ', ' + dict.site_ui_green + ': ' + settings + ' (Ctrl+,), ' + dict.f_desk_t + ', ' + dict.f_fname_t,
+      dict.theme_bruised + ', ' + dict.site_ui_red + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
       dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_fname_t + ', ' + dict.f_term_t,
       dict.theme_hc + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
       dict.theme_malaise + ', ' + dict.f_desk_t + ': ' + settings + ' (Ctrl+,), ' + dict.f_fname_t,
       dict.theme_98se + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_cyanotic + ': ' + dict.f_remote_t,
+      dict.theme_bruised + ', ' + dict.site_ui_blue + ': ' + dict.f_remote_t,
       'Trash Polka, ' + dict.site_ui_yellow + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
       'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t
     ];

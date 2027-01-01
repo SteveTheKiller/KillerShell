@@ -261,7 +261,7 @@ Object.assign(window.I18N["nl"], {
  "hx_121": "Het tabblad Prestaties heeft geen eigen toetsen en dus hier geen sectie: alles wat erop werkt, staat bij <b>Overal</b>.",
  "site_kb_detail_hint": "Wijs een gemarkeerde toets aan om de actie te zien.",
  "hx_110": "Thema's &amp; accenten<span class=\"chev\">&#9656;</span>",
- "h_look_p1": "15 thema's, 57 looks: Donker, Licht, Zwart, 98SE, Trashpolka en Belichting hebben elk 8 accentkleuren. De andere 9 hebben vaste paletten. Wissel direct, zonder opnieuw te starten.",
+ "h_look_p1": "13 thema's, 62 looks: Donker, Licht, Zwart, 98SE, Trashpolka, Belichting en Gekneusd hebben elk 8 accentkleuren. De andere 6hebben vaste paletten. Wissel direct, zonder opnieuw te starten.",
  "hx_111": "Het uitklapmenu blijft open terwijl je ze uitprobeert, en de wissel is een vloeiende overgang in plaats van een venster dat stukje bij beetje verandert. Onder de thema's staan nog drie regels: Filmkorrel, Thema voor alle vensters en Lettertypen. Bestandskoppelingen staan in Instellingen.",
  "hx_173": "<b>Thema voor alle vensters</b>, in het themamenu, past een themawijziging toe op elk geopend KillerShell-venster behalve de administratorvensters. <b>Pictogramkleur</b>, in Instellingen, geeft de pictogrammen van mappen, bestanden en de Prullenbak naast zwart een van acht kleuren. Staat <b>Killer-pictogrammen</b> vlak erboven uit, dan zie je de pictogrammen van Windows zelf.",
  "hx_112": "Het venster Lettertypen<span class=\"chev\">&#9656;</span>",
