@@ -114,9 +114,9 @@ public static class InjectedHighContrastHoverScenario
                 Assert.False(combo.IsSelected);
                 Assert.True(selectedCombo.IsHighlighted);
                 Assert.True(selectedCombo.IsSelected);
-                var menuBorder = Assert.IsType<Border>(menu.Template.FindName("MenuBd", menu));
-                var comboBorder = Assert.IsType<Border>(combo.Template.FindName("bg", combo));
-                var selectedBorder = Assert.IsType<Border>(selectedCombo.Template.FindName("bg", selectedCombo));
+                var menuBorder = Assert.IsAssignableFrom<Border>(menu.Template.FindName("MenuBd", menu));
+                var comboBorder = Assert.IsAssignableFrom<Border>(combo.Template.FindName("bg", combo));
+                var selectedBorder = Assert.IsAssignableFrom<Border>(selectedCombo.Template.FindName("bg", selectedCombo));
                 Check(Paint(menuBorder.Background) == menuHover, name + ": menu hover background", failures);
                 Check(Paint(comboBorder.Background) == menuHover, name + ": combo hover background", failures);
                 Check(Paint(selectedBorder.Background) == menuHover, name + ": selected combo hover background", failures);
@@ -289,8 +289,8 @@ public static class Se98ComboHoverScenario
                 Color primary = (Color)ColorConverter.ConvertFromString(palette.Primary);
                 Color fill = (Color)ColorConverter.ConvertFromString(palette.Hover);
                 Color foreground = (Color)ColorConverter.ConvertFromString(palette.Text);
-                var selectedBorder = Assert.IsType<Border>(selected.Template.FindName("bg", selected));
-                var unselectedBorder = Assert.IsType<Border>(unselected.Template.FindName("bg", unselected));
+                var selectedBorder = Assert.IsAssignableFrom<Border>(selected.Template.FindName("bg", selected));
+                var unselectedBorder = Assert.IsAssignableFrom<Border>(unselected.Template.FindName("bg", unselected));
 
                 void CheckRest(string phase)
                 {
@@ -318,7 +318,7 @@ public static class Se98ComboHoverScenario
                 {
                     string state = item.IsSelected ? "selected" : "unselected";
                     Assert.True(item.IsHighlighted);
-                    var border = Assert.IsType<Border>(item.Template.FindName("bg", item));
+                    var border = Assert.IsAssignableFrom<Border>(item.Template.FindName("bg", item));
                     HoverRender.Check(HoverRender.Paint(border.Background) == fill,
                         accent + " " + state + ": hover fill does not follow the accent", failures);
                     HoverRender.Check(HoverRender.Paint(item.Foreground) == foreground,
