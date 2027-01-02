@@ -104,7 +104,7 @@
                  TitleBarBrush, which is what gives the dialog a real Win98 caption. -->
             <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid>
-                <Grid Margin="{DynamicResource DialogTitleBarPadding}">
+                <Grid Margin="{DynamicResource DialogCaptionPadding16}">
                     <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have:
                          KillerScan-style wordmark: a blurred dark copy behind the crisp text,
                          faded by WordmarkShadowOpacity (off on 98SE). -->

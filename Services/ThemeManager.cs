@@ -721,11 +721,11 @@ namespace KillerShell.Services
             var bandRow = new GridLength(bandH + frameInset.Top);
             combined["DialogCaptionRow40"] = dialogCaptionBand ? bandRow : new GridLength(40);
             combined["DialogCaptionRow36"] = dialogCaptionBand ? bandRow : new GridLength(36);
-            // Their caption padding: 16 or 14 a side on the card themes, and the confirm dialog's
-            // own caption padding on a band theme so the X sits in the same place in every dialog.
+            // Their caption padding: on the card themes the name stands where it does in every window, and the X 16 or 14 in.
+            // On a band theme it is the confirm dialog's own, so the X sits in the same place in every dialog.
             var bandPadding = combined["DialogTitleBarPadding"] is Thickness tp ? tp : new Thickness(2, 0, 2, 0);
-            combined["DialogCaptionPadding16"] = dialogCaptionBand ? bandPadding : new Thickness(16, 0, 16, 0);
-            combined["DialogCaptionPadding14"] = dialogCaptionBand ? bandPadding : new Thickness(14, 0, 14, 0);
+            combined["DialogCaptionPadding16"] = dialogCaptionBand ? bandPadding : new Thickness(bandPadding.Left, 0, 16, 0);
+            combined["DialogCaptionPadding14"] = dialogCaptionBand ? bandPadding : new Thickness(bandPadding.Left, 0, 14, 0);
             SetIfAbsent("EdgeFadeOpacity", 1.0);
             // The scroll shadow over that fade. A theme with no fade has no shadow either.
             SetIfAbsent("EdgeShadowOpacity", combined["EdgeFadeOpacity"]);

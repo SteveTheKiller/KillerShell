@@ -62,6 +62,10 @@ public static class CaptionRowScenario
                 Note($"{name}: bar {row.ActualHeight}, name's middle {(mark.HasPiece ? Middle(piece) : Middle(mark)):0.0}, X's middle {Middle(close):0.0}, "
                     + $"name {mark.TranslatePoint(new Point(), band).X:0.0} in, X {band.ActualWidth - close.TranslatePoint(new Point(close.ActualWidth, 0), band).X:0.0} in");
                 if (theme == Theme.Dark && Math.Abs(row.ActualHeight - height) > 0.01) wrong.Add($"{name}: {row.ActualHeight}, not {height}");
+                // The name at the main window's spot, and the X as far in as the text under it.
+                double left = mark.TranslatePoint(new Point(), band).X, right = band.ActualWidth - close.TranslatePoint(new Point(close.ActualWidth, 0), band).X;
+                var (nameIn, closeIn) = theme == Theme.SE98 ? (1, 2) : (4, height == 40 ? 16 : 14);
+                if (Math.Abs(left - nameIn) > 0.01 || Math.Abs(right - closeIn) > 0.01) wrong.Add($"{name}: name {left} in and X {right} in, not {nameIn} and {closeIn}");
                 // 98SE's own caption, with the frame above it.
                 if (theme == Theme.SE98 && Math.Abs(band.ActualHeight - 20) > 0.01) wrong.Add($"{name}: {band.ActualHeight}, not 20");
                 Views.Save(root, name.Replace(' ', '-'));
