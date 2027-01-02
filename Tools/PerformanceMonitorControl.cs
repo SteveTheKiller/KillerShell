@@ -819,14 +819,13 @@ namespace KillerShell.Tools
             try
             {
                 // Nothing read is a dash, not a reading of 0.
-                if (!reading.TryGet(PerformanceMetric.DiskActive, out double activeRaw, ds.InstanceName) ||
+                if (!reading.TryGet(PerformanceMetric.DiskActive, out double activePct, ds.InstanceName) ||
                     !reading.TryGet(PerformanceMetric.DiskRead, out double readBps, ds.InstanceName) ||
                     !reading.TryGet(PerformanceMetric.DiskWrite, out double writeBps, ds.InstanceName))
                 {
                     DashTile(tile);
                     return;
                 }
-                double activePct = Services.PerformanceCounterService.ClampPercent(activeRaw);
 
                 CountTo(tile.TileSummaryText, activePct, FormatPercent);
                 tile.Primary = activePct;
@@ -841,8 +840,12 @@ namespace KillerShell.Tools
             catch { }
         }
 
+        /// <summary>No figure this second. The graphs move on all the same, or this one would be a second behind the one at the
+        /// top from then on.</summary>
         private void DashTile(MetricTile tile)
         {
+            tile.Primary = 0;
+            foreach (var graph in tile.BigGraphs) graph.Push(0, 0);
             if (tile.TileSummaryText != null) ShowDash(tile.TileSummaryText);
             foreach (var block in tile.LegendValueBlocks) ShowDash(block);
         }

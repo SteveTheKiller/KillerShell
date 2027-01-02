@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Window previews on the taskbar always close, and no longer leave an empty box behind.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - The command line lists the event log even when an entry's program is no longer installed.
+- The disk figure in Performance is the time the disk is really busy. It jumped to 100 % as soon as a few requests came at once.
 - The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.

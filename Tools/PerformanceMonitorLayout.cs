@@ -254,7 +254,19 @@ namespace KillerShell.Tools
             // Sized for the widest reading the box can show rather than the one on screen.
             string widest = kind == MetricKind.Network ? FormatThroughput(999.9 * 1024 * 1024) : FormatPercent(100);
             int numberWidth = kind == MetricKind.Network ? Services.SummaryFit.NetworkNumberWidth : Services.SummaryFit.PercentNumberWidth;
-            var header = new SummaryHeader(label, value, icon, widest, numberWidth, _summaryIcons);
+            // The disk's own graph below shows bytes, so this one says that it shows time.
+            TextBlock? note = null;
+            if (kind == MetricKind.Disk)
+            {
+                note = new TextBlock { FontSize = label.FontSize };
+                note.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
+                note.SetResourceReference(TextBlock.ForegroundProperty, "MonitorMutedBrush");
+                var what = new System.Windows.Documents.Run();
+                what.SetResourceReference(System.Windows.Documents.Run.TextProperty, "Str_Perf_ActiveTime");
+                note.Inlines.Add(new System.Windows.Documents.Run(" · "));
+                note.Inlines.Add(what);
+            }
+            var header = new SummaryHeader(label, note, value, icon, widest, numberWidth, _summaryIcons);
 
             var trace = new Sparkline(_cadence, HistorySamples, fixedScaleMax, brushKey);
             trace.MakeBare();
@@ -327,6 +339,7 @@ namespace KillerShell.Tools
         private sealed class SummaryHeader : Panel
         {
             private readonly TextBlock _label, _value;
+            private readonly TextBlock? _note;   // what the reading is, beside the name while there is room for all of it
             // The number at the box's size and its unit smaller beside it.
             private readonly System.Windows.Documents.Run _number = new("-"), _unit = new();
             private readonly StackPanel _reading = new();
@@ -345,9 +358,10 @@ namespace KillerShell.Tools
             /// <summary>The number size this box could fit on its own, before the strip shares the smallest.</summary>
             internal double WantedValue { get; private set; } = Services.SummaryFit.ValueLargest;
 
-            internal SummaryHeader(TextBlock label, TextBlock value, FrameworkElement icon, string widest, int numberWidth, SummaryIconGroup group)
+            internal SummaryHeader(TextBlock label, TextBlock? note, TextBlock value, FrameworkElement icon, string widest, int numberWidth, SummaryIconGroup group)
             {
                 _label = label;
+                _note = note;
                 _value = value;
                 _icon = icon;
                 _widest = widest;
@@ -361,6 +375,7 @@ namespace KillerShell.Tools
                 _reading.Children.Add(label);
                 _reading.Children.Add(value);
                 Children.Add(_reading);
+                if (note != null) Children.Add(note);
                 Children.Add(icon);
             }
 
@@ -388,6 +403,12 @@ namespace KillerShell.Tools
                 double room = icon > 0 ? icon + Services.SummaryFit.IconGap + IconInset.Width : 0;
                 _icon.Measure(new Size(icon, icon));
                 _reading.Measure(new Size(Math.Max(0, availableSize.Width - room), availableSize.Height));
+                if (_note != null)
+                {
+                    _note.Measure(new Size(double.PositiveInfinity, availableSize.Height));
+                    var fits = _label.DesiredSize.Width + _note.DesiredSize.Width <= availableSize.Width - room ? Visibility.Visible : Visibility.Hidden;
+                    if (_note.Visibility != fits) _note.Visibility = fits;
+                }
                 double width = double.IsInfinity(availableSize.Width) ? _reading.DesiredSize.Width + room : availableSize.Width;
                 // The height is the full-size reading's, so a box whose number shrinks to fit (network's
                 // "999.9 MB/s") stays as tall as the rest of the strip.
@@ -404,6 +425,7 @@ namespace KillerShell.Tools
                 double icon = _icon.Visibility == Visibility.Visible ? _icon.Width : 0;
                 double room = icon > 0 ? icon + Services.SummaryFit.IconGap + IconInset.Width : 0;
                 _reading.Arrange(new Rect(0, 0, Math.Max(0, finalSize.Width - room), finalSize.Height));
+                _note?.Arrange(new Rect(_label.DesiredSize.Width, 0, _note.DesiredSize.Width, _note.DesiredSize.Height));
                 if (icon > 0) _icon.Arrange(new Rect(finalSize.Width - icon - IconInset.Width, IconInset.Height, icon, icon));
                 return finalSize;
             }

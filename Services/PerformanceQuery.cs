@@ -95,7 +95,8 @@ namespace KillerShell.Services
             (PerformanceMetric.MemoryAvailable, @"\Memory\Available MBytes"),
             (PerformanceMetric.MemoryCommitted, @"\Memory\Committed Bytes"),
             (PerformanceMetric.MemoryFree, @"\Memory\Free & Zero Page List Bytes"),
-            (PerformanceMetric.DiskActive, @"\PhysicalDisk(*)\% Disk Time"),
+            // "% Disk Time" counts every waiting request and goes into the thousands, so the time a disk did nothing is read (Figure).
+            (PerformanceMetric.DiskActive, @"\PhysicalDisk(*)\% Idle Time"),
             (PerformanceMetric.DiskRead, @"\PhysicalDisk(*)\Disk Read Bytes/sec"),
             (PerformanceMetric.DiskWrite, @"\PhysicalDisk(*)\Disk Write Bytes/sec"),
             (PerformanceMetric.NetworkSent, @"\Network Interface(*)\Bytes Sent/sec"),
@@ -179,9 +180,13 @@ namespace KillerShell.Services
             {
                 var item = Marshal.PtrToStructure<Item>(_buffer + i * step);
                 bool valid = item.Status is 0 or 1;   // PDH_CSTATUS_VALID_DATA, PDH_CSTATUS_NEW_DATA
-                reading.Set(metric, Marshal.PtrToStringUni(item.Name) ?? "", valid ? item.Value : double.NaN);
+                reading.Set(metric, Marshal.PtrToStringUni(item.Name) ?? "", valid ? Figure(metric, item.Value) : double.NaN);
             }
         }
+
+        /// <summary>What a counter's value means for the page. Idle time can come out a little over 100.</summary>
+        private static double Figure(PerformanceMetric metric, double value)
+            => metric == PerformanceMetric.DiskActive ? PerformanceCounterService.ClampPercent(100 - value) : value;
 
         public void Dispose()
         {
