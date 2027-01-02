@@ -162,11 +162,15 @@ namespace KillerShell.Tools
             Children.Add(_statusLine);
 
             _timer = new DispatcherTimer { Interval = RefreshInterval };
-            _timer.Tick += (_, _) =>
+            // Nothing is read while nobody can see the window, and once somebody can it is read right away.
+            var sight = new Services.SeenWatch(this, () =>
             {
-                if (_mode == ViewMode.Processes) _ = RefreshAsync();
-                else _ = RefreshServicesAsync();
-            };
+                if (!_timer.IsEnabled) return;   // not started yet, or shut down
+                _timer.Stop();
+                _timer.Start();
+                RefreshShown();
+            });
+            _timer.Tick += (_, _) => { if (sight.Seen()) RefreshShown(); };
 
             // Started on Loaded / stopped on Unloaded rather than for the tab's whole lifetime:
             // the control is MOVED between the visual tree and nowhere as tabs switch (like the
@@ -178,6 +182,16 @@ namespace KillerShell.Tools
 
             _statusClearTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
             _statusClearTimer.Tick += (_, _) => { _statusClearTimer.Stop(); ShowStatus(string.Empty, error: false); };
+        }
+
+        /// <summary>How often the list was refreshed by itself.</summary>
+        internal int Refreshes { get; private set; }
+
+        private void RefreshShown()
+        {
+            Refreshes++;
+            if (_mode == ViewMode.Processes) _ = RefreshAsync();
+            else _ = RefreshServicesAsync();
         }
 
         /// <summary>

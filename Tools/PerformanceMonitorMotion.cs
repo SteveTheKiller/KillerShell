@@ -53,12 +53,29 @@ namespace KillerShell.Tools
 
         /// <summary>False while nobody can see the window: other windows cover it, the PC is locked or the screen is off
         /// (Services/WindowSight.cs). A test can stand in for it.</summary>
-        internal static Func<IntPtr, bool> CanBeSeen { get; set; } = Services.WindowSight.CanBeSeen;
+        internal static Func<IntPtr, bool> CanBeSeen { get => Services.SeenWatch.CanBeSeen; set => Services.SeenWatch.CanBeSeen = value; }
 
         // Asked once for each sample, because Windows has to look at every window in front for it.
+        private readonly Services.SeenWatch _sight;
         private bool _seen = true;
 
-        private void LookIfSeen() => _seen = PresentationSource.FromVisual(this) is not System.Windows.Interop.HwndSource source || CanBeSeen(source.Handle);
+        // The readings taken while nobody could see the window, as many as a graph shows. They are drawn together once
+        // somebody can, so the graphs have no gap.
+        private readonly Queue<Services.PerformanceReading> _unseen = new();
+
+        private void KeepUnseen(Services.PerformanceReading reading)
+        {
+            _unseen.Enqueue(reading);
+            if (_unseen.Count > HistorySamples + 1) _unseen.Dequeue();
+        }
+
+        private void DrawUnseen()
+        {
+            _seen = true;
+            if (_unseen.Count == 0 || _lifetimeCts.IsCancellationRequested) return;
+            while (_unseen.Count > 0) DrawReading(_unseen.Dequeue());
+            BeginMotion();
+        }
 
         /// <summary>On screen and worth moving: the PC has a graphics card, the Animations setting lets things
         /// slide, and the tab is loaded, visible, in a window that can be seen and is not minimized, and not shut down.</summary>

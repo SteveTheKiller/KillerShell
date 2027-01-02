@@ -556,16 +556,23 @@ namespace KillerShell.Terminal
             { Interval = TimeSpan.FromMilliseconds(16) };
             _pump.Tick += (_, _) => ProcessOutput();
             _pump.Start();
+            StartBlinking();
+        }
 
+        private void StartBlinking()
+        {
             _blink = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(530) };
             _blink.Tick += (_, _) =>
             {
-                if (!_buf.CursorBlink) { _cursorOn = true; return; }
+                // Without the keyboard no cursor is drawn, and the whole screen was drawn again for it.
+                if (!_buf.CursorBlink || !HasCursor) { _cursorOn = true; return; }
                 _cursorOn = !_cursorOn;
                 InvalidateVisual();
             };
             _blink.Start();
         }
+
+        private bool HasCursor => _buf.CursorVisible && _scroll == 0 && IsKeyboardFocusWithin;
 
         /// <summary>
         /// Show a canned session with nothing behind it. What --demo opens instead of Start.
@@ -592,15 +599,7 @@ namespace KillerShell.Terminal
             // as soon as the control has a genuine size.
             _demoPending = canned;
             ApplySize();
-
-            _blink = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(530) };
-            _blink.Tick += (_, _) =>
-            {
-                if (!_buf.CursorBlink) { _cursorOn = true; return; }
-                _cursorOn = !_cursorOn;
-                InvalidateVisual();
-            };
-            _blink.Start();
+            StartBlinking();
         }
 
         internal int ProcessOutput()
@@ -1216,7 +1215,7 @@ namespace KillerShell.Terminal
 
         private void DrawCursor(DrawingContext dc)
         {
-            if (!_buf.CursorVisible || !_cursorOn || _scroll != 0 || !IsKeyboardFocusWithin) return;
+            if (!_cursorOn || !HasCursor) return;
 
             var line = _buf.LineAt(_buf.ScrollbackCount + _buf.CursorRow);
             int column = _buf.CursorCol;

@@ -178,6 +178,7 @@ namespace KillerShell.Tools
             _timer = new DispatcherTimer { Interval = RefreshInterval };
             _timer.Tick += (_, _) => SampleLiveMetrics();
             _motion.Tick += (_, _) => MoveOneStep();   // PerformanceMonitorMotion.cs
+            _sight = new Services.SeenWatch(this, DrawUnseen);
 
             _statusClearTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
             _statusClearTimer.Tick += (_, _) => { _statusClearTimer.Stop(); ShowStatus(string.Empty, error: false); };
@@ -705,8 +706,13 @@ namespace KillerShell.Tools
         private void ShowReading(Services.PerformanceReading reading)
         {
             _cadence.Mark(MotionNow());   // PerformanceMonitorMotion.cs - every reading below blends from here
-            LookIfSeen();                 // or lands at once while nobody can see it
+            _seen = _sight.Seen();
+            KeepUnseen(reading);
+            if (_seen) DrawUnseen();      // and nothing is drawn while nobody can see it
+        }
 
+        private void DrawReading(Services.PerformanceReading reading)
+        {
             foreach (var tile in _tiles)
             {
                 switch (tile.Kind)
@@ -721,7 +727,6 @@ namespace KillerShell.Tools
 
             SampleGpus(reading);
             UpdateSummary();   // PerformanceMonitorLayout.cs - after every panel has its number
-            BeginMotion();     // PerformanceMonitorMotion.cs - and then carry them all over the next second
         }
 
         private void SampleCpuTile(MetricTile tile, Services.PerformanceReading reading)
