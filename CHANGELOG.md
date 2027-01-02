@@ -21,6 +21,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
 - The language and theme menus scroll in a low window, so the last ones can be reached.
+- Menus keep their place when the window is at the edge of the screen. They could shift a few pixels.
+- The address bar no longer touches the title bar in the window for opening and saving files.
 - Esc closes the Fonts card, and closes the cards over a terminal or a document too.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it.
 - A maximized window shows the Restore button right away, and the button's hint says so.

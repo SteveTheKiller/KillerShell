@@ -51,13 +51,13 @@
 
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="{DynamicResource DialogCaptionRow36}"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- Title bar -->
-                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}"
+                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}"
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                     <Grid Margin="{DynamicResource DialogTitleBarPadding}">

@@ -11,8 +11,8 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>
-/// The app icon in a dialog's title bar sits as far down as it sits in, on whole pixels, in every dialog that shares
-/// the confirm dialog's title bar. The dialogs with a wider margin, and the main window, keep their icon centered.
+/// The app icon in a dialog's title bar sits as far in as the main window's, and on whole pixels, in every dialog that shares
+/// the confirm dialog's title bar. The dialogs with a taller bar, and the main window, keep their icon centered.
 /// With KILLERSHELL_UI_EVIDENCE set, each window is saved as a picture.
 /// </summary>
 [Trait("Category", "Window")]
@@ -29,7 +29,7 @@ public static class DialogIconCornerScenario
         using var fixture = new ShellWindowFixture();
         DialogChrome.IconUri = new Uri("pack://application:,,,/KillerShell;component/Resources/ksh-icon.ico");
         var failures = new List<string>();
-        foreach (var (theme, corner) in new[] { (Theme.Dark, 2.0), (Theme.SE98, 1.0) })
+        foreach (var (theme, across, down) in new[] { (Theme.Dark, 4.0, 2.0), (Theme.SE98, 1.0, 1.0) })
         {
             ThemeManager.LoadDict(theme, theme == Theme.Dark ? Accent.Green : null);
             Views.Pump(300);
@@ -43,8 +43,8 @@ public static class DialogIconCornerScenario
             {
                 Show(dialog, fixture.Window, theme);
                 var at = At(dialog);
-                if (Math.Abs(at.X - corner) > 0.01 || Math.Abs(at.Y - corner) > 0.01)
-                    failures.Add($"{theme} {dialog.GetType().Name}: {at.X:0.##} in and {at.Y:0.##} down, not {corner} and {corner}");
+                if (Math.Abs(at.X - across) > 0.01 || Math.Abs(at.Y - down) > 0.01)
+                    failures.Add($"{theme} {dialog.GetType().Name}: {at.X:0.##} in and {at.Y:0.##} down, not {across} and {down}");
                 dialog.Close();
             }
             foreach (var dialog in new Window[] { new FolderPickerDialog(fixture.Root), new RegistryValueEditDialog("Example", Microsoft.Win32.RegistryValueKind.String, "Value") })

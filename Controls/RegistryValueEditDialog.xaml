@@ -52,14 +52,14 @@
 
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="{DynamicResource DialogCaptionRow36}"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- DialogTitleBarBrush: transparent everywhere but 98SE, whose dialogs carry a
                      real caption band. -->
-                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}"
+                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}"
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                     <Grid Margin="{DynamicResource DialogTitleBarPadding}">

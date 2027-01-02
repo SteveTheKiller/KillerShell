@@ -69,7 +69,7 @@
 <picker:PickerBorder x:Name="RootBorder" Tag="{DynamicResource UseDialogCaption}" Opacity="0" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="0">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="{DynamicResource DialogCaptionRow40}"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
@@ -102,7 +102,7 @@
                  keep showing the card's own face here exactly as before. 98SE sets
                  UseDialogCaption, and ThemeManager then points this key at the accent's
                  TitleBarBrush, which is what gives the dialog a real Win98 caption. -->
-            <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
+            <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid>
                 <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                     <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have:

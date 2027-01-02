@@ -32,7 +32,7 @@
                  or the user drags the frame. Auto is therefore only used to decide the OPENING
                  size, and the row is released to Star once that is settled. -->
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="{DynamicResource DialogCaptionRow40}"/>
                 <RowDefinition x:Name="BodyRow" Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
@@ -51,7 +51,7 @@
                     BorderBrush="{DynamicResource FrameInnerDarkBrush}" BorderThickness="{DynamicResource FrameInnerDarkThickness}"/>
 
 
-            <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
+            <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid>
                 <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                     <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
