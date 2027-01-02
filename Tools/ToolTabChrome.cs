@@ -31,6 +31,35 @@ namespace KillerShell.Tools
         private void Paint() => SetResourceReference(BackgroundProperty, "ToolBarBrush");
     }
 
+    /// <summary>A card as one large piece of the kit's cut paper, raised and with the film grain, since it isn't a button.</summary>
+    internal sealed class CutCard : Controls.CutFace
+    {
+        private System.Action<bool>? _whenCut;
+
+        internal CutCard()
+        {
+            Grows = true;    // the edges of a large card
+            Apart = true;    // a small one lies inside its box too
+            Stands = true;   // light and dark edges at rest
+            NoLine = true;   // and no outline beside them
+        }
+
+        /// <summary>Does this now, and again whenever a theme begins or stops to cut its paper.</summary>
+        internal void WhenCut(System.Action<bool> then)
+        {
+            _whenCut += then;
+            then(IsCut);
+        }
+
+        private protected override bool AlwaysGrained => true;
+
+        private protected override void PaperChanged()
+        {
+            base.PaperChanged();
+            _whenCut?.Invoke(IsCut);
+        }
+    }
+
     internal static class ToolTabChrome
     {
         /// <summary>Raised menu-bar host: ToolBarBrush face under the bar, BarEdge ring over it.</summary>
@@ -155,10 +184,14 @@ namespace KillerShell.Tools
             return g;
         }
 
-        /// <summary>The card the Performance panels and the settings groups sit on.</summary>
-        internal static Border Card(FrameworkElement body, Thickness inset)
+        /// <summary>
+        /// The card the Performance panels and the settings groups sit on. A <paramref name="cut"/> one is a CutCard: a large
+        /// piece of cut paper, whose edges stay within the outer 8 of its box, and the straight card in 98SE and a contrast theme.
+        /// </summary>
+        internal static Border Card(FrameworkElement body, Thickness inset, bool cut = false)
         {
             var radius = new CornerRadius(Services.ThemeManager.Radius("ChartCornerRadius", 4));
+            var piece = cut ? new CutCard() : null;
 
             // The card's own grain layer, under its content and over its own opaque face. The tab's root paints grain,
             // but an opaque card sits on top of that and covers it, so without this the cards were the flat, textureless
@@ -176,13 +209,23 @@ namespace KillerShell.Tools
             host.Children.Add(body);
             // A Performance box's trace runs to the card's edges, so the content is clipped to the card's inner
             // rounding; a Border never clips its child, and the trace's fill would square off the bottom corners.
-            host.SizeChanged += (_, e) =>
+            // In a cut piece nothing reaches an edge, and a slanted clip would have to be drawn again with every step of a graph.
+            void Trim()
             {
                 double r = System.Math.Max(0, radius.BottomLeft - 1);
-                host.Clip = new System.Windows.Media.RectangleGeometry(new Rect(e.NewSize), r, r);
-            };
+                host.Clip = piece?.IsCut == true ? null : new System.Windows.Media.RectangleGeometry(new Rect(host.RenderSize), r, r);
+            }
+            host.SizeChanged += (_, _) => Trim();
 
-            var card = new Border { CornerRadius = radius, BorderThickness = new Thickness(1), Child = host };
+            var card = (Border?)piece ?? new Border();
+            card.CornerRadius = radius;
+            card.BorderThickness = new Thickness(1);
+            card.Child = host;
+            piece?.WhenCut(isCut =>
+            {
+                grain.Visibility = isCut ? Visibility.Collapsed : Visibility.Visible;   // the piece draws its own, in its shape
+                Trim();
+            });
             card.SetResourceReference(Border.BackgroundProperty, "MonitorCellBrush");
             // Trash Polka: each card shows its window-pinned stretch of the ink on the darker face, at the faint tile
             // strength so what it says sits clear of it; other themes keep the plain card.

@@ -656,7 +656,7 @@ namespace KillerShell.Tools
         {
             // Its height is set where it is placed (PerformanceMonitorCards.cs ApplyFold): a panel keeps its own, and
             // the top strip's open boxes stretch to share one. The body inside stays top-aligned either way.
-            var cell = ToolTabChrome.Card(body, new Thickness(14, 10, 14, 8));   // bottom rides on the fields' own 6px
+            var cell = ToolTabChrome.Card(body, new Thickness(14, 10, 14, 8), cut: true);   // bottom rides on the fields' own 6px
             cell.Margin = CardMargin;
             return cell;
         }

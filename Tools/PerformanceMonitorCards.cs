@@ -128,6 +128,8 @@ namespace KillerShell.Tools
 
         private void WireCard(DashboardCard card)
         {
+            // Its cut goes by its name, so it is the same after every start and wherever the card is moved to.
+            CutTab.SetPlace(card.Frame, (card.Area + card.Id).Aggregate(0, (sum, letter) => (sum * 31 + letter) & 0xFFFFFF));
             foreach (var handle in card.Handles)
             {
                 handle.Cursor = DragCursors.Open;

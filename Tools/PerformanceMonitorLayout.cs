@@ -271,12 +271,7 @@ namespace KillerShell.Tools
             var trace = new Sparkline(_cadence, HistorySamples, fixedScaleMax, brushKey);
             trace.MakeBare();
             trace.Host.Height = 26;
-            trace.Host.Margin = new Thickness(0, 4, 0, 0);
 
-            // The trace runs to the box's left, right and bottom edges, and the name sits 4px from the top-left
-            // corner, which gives the number room to be larger. The icon keeps its old spot
-            // (SummaryHeader.IconInset).
-            header.Margin = new Thickness(4, 4, 4, 0);
             // The strip's boxes share the tallest one's height, so the trace is docked to the box's
             // bottom edge: a box shorter than its row would otherwise leave a gap under its trace.
             var body = new DockPanel { LastChildFill = true };
@@ -287,7 +282,16 @@ namespace KillerShell.Tools
             body.Children.Add(header);
 
             var frame = BuildCard(body);
-            body.Margin = new Thickness(0);   // after BuildCard, which gives every other card its 14,10,14,8 inset
+            trace.Host.Margin = new Thickness(0, 4, 0, 0);
+            // In a straight box the trace runs to the left, right and bottom edges, and the name sits 4px from the top-left
+            // corner, which gives the number room to be larger. The icon keeps its old spot (SummaryHeader.IconInset).
+            // A cut box's edges slant within its outer 8, so there everything keeps clear of those.
+            // Set after BuildCard, which gives every other card its 14,10,14,8 inset.
+            (frame as CutCard)?.WhenCut(isCut =>
+            {
+                body.Margin = new Thickness(isCut ? 8 : 0);
+                header.Margin = isCut ? new Thickness(0) : new Thickness(4, 4, 4, 0);
+            });
             AddStripCard(new DashboardCard(Services.DashboardLayout.Strip, id, frame, [frame], trace.Host));
             return new SummaryTile { Value = value, Header = header, Trace = trace };
         }
