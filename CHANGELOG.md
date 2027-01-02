@@ -4,7 +4,7 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.0] - 2027-01-01
+## [1.9.0] - 2027-01-02
 
 1.9.0 gives KillerShell a new look with new icons, adds folder sizes, the Exposure theme, Dutch and Thai, and reworks the keyboard shortcuts.
 
@@ -15,18 +15,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Window previews on the taskbar always close, and no longer leave an empty box behind.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - The command line lists the event log even when an entry's program is no longer installed.
-- The disk figure in Performance is the time the disk is really busy. It jumped to 100 % as soon as a few requests came at once.
+- The disk figure in Performance is the time the disk is really busy. It jumped to 100% as soon as a few requests came at once.
 - The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
 - Processes, Services and Performance rest while the window is minimized, covered or in the tray, and are up to date as soon as you see them again. Before, they went on working unseen.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
 - The language and theme menus scroll in a low window, so the last ones can be reached.
 - Menus keep their place when the window is at the edge of the screen. They could shift a few pixels.
-- The address bar no longer touches the title bar in the window for opening and saving files.
 - Esc closes the Fonts card, and closes the cards over a terminal or a document too.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it.
 - A maximized window shows the Restore button right away, and the button's hint says so.
 - The green and amber status marks follow Windows' contrast themes.
+- The address bar no longer touches the title bar in the window for opening and saving files.
 - Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer.
 
 ### Changed
@@ -43,9 +43,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
-- New keys undo and redo file changes in a folder or on the desktop (Ctrl+Z and Ctrl+Y), reopen the last closed tab (Ctrl+Shift+T), and go to the pane on that side (Ctrl+Alt with an arrow key).
 - Exposure, a new theme that looks like a damaged strip of film, has eight accent colors that tint the whole window.
-- Dutch and Thai, which makes thirty languages.
+- Dutch and Thai bring KillerShell to thirty languages.
+- New keys undo and redo file changes in a folder or on the desktop (Ctrl+Z and Ctrl+Y), reopen the last closed tab (Ctrl+Shift+T), and go to the pane on that side (Ctrl+Alt with an arrow key).
 - Keys shared with the other Killer apps open the theme (Alt+Shift+K), the language (Alt+Shift+J) and the release notes (Shift+F12). Ctrl+Q exits unless you're in a terminal.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 
