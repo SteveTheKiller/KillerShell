@@ -62,4 +62,4 @@ The [user guide](https://killershell.net/help) covers everything else. To build 
 
 ## License
 
-KillerShell is licensed under the [GPLv3](LICENSE). Here's the [source code of this release](https://github.com/SteveTheKiller/KillerShell/releases/download/v1.8.3/KillerShell-1.8.3-src.zip).
+KillerShell is licensed under the [GPLv3](LICENSE). Here's the [source code of this release](https://github.com/SteveTheKiller/KillerShell/releases/download/v1.9.0/KillerShell-1.9.0-src.zip).
