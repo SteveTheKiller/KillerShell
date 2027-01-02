@@ -332,8 +332,9 @@
                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
 
             <!-- Title bar: transparent by default so it shows the card and its grain, one surface
-                 with the body, or the theme's own caption band where one is asked for (98SE). -->
-            <Border Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}"
+                 with the body, or the theme's own caption band where one is asked for (98SE). In front of the
+                 address bar, because a drip of the name can hang over it. The name takes no clicks, so the bar gets them. -->
+            <Border Grid.Row="0" Panel.ZIndex="1" Height="{DynamicResource DialogTitleBarHeight}"
                     Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Grid>
                 <Grid>
@@ -398,7 +399,7 @@
             <!-- 16 at the sides like every other dialog body; only the two panes below keep the 4 px
                  window gutter. The app's icon ends 3 px from the title bar's foot, so 5 above leaves 8 between
                  it and this row. Where the icon and the name are one piece, MakeRoomUnderName measures the 8 from
-                 its lowest drip. A Win98 caption band (98SE) has its text inside it, so the row takes the 8 itself. -->
+                 its letters. A Win98 caption band (98SE) has its text inside it, so the row takes the 8 itself. -->
             <Grid x:Name="PathRow" Grid.Row="2">
                 <Grid.Style>
                     <Style TargetType="Grid">
