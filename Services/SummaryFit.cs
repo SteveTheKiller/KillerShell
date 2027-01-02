@@ -18,21 +18,23 @@ namespace KillerShell.Services
         internal const double ValueSmallest = 11;
         /// <summary>The unit ("%", "KB/s") beside the number, as a share of the number's size.</summary>
         internal const double UnitScale = 0.6;
-        /// <summary>Characters Network's number always takes: "999.9", its widest.</summary>
-        internal const int NetworkNumberWidth = 5;
-        /// <summary>Characters a percent always takes: "100", its widest, so 5 and 42 keep the same place.</summary>
-        internal const int PercentNumberWidth = 3;
 
-        /// <summary>A reading split at its last space into the number, padded on the left to
-        /// <paramref name="numberWidth"/> characters, and the unit with its leading space. The number is
-        /// monospaced, so the padding holds it still as its digit count changes.</summary>
-        internal static (string Number, string Unit) Split(string reading, int numberWidth)
+        /// <summary>A reading split at its last space into the number and the unit with its leading space.</summary>
+        internal static (string Number, string Unit) Split(string reading)
         {
             reading ??= string.Empty;
             int space = reading.LastIndexOf(' ');
-            string number = space < 0 ? reading : reading.Substring(0, space);
-            string unit = space < 0 ? string.Empty : reading.Substring(space);
-            return (number.PadLeft(numberWidth), unit);
+            return space < 0 ? (reading, string.Empty) : (reading.Substring(0, space), reading.Substring(space));
+        }
+
+        /// <summary>How wide a number is. <paramref name="room"/> counts each digit as the font's widest, so for a tile's widest
+        /// reading it is the room every number fits in.</summary>
+        internal static double Width(string number, Func<char, double> letter, bool room = false)
+        {
+            double digit = 0, all = 0;
+            if (room) for (char each = '0'; each <= '9'; each++) digit = Math.Max(digit, letter(each));
+            foreach (char each in number) all += room && each is >= '0' and <= '9' ? digit : letter(each);
+            return all;
         }
 
         /// <summary>The icon size (0 for none) and the number's font size for a box

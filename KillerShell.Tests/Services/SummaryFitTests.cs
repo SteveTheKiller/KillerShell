@@ -37,28 +37,19 @@ namespace KillerShell.Tests.Services
         [Fact]
         public void AReadingSplitsIntoItsNumberAndUnit()
         {
-            Assert.Equal(("39", " %"), SummaryFit.Split("39 %", 0));
-            Assert.Equal(("-", ""), SummaryFit.Split("-", 0));
+            Assert.Equal(("39", " %"), SummaryFit.Split("39 %"));
+            Assert.Equal(("999.9", " MB/s"), SummaryFit.Split("999.9 MB/s"));
+            Assert.Equal(("-", ""), SummaryFit.Split("-"));
         }
 
-        // Network's number keeps the room of "999.9" in the monospaced font, so it stays put as it goes
-        // from one digit to three instead of jumping left and right.
+        // A font's 1 can be narrower than its 8, and "111.1" has to fit where "888.8" does.
         [Fact]
-        public void TheNetworkNumberKeepsTheRoomOfItsWidestReading()
+        public void TheRoomOfANumberIsThatOfItsWidestDigits()
         {
-            Assert.Equal(("  3.9", " KB/s"), SummaryFit.Split("3.9 KB/s", SummaryFit.NetworkNumberWidth));
-            Assert.Equal((" 39.2", " KB/s"), SummaryFit.Split("39.2 KB/s", SummaryFit.NetworkNumberWidth));
-            Assert.Equal(("999.9", " MB/s"), SummaryFit.Split("999.9 MB/s", SummaryFit.NetworkNumberWidth));
-            Assert.Equal(("  512", " B/s"), SummaryFit.Split("512 B/s", SummaryFit.NetworkNumberWidth));
-        }
-
-        // A percent keeps the room of "100", so it stays put from one digit to three.
-        [Fact]
-        public void APercentKeepsTheRoomOfAHundred()
-        {
-            Assert.Equal(("  5", " %"), SummaryFit.Split("5 %", SummaryFit.PercentNumberWidth));
-            Assert.Equal((" 42", " %"), SummaryFit.Split("42 %", SummaryFit.PercentNumberWidth));
-            Assert.Equal(("100", " %"), SummaryFit.Split("100 %", SummaryFit.PercentNumberWidth));
+            static double Letter(char each) => each switch { '1' => 5, '8' => 11, '.' => 3, _ => 9 };
+            Assert.Equal(23, SummaryFit.Width("111.1", Letter));
+            Assert.Equal(47, SummaryFit.Width("111.1", Letter, room: true));
+            Assert.Equal(47, SummaryFit.Width("999.9", Letter, room: true));
         }
     }
 }

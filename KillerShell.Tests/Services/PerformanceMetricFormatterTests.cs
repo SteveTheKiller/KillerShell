@@ -19,6 +19,11 @@ namespace KillerShell.Tests.Services
         // A saturated 10 GbE link or several busy adapters summed: never wider than 999.9 MB/s,
         // the widest reading the summary box is sized for.
         [InlineData(1250000000, "1.2 GB/s")]
+        // Nor than 999.9 KB/s, and what would be rounded up to 1000.0 is in the next unit already.
+        [InlineData(999.9 * 1024, "999.9 KB/s")]
+        [InlineData(999.97 * 1024, "1.0 MB/s")]
+        [InlineData(1020 * 1024, "1.0 MB/s")]
+        [InlineData(999.97 * 1024 * 1024, "1.0 GB/s")]
         public void Throughput_UsesBinaryUnits(double value, string expected)
             => Assert.Equal(expected, PerformanceMetricFormatter.Throughput(value));
 

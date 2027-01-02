@@ -253,7 +253,6 @@ namespace KillerShell.Tools
 
             // Sized for the widest reading the box can show rather than the one on screen.
             string widest = kind == MetricKind.Network ? FormatThroughput(999.9 * 1024 * 1024) : FormatPercent(100);
-            int numberWidth = kind == MetricKind.Network ? Services.SummaryFit.NetworkNumberWidth : Services.SummaryFit.PercentNumberWidth;
             // The disk's own graph below shows bytes, so this one says that it shows time.
             TextBlock? note = null;
             if (kind == MetricKind.Disk)
@@ -266,7 +265,7 @@ namespace KillerShell.Tools
                 note.Inlines.Add(new System.Windows.Documents.Run(" · "));
                 note.Inlines.Add(what);
             }
-            var header = new SummaryHeader(label, note, value, icon, widest, numberWidth, _summaryIcons);
+            var header = new SummaryHeader(label, note, value, icon, widest, _summaryIcons);
 
             var trace = new Sparkline(_cadence, HistorySamples, fixedScaleMax, brushKey);
             trace.MakeBare();
@@ -346,10 +345,13 @@ namespace KillerShell.Tools
             private readonly TextBlock? _note;   // what the reading is, beside the name while there is room for all of it
             // The number at the box's size and its unit smaller beside it.
             private readonly System.Windows.Documents.Run _number = new("-"), _unit = new();
+            private readonly System.Windows.Documents.InlineUIContainer _gap = new(new Border { UseLayoutRounding = false });
             private readonly StackPanel _reading = new();
             private readonly FrameworkElement _icon;
             private readonly string _widest;
-            private readonly int _numberWidth;
+            // How wide each letter of the number is, in the font and the size it has now.
+            private readonly Dictionary<char, double> _letters = [];
+            private string? _lettersFor;
             private string? _measuredFor;
             private double _readingWidth;
             private string? _shown;
@@ -362,16 +364,16 @@ namespace KillerShell.Tools
             /// <summary>The number size this box could fit on its own, before the strip shares the smallest.</summary>
             internal double WantedValue { get; private set; } = Services.SummaryFit.ValueLargest;
 
-            internal SummaryHeader(TextBlock label, TextBlock? note, TextBlock value, FrameworkElement icon, string widest, int numberWidth, SummaryIconGroup group)
+            internal SummaryHeader(TextBlock label, TextBlock? note, TextBlock value, FrameworkElement icon, string widest, SummaryIconGroup group)
             {
                 _label = label;
                 _note = note;
                 _value = value;
                 _icon = icon;
                 _widest = widest;
-                _numberWidth = numberWidth;
                 _group = group;
                 group.Add(this);
+                EvenDigits(value);
                 value.Inlines.Clear();
                 value.Inlines.Add(_number);
                 value.Inlines.Add(_unit);
@@ -400,6 +402,7 @@ namespace KillerShell.Tools
                     _unit.FontSize = size * Services.SummaryFit.UnitScale;
                     _reading.InvalidateMeasure();
                 }
+                HoldNumber();
                 var shown = icon > 0 ? Visibility.Visible : Visibility.Collapsed;
                 if (_icon.Visibility != shown) _icon.Visibility = shown;
                 if (icon > 0 && _icon.Width != icon) _icon.Width = _icon.Height = icon;
@@ -442,12 +445,56 @@ namespace KillerShell.Tools
                 string key = _label.Text + "|" + _label.FontFamily.Source + "|" + _value.FontFamily.Source + "|" + dip;
                 if (key == _measuredFor) return _readingWidth;
                 _measuredFor = key;
-                var (number, unit) = Services.SummaryFit.Split(_widest, _numberWidth);
+                var (number, unit) = Services.SummaryFit.Split(_widest);
                 var widest = Text(_value, number, Services.SummaryFit.ValueLargest, dip);
                 var widestUnit = Text(_value, unit, Services.SummaryFit.ValueLargest * Services.SummaryFit.UnitScale, dip);
                 _valueHeight = widest.Height;
                 return _readingWidth = Math.Max(Text(_label, _label.Text, _label.FontSize, dip).WidthIncludingTrailingWhitespace,
-                    widest.WidthIncludingTrailingWhitespace + widestUnit.WidthIncludingTrailingWhitespace);
+                    Services.SummaryFit.Width(number, each => Measured(each, Services.SummaryFit.ValueLargest), room: true) + widestUnit.WidthIncludingTrailingWhitespace);
+            }
+
+            /// <summary>Puts the number at the end of the room its widest reading takes, so the decimal point and the unit stay
+            /// where they are as digits come and go.</summary>
+            private void HoldNumber()
+            {
+                string key = _value.FontFamily.Source + "|" + _value.FontSize + "|" + TextOptions.GetTextFormattingMode(_value) + "|" + VisualTreeHelper.GetDpi(this).PixelsPerDip;
+                if (key != _lettersFor)
+                {
+                    _lettersFor = key;
+                    _letters.Clear();
+                }
+                double Letter(char each) => _letters.TryGetValue(each, out double known) ? known : _letters[each] = Measured(each, _value.FontSize);
+                double before = Math.Max(0, Services.SummaryFit.Width(Services.SummaryFit.Split(_widest).Number, Letter, room: true)
+                    - Services.SummaryFit.Width(_number.Text, Letter));
+                // In a right-to-left language the unit stands at the number's left, where the digits come and go, so the free
+                // room is between the two.
+                bool between = _value.FlowDirection == FlowDirection.RightToLeft;
+                if (between != (_gap.Parent != null))
+                {
+                    if (between) _value.Inlines.InsertAfter(_number, _gap);
+                    else _value.Inlines.Remove(_gap);
+                }
+                if (between) ((Border)_gap.Child).Width = before;
+                double first = between ? 0 : before;
+                if (_value.Padding.Left != first) _value.Padding = new Thickness(first, 0, 0, 0);
+            }
+
+            // Digits of one width, where the font has them, and no letter drawn nearer to its neighbor. So a number is as wide
+            // as its letters together.
+            private static void EvenDigits(TextBlock block)
+            {
+                System.Windows.Documents.Typography.SetNumeralAlignment(block, FontNumeralAlignment.Tabular);
+                System.Windows.Documents.Typography.SetKerning(block, false);
+            }
+
+            private double Measured(char each, double size)
+            {
+                var one = new TextBlock { Text = each.ToString(), FontFamily = _value.FontFamily, FontSize = size, FontWeight = _value.FontWeight, UseLayoutRounding = false };
+                EvenDigits(one);
+                TextOptions.SetTextFormattingMode(one, TextOptions.GetTextFormattingMode(_value));
+                VisualTreeHelper.SetRootDpi(one, VisualTreeHelper.GetDpi(this));
+                one.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                return one.DesiredSize.Width;
             }
 
             /// <summary>Shows a reading ("3.9 KB/s", "39 %", "-"): the number at the box's size, the unit smaller.</summary>
@@ -455,9 +502,10 @@ namespace KillerShell.Tools
             {
                 if (reading == _shown) return;   // an unchanged reading costs no layout
                 _shown = reading;
-                var (number, unit) = Services.SummaryFit.Split(reading, _numberWidth);
+                var (number, unit) = Services.SummaryFit.Split(reading);
                 if (_number.Text != number) _number.Text = number;
                 if (_unit.Text != unit) _unit.Text = unit;
+                HoldNumber();
             }
 
             private double _valueHeight;
