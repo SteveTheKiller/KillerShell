@@ -34,6 +34,8 @@ public static class MakeAndRenameScenario
     public static void Run()
     {
         Safety.TestMachine.Require();
+        // Windows itself adds no file type that the New menu offers, so without this the test needs a program that does.
+        using var added = new AddedFileType();
         LayoutDirection.Install();
         using var fixture = new ShellWindowFixture(new Dictionary<string, string> { ["ResultsViewL"] = "2" });
         var window = fixture.Window;
@@ -44,7 +46,8 @@ public static class MakeAndRenameScenario
         foreach (string name in new[] { "IMG_0412.jpg", "IMG_0413.jpg", "beach.png" }) File.WriteAllText(In(name), name);
         window.GoToFolder(fixture.Root);
         ShellWindowFixture.PumpUntil(() => string.Equals(pane.Active.CurrentFolder, fixture.Root, StringComparison.OrdinalIgnoreCase) && Listed("beach.png"));
-        ShellWindowFixture.PumpUntil(() => NewFiles.Registered.Count > 0);
+        // Read in the background, once the window is at rest.
+        ShellWindowFixture.PumpUntil(() => NewFiles.Registered.Any(type => type.Extension == added.Extension), limitMilliseconds: 30000);
 
         // The card, and what New offers on this PC.
         pane.ResultsList.SelectedItems.Clear();
@@ -52,6 +55,7 @@ public static class MakeAndRenameScenario
         Assert.Equal(["paste", "newfolder", "new"], Views.Commands(menu).Take(3));
         var rows = Rows();
         Assert.Equal([".txt", ".lnk", ".zip"], rows.Take(3).Select(row => (string)row.Tag));
+        Assert.Contains(rows.Skip(3), row => (string)row.Tag == added.Extension);
         Assert.All(rows, row => Assert.NotNull(((Image)row.Icon).Source));
         Assert.Equal(rows.Count, rows.Select(row => row.Tag).Distinct().Count());
         ShowNew("new-menu");
@@ -123,6 +127,22 @@ public static class MakeAndRenameScenario
             menu.IsOpen = false;
             Views.Pump(200);
         }
+    }
+
+    /// <summary>A file type that a program could have added to the New menu, for this account alone. Its name is made up anew each
+    /// time, so nothing that was there before is touched, and it is gone again whether the test passes or not.</summary>
+    private sealed class AddedFileType : IDisposable
+    {
+        internal string Extension { get; } = ".ks" + Guid.NewGuid().ToString("N");
+
+        internal AddedFileType()
+        {
+            Safety.TestMachine.Require();
+            using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Classes\" + Extension + @"\ShellNew");
+            key.SetValue("NullFile", "");
+        }
+
+        public void Dispose() => Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\" + Extension, throwOnMissingSubKey: false);
     }
 
     /// <summary>Answers the next box that asks for a name or a location.</summary>
