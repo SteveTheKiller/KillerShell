@@ -21,11 +21,83 @@ public sealed class PerformanceCutTests
 {
     [Fact]
     public Task EveryCardIsCutAndHoldsWhatIsInItButNotIn98SE() => RuntimeComponentProcess.Run(nameof(PerformanceCutScenario), 90000);
+
+    [Fact]
+    public Task EveryCardsHeaderStandsEquallyFarBelowItsEdge() => RuntimeComponentProcess.Run(nameof(PerformanceHeaderRoomScenario), 90000);
+}
+
+/// <summary>A card of disks or network adapters begins as far below its edge as the memory card, and a line has 8 above and below it.</summary>
+public static class PerformanceHeaderRoomScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        PerformanceMonitorControl.CanBeSeen = _ => true;
+        ThemeManager.Apply(Theme.Dark);
+        var hardware = new PerformanceHardwareInfo("Demo processor", "Demo memory", "-", "-", 32, 8, 16, 3600,
+            [new PerformanceDiskInfo("0 C:", "Demo disk one", ["C:"]), new PerformanceDiskInfo("1 D:", "Demo disk two", ["D:"])], [], ["Demo adapter"]);
+        var control = new PerformanceMonitorControl(_ => Task.FromResult(hardware), null, new PerformanceCutScenario.Waves());
+        var window = new Window { Content = control, Width = 1000, Height = 1000, ShowInTaskbar = false, ShowActivated = false, WindowStyle = WindowStyle.None };
+        try
+        {
+            window.Show();
+            PerformanceCutScenario.Pump(3500);
+            Check("Dark");
+            foreach (var card in PerformanceCutScenario.CardObjects(control))
+                typeof(PerformanceMonitorControl).GetMethod("SetCardFolded", PerformanceCutScenario.Inside)!.Invoke(control, [card, true]);
+            PerformanceCutScenario.Pump(300);
+            Check("Dark, folded");
+            ThemeManager.Apply(Theme.SE98);
+            PerformanceCutScenario.Pump(300);
+            Check("98SE, folded");
+
+            void Check(string when)
+            {
+                var all = PerformanceCutScenario.CardObjects(control).ToDictionary(card => (string)PerformanceCutScenario.Field(card, "Area") + ":" + PerformanceCutScenario.Field(card, "Id"));
+                string panels = DashboardLayout.Panels + ":";
+                var disks = all.Single(card => card.Key.StartsWith(panels + "disk", StringComparison.Ordinal)).Value;
+                var network = all.Single(card => card.Key.StartsWith(panels + "net", StringComparison.Ordinal)).Value;
+                double memory = Ink(all[panels + "ram"]), disk = Ink(disks), net = Ink(network);
+                string said = $"{when}: memory {memory}, disks {disk}, network {net}";
+                Console.WriteLine(said);
+                Assert.True(Math.Abs(disk - memory) <= 1.5 && Math.Abs(net - memory) <= 1.5, said);   // the letters of 98SE's font begin a little higher
+
+                var second = ((FrameworkElement[])PerformanceCutScenario.Field(disks, "Handles"))[1];
+                var body = (Panel)((FrameworkElement)second.Parent).Parent;
+                var line = (FrameworkElement)body.Children[1];
+                Assert.Equal(8, second.TranslatePoint(new Point(), body).Y - line.TranslatePoint(new Point(0, line.ActualHeight), body).Y, 1);
+            }
+        }
+        finally { control.Shutdown(); window.Close(); app.Shutdown(); }
+    }
+
+    // How far below the card's box its first icon or letter begins, as it is drawn.
+    private static double Ink(object card)
+    {
+        const int fine = 4;
+        var frame = (FrameworkElement)PerformanceCutScenario.Field(card, "Frame");
+        var size = frame.RenderSize;
+        var drawing = new DrawingVisual();
+        using (var dc = drawing.RenderOpen())
+            dc.DrawRectangle(new VisualBrush(frame) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect((Point)VisualTreeHelper.GetOffset(frame), size) }, null, new Rect(size));
+        var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap((int)(size.Width * fine), (int)(size.Height * fine), 96 * fine, 96 * fine, PixelFormats.Pbgra32);
+        bitmap.Render(drawing);
+        int stride = bitmap.PixelWidth * 4;
+        var pixels = new byte[stride * bitmap.PixelHeight];
+        bitmap.CopyPixels(pixels, stride, 0);
+        int Light(int x, int y) => pixels[y * stride + x * 4] + pixels[y * stride + x * 4 + 1] + pixels[y * stride + x * 4 + 2];
+        // Past the slanted edge, which ends within the outer 8.
+        int face = Light(12 * fine, 12 * fine);
+        for (int y = 9 * fine; y < bitmap.PixelHeight; y++)
+            for (int x = 14 * fine; x < bitmap.PixelWidth - 14 * fine; x++)
+                if (Math.Abs(Light(x, y) - face) > 150) return (double)y / fine;
+        throw new InvalidOperationException("The card is empty.");
+    }
 }
 
 public static class PerformanceCutScenario
 {
-    private const BindingFlags Inside = BindingFlags.Instance | BindingFlags.NonPublic;
+    internal const BindingFlags Inside = BindingFlags.Instance | BindingFlags.NonPublic;
 
     public static void Run()
     {
@@ -102,7 +174,7 @@ public static class PerformanceCutScenario
         finally { control.Shutdown(); window.Close(); app.Shutdown(); }
     }
 
-    private static List<object> CardObjects(PerformanceMonitorControl control)
+    internal static List<object> CardObjects(PerformanceMonitorControl control)
         => [.. ((IEnumerable)Field(control, "_stripCards")).Cast<object>(), .. ((IEnumerable)Field(control, "_panelCards")).Cast<object>()];
 
     private static List<Border> Cards(PerformanceMonitorControl control) => [.. CardObjects(control).Select(card => (Border)Field(card, "Frame"))];
@@ -129,10 +201,10 @@ public static class PerformanceCutScenario
 
     private static Rect Drawn(FrameworkElement part) => new(part.RenderSize);
 
-    private static object Field(object of, string name)
+    internal static object Field(object of, string name)
         => of.GetType().GetField(name, Inside)?.GetValue(of) ?? of.GetType().GetProperty(name, Inside)!.GetValue(of)!;
 
-    private static void Pump(int milliseconds)
+    internal static void Pump(int milliseconds)
     {
         var frame = new DispatcherFrame();
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(milliseconds) };
@@ -141,7 +213,7 @@ public static class PerformanceCutScenario
         Dispatcher.PushFrame(frame);
     }
 
-    private sealed class Waves : IPerformanceSource
+    internal sealed class Waves : IPerformanceSource
     {
         private int _reads;
         public string? Error => null;

@@ -784,6 +784,9 @@ namespace KillerShell.Tools
                     body.Children.Add(rule);
                 }
                 body.Children.Add(BuildDeviceRow(devices[i], out var header));
+                // 8 under the line. The first row has none above it, and its small icon begins level with the large one
+                // on the memory card.
+                header.Margin = new Thickness(0, i > 0 ? 8 : 3.5, 0, 0);
                 handles.Add(header);
             }
             return new DashboardCard(Services.DashboardLayout.Panels, id, BuildCard(body), [.. handles], details: null, devices);
@@ -816,7 +819,7 @@ namespace KillerShell.Tools
             value.SetResourceReference(TextBlock.ForegroundProperty, tile.SummaryBrushKey);
             tile.TileSummaryText = value;
 
-            header = new Grid { Margin = new Thickness(0, 8, 0, 0), Background = Brushes.Transparent };   // hit-testable across its width
+            header = new Grid { Background = Brushes.Transparent };   // hit-testable across its width
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
