@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The command line lists the event log even when an entry's program is no longer installed.
 - The disk figure in Performance is the time the disk is really busy. It jumped to 100 % as soon as a few requests came at once.
 - The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
-- Processes, Services and Performance rest while the window is minimized, covered or in the tray, and are up to date as soon as you see them again. They kept the processor busy before.
+- Processes, Services and Performance rest while the window is minimized, covered or in the tray, and are up to date as soon as you see them again. Before, they went on working unseen.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
 - The language and theme menus scroll in a low window, so the last ones can be reached.
