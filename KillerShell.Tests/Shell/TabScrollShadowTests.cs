@@ -447,15 +447,14 @@ public static class PerformanceMinimumWidthScenario
         var cut = new System.Collections.Generic.List<string>();
         window.Dispatcher.Invoke(new Action(() =>
         {
-            // A summary box draws its number and its smaller unit as two runs, so the widest reading
-            // goes into both. Setting Text would draw it all at the number's size, wider than the box
-            // ever shows, and only when the reading on screen happens to fill its padding.
-            foreach (var parts in Descend(page).OfType<TextBlock>().Where(t => t.IsVisible).Select(PerformanceFit.Runs).Where(r => r.Length == 2))
+            // A summary box draws its number and its smaller unit as two runs and keeps free room before
+            // the number, so the widest reading goes in the way the page puts one in.
+            foreach (var box in Descend(page).OfType<Panel>().Where(p => p.IsVisible && p.GetType().Name == "SummaryHeader"))
             {
-                if (parts[1].Text.Length == 0) continue;   // "-": no reading yet
-                bool speed = parts[1].Text.EndsWith("/s", StringComparison.Ordinal);
-                parts[0].Text = speed ? "999.9" : "100";
-                parts[1].Text = speed ? " MB/s" : " %";
+                string unit = Descend(box).OfType<TextBlock>().Select(PerformanceFit.Runs).Single(r => r.Length == 2 && r[1].FontSize < r[0].FontSize)[1].Text;
+                if (unit.Length == 0) continue;   // "-": no reading yet
+                box.GetType().GetMethod("Show", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                    .Invoke(box, [unit.EndsWith("/s", StringComparison.Ordinal) ? "999.9 MB/s" : "100 %"]);
             }
             foreach (var tb in Descend(page).OfType<TextBlock>().Where(t => t.IsVisible && t.Text.Length > 0 && char.IsDigit(t.Text[0])
                 && PerformanceFit.Runs(t).Length < 2))
