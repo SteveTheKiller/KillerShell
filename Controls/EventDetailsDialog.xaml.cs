@@ -127,7 +127,7 @@ namespace KillerShell
             editor.Background = Brushes.Transparent;
             editor.Foreground = new SolidColorBrush(fg);
             editor.LineNumbersForeground = new SolidColorBrush(dim);
-            editor.TextArea.SelectionBrush = new SolidColorBrush(Color.FromArgb(0x55, accent.R, accent.G, accent.B));
+            editor.TextArea.SelectionBrush = new SolidColorBrush(Services.SelectionFill.For(accent, fg, bg));
             editor.TextArea.Caret.CaretBrush = new SolidColorBrush(accent);
 
             // The shipped .xshd colors were written for a white editor - same lift EditorControl

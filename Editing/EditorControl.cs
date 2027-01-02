@@ -743,7 +743,7 @@ namespace KillerShell.Editing
             EditorHighlighting.MakeReadable(SyntaxHighlighting, bg);
             TextArea.TextView.Redraw();
 
-            TextArea.SelectionBrush   = new SolidColorBrush(Color.FromArgb(0x55, accent.R, accent.G, accent.B));
+            TextArea.SelectionBrush   = new SolidColorBrush(Services.SelectionFill.For(accent, fg, bg));
             TextArea.Caret.CaretBrush = new SolidColorBrush(accent);
 
             // A wash of the accent rather than a gray. The app has six themes and a fixed gray

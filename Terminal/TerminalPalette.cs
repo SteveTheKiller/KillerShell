@@ -189,8 +189,7 @@ namespace KillerShell.Terminal
             p.Background = Res("TerminalBackgroundBrush", C(0x1E1E1E));
             p.Foreground = Res("TerminalForegroundBrush", C(0xE0E0E0));
             p.Cursor     = Res("TerminalAccentBrush",     C(0x50AEE8));
-            var sel = p.Cursor;
-            p.Selection  = Color.FromArgb(0x55, sel.R, sel.G, sel.B);
+            p.Selection  = Services.SelectionFill.For(p.Cursor, p.Foreground, p.Background);
             return p;
         }
 
