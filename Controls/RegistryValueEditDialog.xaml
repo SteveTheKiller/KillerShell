@@ -52,17 +52,17 @@
 
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="{DynamicResource DialogCaptionRow36}"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- DialogTitleBarBrush: transparent everywhere but 98SE, whose dialogs carry a
                      real caption band. -->
-                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}"
+                <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}"
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
-                    <Grid Margin="{DynamicResource DialogCaptionPadding14}">
+                    <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                         <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
                         <icons:AppMark Caption="True" HorizontalAlignment="Left">
                         <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
