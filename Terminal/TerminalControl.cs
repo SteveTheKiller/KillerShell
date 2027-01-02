@@ -886,10 +886,13 @@ namespace KillerShell.Terminal
                 var line = _buf.LineAt(first + r);
                 double y = r * _cellH;
                 DrawBackgrounds(dc, line, y);
+                if (_palette.SelectionBehind) DrawSelection(dc, first, r);   // TerminalSelection.cs
                 DrawGlyphs(dc, line, y);
+                DrawSelectedWords(dc, line, first, r);
             }
 
-            DrawSelection(dc, first);   // TerminalSelection.cs
+            if (!_palette.SelectionBehind)
+                for (int r = 0; r < _buf.Rows; r++) DrawSelection(dc, first, r);
             DrawCursor(dc);
             dc.Pop();
             if (fade != null) dc.Pop();
@@ -936,8 +939,12 @@ namespace KillerShell.Terminal
             return _palette.Resolve(inv ? cell.Fg : cell.Bg, !inv);
         }
 
+        // Set while selected words are written again on a solid selection (TerminalSelection.cs).
+        private Color? _selectedInk;
+
         private Color CellFg(Cell cell)
         {
+            if (_selectedInk is { } ink) return (cell.Flags & CellFlags.Hidden) != 0 ? _palette.Selection : ink;
             if ((cell.Flags & CellFlags.Hidden) != 0) return CellBg(cell);
             bool inv = (cell.Flags & CellFlags.Inverse) != 0;
             var fg = _palette.Resolve(inv ? cell.Bg : cell.Fg, inv);

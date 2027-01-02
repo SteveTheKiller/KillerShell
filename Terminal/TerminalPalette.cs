@@ -21,6 +21,12 @@ namespace KillerShell.Terminal
         public Color Cursor     { get; private set; }
         public Color Selection  { get; private set; }
 
+        /// <summary>The selection is drawn behind the words. 98SE and the LCD skin wash it over them.</summary>
+        public bool SelectionBehind { get; private set; }
+
+        /// <summary>The one color every selected word has where the selection is solid, or null where words keep their own.</summary>
+        public Color? SelectionInk { get; private set; }
+
         /// <summary>The 16 ANSI slots: 0-7 normal, 8-15 bright.</summary>
         public Color[] Ansi { get; } = new Color[16];
 
@@ -189,7 +195,13 @@ namespace KillerShell.Terminal
             p.Background = Res("TerminalBackgroundBrush", C(0x1E1E1E));
             p.Foreground = Res("TerminalForegroundBrush", C(0xE0E0E0));
             p.Cursor     = Res("TerminalAccentBrush",     C(0x50AEE8));
-            p.Selection  = Services.SelectionFill.For(p.Cursor, p.Foreground, p.Background);
+            p.SelectionBehind = Services.ThemeManager.Current != Services.Theme.SE98;
+            if (Services.SelectionFill.IsSolid)
+            {
+                p.Selection    = Services.SelectionFill.Solid;
+                p.SelectionInk = p.Foreground;
+            }
+            else p.Selection = Services.SelectionFill.For(p.Cursor, p.Foreground, p.Background);
             return p;
         }
 

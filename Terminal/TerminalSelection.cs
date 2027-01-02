@@ -168,31 +168,43 @@ namespace KillerShell.Terminal
         //  RENDER
         // ═══════════════════════════════════════════════════════════
         /// <summary>
-        /// Wash the selected cells. Drawn OVER the glyphs at low alpha rather than under them,
-        /// so the text stays readable instead of being repainted in an inverse color - a
-        /// terminal's own colors are the information here.
+        /// Wash the selected cells of a row at low alpha, so the words keep their colors - a
+        /// terminal's own colors are the information here. It goes behind the words, because a
+        /// wash over them takes contrast from the words too. 98SE and the LCD skin have it over them.
         /// </summary>
-        private void DrawSelection(DrawingContext dc, int firstVisible)
+        private void DrawSelection(DrawingContext dc, int firstVisible, int row)
         {
-            if (!_hasSelection) return;
+            if (SelectedPart(firstVisible, row) is not { } part) return;
+            var brush = new SolidColorBrush(_palette.Selection);
+            brush.Freeze();
+            dc.DrawRectangle(brush, null, part);
+        }
+
+        /// <summary>A theme with a solid selection writes the words on it in one color, as its text boxes do. A program's red can't be
+        /// read on every color.</summary>
+        private void DrawSelectedWords(DrawingContext dc, Cell[] line, int firstVisible, int row)
+        {
+            if (_palette.SelectionInk is not { } ink || SelectedPart(firstVisible, row) is not { } part) return;
+            DrawSelection(dc, firstVisible, row);
+            dc.PushClip(new RectangleGeometry(part));
+            _selectedInk = ink;
+            try { DrawGlyphs(dc, line, row * _cellH); }
+            finally { _selectedInk = null; }
+            dc.Pop();
+        }
+
+        private Rect? SelectedPart(int firstVisible, int row)
+        {
+            if (!_hasSelection) return null;
 
             Ordered(out int l1, out int c1, out int l2, out int c2);
 
-            var brush = new SolidColorBrush(_palette.Selection);
-            brush.Freeze();
+            int line = firstVisible + row;
+            if (line < l1 || line > l2) return null;
 
-            for (int r = 0; r < _buf.Rows; r++)
-            {
-                int line = firstVisible + r;
-                if (line < l1 || line > l2) continue;
-
-                int from = line == l1 ? c1 : 0;
-                int to   = line == l2 ? c2 : _buf.Cols;
-                if (to <= from) continue;
-
-                dc.DrawRectangle(brush, null,
-                    new Rect(from * _cellW, r * _cellH, (to - from) * _cellW, _cellH));
-            }
+            int from = line == l1 ? c1 : 0;
+            int to   = line == l2 ? c2 : _buf.Cols;
+            return to <= from ? null : new Rect(from * _cellW, row * _cellH, (to - from) * _cellW, _cellH);
         }
 
         // ═══════════════════════════════════════════════════════════
